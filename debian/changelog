@@ -1,0 +1,7 @@
+paron (0.1.0-1) unstable; urgency=medium
+
+  * İlk Pardus 25 / Debian 13 sürümü.
+  * Çoklu Android cihaz tanıma, akıllı yedekleme, hash tekilleştirme ve arşiv gezgini.
+  * KDE Connect köprüsü, gömülü scrcpy ekran yansıtma ve v4l2loopback sanal webcam desteği.
+
+ -- Muammer Fatih Özer <mfatihozer@gmail.com>  Sun, 27 Dec 2026 22:37:00 +0300

@@ -1,0 +1,45 @@
+# Gecici dizinler
+scratch/
+
+# Log dosyalari
+*.log
+logs/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+
+# Node / Web / Tauri / Electron (secilirse)
+node_modules/
+dist/
+build/
+target/
+
+# Yerel veritabanlari ve ortam dosyalari
+*.db
+*.sqlite
+*.sqlite3
+*.db-shm
+*.db-wal
+.env
+.env.*
+
+# IDE ve OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Makineye ozel ajan kurallari ve dosyalari
+GEMINI.md
+gemini.md
+.agents/
+
+# Public GitHub export ciktilari
+dist/

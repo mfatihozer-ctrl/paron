@@ -1,0 +1,3954 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the Paron package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Paron 0.1.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-27 22:23+0300\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: src/paron/core/auto_mirror.py:168 src/paron/ui/auto_mirror_card.py:43
+msgid "Hedef klasör erişilemiyor"
+msgstr ""
+
+#: src/paron/core/auto_mirror.py:169 src/paron/ui/auto_mirror_card.py:45
+msgid "İptal edildi"
+msgstr ""
+
+#: src/paron/core/auto_mirror.py:171 src/paron/ui/archive_view.py:267
+#: src/paron/ui/auto_mirror_card.py:44
+msgid "Aynalama hatası"
+msgstr ""
+
+#: src/paron/core/auto_mirror.py:172
+#, python-brace-format
+msgid "{err} hata • {copied} kopya, {link} bağ"
+msgstr ""
+
+#: src/paron/core/auto_mirror.py:173
+#, python-brace-format
+msgid "Güncel ({skip} dosya)"
+msgstr ""
+
+#: src/paron/core/auto_mirror.py:174
+msgid "kopya"
+msgstr ""
+
+#: src/paron/core/auto_mirror.py:174
+msgid "bağ"
+msgstr ""
+
+#: src/paron/core/auto_mirror.py:174
+msgid "silindi"
+msgstr ""
+
+#: src/paron/core/auto_mirror.py:174
+msgid "atlandı"
+msgstr ""
+
+#: src/paron/core/auto_mirror.py:182
+msgid "Aynalama iptal edildi."
+msgstr ""
+
+#: src/paron/core/auto_mirror.py:183
+#, python-brace-format
+msgid "Aynalama tamamlandı: {ok}/{total} başarılı, {err} hata."
+msgstr ""
+
+#: src/paron/core/auto_mirror.py:184
+#, python-brace-format
+msgid "Aynalama atlandı: {n} hedef erişilemiyor."
+msgstr ""
+
+#: src/paron/core/auto_mirror.py:186
+#, python-brace-format
+msgid ""
+"Aynalama: {ok} güncel, {unavail} erişilemiyor ({copied} kopya, {link} bağ)."
+msgstr ""
+
+#: src/paron/core/auto_mirror.py:187
+#, python-brace-format
+msgid "Aynalama güncel ({n} hedef)."
+msgstr ""
+
+#: src/paron/core/auto_mirror.py:188
+#, python-brace-format
+msgid ""
+"Aynalama tamamlandı: {copied} kopya, {link} hardlink, {deleted} silindi."
+msgstr ""
+
+#: src/paron/core/auto_mirror.py:282
+msgid "Hedef klasör yolu boş olamaz."
+msgstr ""
+
+#: src/paron/core/auto_mirror.py:286
+msgid "Ayna hedefi kaynak arşiv klasörünün kendisi veya içinde olamaz."
+msgstr ""
+
+#: src/paron/core/auto_mirror.py:290
+msgid "Bu hedef klasör zaten listede bulunuyor."
+msgstr ""
+
+#: src/paron/core/auto_mirror.py:331
+msgid "Aynalama periyodu 0 veya pozitif bir tam sayı olmalıdır."
+msgstr ""
+
+#: src/paron/core/auto_mirror.py:379
+#, python-brace-format
+msgid "Aynalama hatası: {err}"
+msgstr ""
+
+#: src/paron/engines/embedded_scrcpy.py:147
+msgid "scrcpy sunucusu kapandı."
+msgstr ""
+
+#: src/paron/engines/embedded_scrcpy.py:158
+msgid "scrcpy sunucusuna bağlantı zaman aşımına uğradı."
+msgstr ""
+
+#: src/paron/engines/embedded_scrcpy.py:190
+msgid "Ekran yansıtma bağlantısı kesildi."
+msgstr ""
+
+#: src/paron/engines/embedded_scrcpy.py:199
+#: src/paron/engines/scrcpy_engine.py:136
+#: src/paron/engines/scrcpy_engine.py:221
+msgid "Geçerli bir cihaz seri numarası belirtilmedi."
+msgstr ""
+
+#: src/paron/engines/embedded_scrcpy.py:202
+msgid "Gömülü ekran yansıtma bileşenleri sistemde eksik."
+msgstr ""
+
+#: src/paron/engines/embedded_scrcpy.py:206 src/paron/ui/mirror_pane.py:140
+msgid "Telefon ekranına bağlanılıyor…"
+msgstr ""
+
+#: src/paron/engines/embedded_scrcpy.py:209
+msgid "scrcpy sunucusu cihaza kopyalanamadı."
+msgstr ""
+
+#: src/paron/engines/embedded_scrcpy.py:213
+msgid "ADB port yönlendirmesi kurulamadı."
+msgstr ""
+
+#: src/paron/engines/embedded_scrcpy.py:226
+msgid "Video akış başlıkları okunamadı."
+msgstr ""
+
+#: src/paron/engines/embedded_scrcpy.py:236 src/paron/ui/mirror_pane.py:189
+#: src/paron/ui/mirror_pane.py:195
+msgid "GStreamer video hattı başlatılamadı."
+msgstr ""
+
+#: src/paron/engines/embedded_scrcpy.py:237
+msgid "Gömülü ekran yansıtma başlatıldı."
+msgstr ""
+
+#: src/paron/engines/embedded_scrcpy.py:239 src/paron/ui/mirror_pane.py:202
+msgid "Ekran yansıtma başlatılamadı."
+msgstr ""
+
+#: src/paron/engines/embedded_scrcpy.py:248
+msgid "Aktif ekran yansıtma oturumu yok."
+msgstr ""
+
+#: src/paron/engines/embedded_scrcpy.py:252
+msgid "GStreamer/GTK3 bileşenleri yüklenemedi."
+msgstr ""
+
+#: src/paron/engines/embedded_scrcpy.py:255
+msgid "GStreamer video hattı oluşturulamadı."
+msgstr ""
+
+#: src/paron/engines/embedded_scrcpy.py:259
+msgid "Ekran yansıtma oturumu sonlandırıldı."
+msgstr ""
+
+#: src/paron/engines/embedded_scrcpy.py:273
+msgid "Ekran yansıtma etkin."
+msgstr ""
+
+#: src/paron/engines/embedded_scrcpy.py:340 src/paron/ui/mirror_pane.py:174
+msgid "Ekran yansıtma durduruldu."
+msgstr ""
+
+#: src/paron/engines/scrcpy_engine.py:139
+msgid "scrcpy kurulu değil"
+msgstr ""
+
+#: src/paron/engines/scrcpy_engine.py:171
+#, python-brace-format
+msgid "scrcpy başlatılamadı: {error}"
+msgstr ""
+
+#: src/paron/engines/scrcpy_engine.py:181
+msgid "Ekran yansıtma oturumu başlatıldı."
+msgstr ""
+
+#: src/paron/engines/scrcpy_engine.py:232
+msgid "adb kurulu değil"
+msgstr ""
+
+#: src/paron/engines/scrcpy_engine.py:234
+#, python-brace-format
+msgid "Ekran görüntüsü alınamadı: {error}"
+msgstr ""
+
+#: src/paron/engines/scrcpy_engine.py:242
+msgid "Ekran görüntüsü alınamadı."
+msgstr ""
+
+#: src/paron/engines/scrcpy_engine.py:246
+msgid "Geçersiz PNG ekran görüntüsü çıktısı."
+msgstr ""
+
+#: src/paron/engines/scrcpy_engine.py:252
+#, python-brace-format
+msgid "Ekran görüntüsü kaydedilemedi: {error}"
+msgstr ""
+
+#: src/paron/engines/tray.py:145 src/paron/engines/tray.py:160
+#: src/paron/engines/tray.py:234
+#, python-brace-format
+msgid "Bağlı Cihaz: {count}"
+msgstr ""
+
+#: src/paron/engines/tray.py:159
+msgid "Paron Penceresini Aç"
+msgstr ""
+
+#: src/paron/engines/tray.py:176
+msgid "Çıkış"
+msgstr ""
+
+#: src/paron/__main__.py:19
+msgid ""
+"Pardus 25 için Android–Bilgisayar köprüsü ve akıllı yedekleme yöneticisi."
+msgstr ""
+
+#: src/paron/__main__.py:24
+msgid "Uygulamayı sistem tepsisine küçültülmüş olarak başlatır."
+msgstr ""
+
+#: src/paron/__main__.py:31
+msgid "Belirtilen dosya yollarını telefona gönderilmek üzere sıraya alır."
+msgstr ""
+
+#: src/paron/__main__.py:36
+msgid "Uygulama sürümünü yazdırır ve çıkar."
+msgstr ""
+
+#: src/paron/ui/about_dialog.py:19
+msgid "Kablosuz bildirim, SMS, pano, dosya paylaşımı ve SFTP köprüsü"
+msgstr ""
+
+#: src/paron/ui/about_dialog.py:21
+msgid "Düşük gecikmeli gömülü/harici ekran yansıtma ve kamera akışı"
+msgstr ""
+
+#: src/paron/ui/about_dialog.py:23
+msgid ""
+"Yüksek hızlı dosya aktarımı, APK/SMS/rehber yedekleme ve kablosuz hata "
+"ayıklama"
+msgstr ""
+
+#: src/paron/ui/about_dialog.py:25
+msgid ""
+"Telefon kamerasını Linux uygulamalarına sanal webcam olarak sunan çekirdek "
+"modülü"
+msgstr ""
+
+#: src/paron/ui/about_dialog.py:27
+msgid "Gömülü ekran yansıtma video işleme boru hattı (gtksink)"
+msgstr ""
+
+#: src/paron/ui/about_dialog.py:29
+msgid "USB Hata Ayıklama gerektirmeyen tak-çalıştır MTP dosya erişimi"
+msgstr ""
+
+#: src/paron/ui/about_dialog.py:31
+msgid "Pardus 25 sistem temalarına uyumlu native arayüz"
+msgstr ""
+
+#: src/paron/ui/about_dialog.py:33
+msgid "dHash görsel benzerlik motoru, canlı USB izleme ve WAL yedek defteri"
+msgstr ""
+
+#: src/paron/ui/about_dialog.py:73 src/paron/ui/about_dialog.py:76
+#: src/paron/ui/window.py:225
+msgid "Paron Hakkında"
+msgstr ""
+
+#: src/paron/ui/about_dialog.py:79
+msgid "Genel & Künye"
+msgstr ""
+
+#: src/paron/ui/about_dialog.py:80
+msgid "Bileşenler & Kaynaklar"
+msgstr ""
+
+#: src/paron/ui/about_dialog.py:81
+msgid "Lisans & Koşullar"
+msgstr ""
+
+#: src/paron/ui/about_dialog.py:111
+msgid ""
+"Pardus ekosistemi için bütünleşik Android köprüsü, akıllı yedekleme ve arşiv "
+"yöneticisi"
+msgstr ""
+
+#: src/paron/ui/about_dialog.py:128
+msgid "Geliştirici"
+msgstr ""
+
+#: src/paron/ui/about_dialog.py:129
+msgid "İletişim"
+msgstr ""
+
+#: src/paron/ui/about_dialog.py:130
+msgid "Platform"
+msgstr ""
+
+#: src/paron/ui/about_dialog.py:130
+msgid "Pardus 25+ (Debian 13) • Python 3 • GTK 3.0 • SQLite (WAL)"
+msgstr ""
+
+#: src/paron/ui/about_dialog.py:131
+msgid "Lisans"
+msgstr ""
+
+#: src/paron/ui/about_dialog.py:131
+msgid "GNU GPL v3.0 veya sonrası (GPL-3.0-or-later)"
+msgstr ""
+
+#: src/paron/ui/about_dialog.py:132
+msgid "Bağlantılar"
+msgstr ""
+
+#: src/paron/ui/about_dialog.py:132
+msgid "Lisans ve Kullanım Koşulları (GNU GPL v3.0)"
+msgstr ""
+
+#: src/paron/ui/about_dialog.py:148
+msgid ""
+"Paron, aşağıdaki olgun açık kaynak motor ve kütüphanelerin üzerine "
+"kurulmuştur:"
+msgstr ""
+
+#: src/paron/ui/about_dialog.py:176
+msgid "Özgür Yazılım Özeti (GPL-3.0-or-later)"
+msgstr ""
+
+#: src/paron/ui/about_dialog.py:177
+msgid ""
+"Paron bir özgür yazılımdır. Özgür Yazılım Vakfı (FSF) tarafından yayımlanan "
+"GNU Genel Kamu Lisansı'nın 3. sürümü veya isteğinize bağlı olarak daha yeni "
+"bir sürümü koşulları altında yeniden dağıtabilir ve/veya değiştirebilirsiniz."
+msgstr ""
+
+#: src/paron/ui/about_dialog.py:178
+msgid "Kullanım Haklarınız"
+msgstr ""
+
+#: src/paron/ui/about_dialog.py:179
+msgid ""
+"• Kullanma: Yazılımı dilediğiniz amaçla sınırsızca çalıştırabilirsiniz.\n"
+"• İnceleme: Kaynak kodunu inceleyebilir ve nasıl çalıştığını "
+"doğrulayabilirsiniz.\n"
+"• Değiştirme: Kodu kendi gereksinimlerinize göre uyarlayabilirsiniz.\n"
+"• Paylaşma: Özgün veya değiştirdiğiniz sürümleri aynı GPL v3.0 "
+"özgürlüklerini koruyarak paylaşabilirsiniz."
+msgstr ""
+
+#: src/paron/ui/about_dialog.py:183
+msgid "Garanti Reddi (\"OLDUĞU GİBİ\" / AS-IS)"
+msgstr ""
+
+#: src/paron/ui/about_dialog.py:184
+msgid ""
+"Bu program faydalı olması umuduyla dağıtılmaktadır, ancak HERHANGİ BİR "
+"GARANTİ VERİLMEZ; zımni SATILABİLİRLİK veya BELİRLİ BİR AMACA UYGUNLUK "
+"garantisi dahi içermez. Tüm risk kullanıcıya aittir (\"OLDUĞU GİBİ\" / AS-"
+"IS)."
+msgstr ""
+
+#: src/paron/ui/about_dialog.py:193
+msgid "GNU GPL v3.0 Tam Lisans Metnini Görüntüle"
+msgstr ""
+
+#: src/paron/ui/app.py:266
+msgid ""
+"Dosya gönderilemedi: Wi-Fi (KDE Connect) ile bağlı tanınan bir cihaz "
+"bulunamadı."
+msgstr ""
+
+#: src/paron/ui/app.py:272
+#, python-brace-format
+msgid "{count} dosya '{name}' cihazına gönderildi."
+msgstr ""
+
+#: src/paron/ui/app.py:273 src/paron/ui/archive_browser_tab.py:288
+#, python-brace-format
+msgid "{sent}/{total} dosya '{name}' cihazına gönderildi."
+msgstr ""
+
+#: src/paron/ui/app.py:274
+#, python-brace-format
+msgid "'{name}' cihazına dosya gönderimi başarısız oldu."
+msgstr ""
+
+#: src/paron/ui/app.py:286
+#, python-brace-format
+msgid "{name} bağlandı ve hazır."
+msgstr ""
+
+#: src/paron/ui/app.py:345
+#, python-brace-format
+msgid "Cihaz adı güncellendi ancak arşiv klasörü taşınamadı: {err}"
+msgstr ""
+
+#: src/paron/ui/archive_browser_tab.py:35
+msgid "Kamera"
+msgstr ""
+
+#: src/paron/ui/archive_browser_tab.py:35 src/paron/ui/tools_panel.py:96
+msgid "Ekran Görüntüsü"
+msgstr ""
+
+#: src/paron/ui/archive_browser_tab.py:35
+msgid "WhatsApp"
+msgstr ""
+
+#: src/paron/ui/archive_browser_tab.py:35
+msgid "Telegram"
+msgstr ""
+
+#: src/paron/ui/archive_browser_tab.py:36
+msgid "Ses Kaydı"
+msgstr ""
+
+#: src/paron/ui/archive_browser_tab.py:36
+msgid "İndirilenler"
+msgstr ""
+
+#: src/paron/ui/archive_browser_tab.py:36
+msgid "Belgeler"
+msgstr ""
+
+#: src/paron/ui/archive_browser_tab.py:36
+msgid "Diğer"
+msgstr ""
+
+#: src/paron/ui/archive_browser_tab.py:42
+#: src/paron/ui/archive_browser_tab.py:43 src/paron/ui/backup_panel.py:41
+#: src/paron/ui/backup_panel.py:42 src/paron/ui/bridge_panel.py:169
+msgid "Bilinmiyor"
+msgstr ""
+
+#: src/paron/ui/archive_browser_tab.py:87
+msgid "Toplam: 0 dosya • 0 B • Boşaltılan: 0"
+msgstr ""
+
+#: src/paron/ui/archive_browser_tab.py:93
+msgid "Tüm Kategoriler"
+msgstr ""
+
+#: src/paron/ui/archive_browser_tab.py:96
+msgid "Dosya veya klasör ara..."
+msgstr ""
+
+#: src/paron/ui/archive_browser_tab.py:98
+msgid "Ara/Yenile"
+msgstr ""
+
+#: src/paron/ui/archive_browser_tab.py:104
+msgid "Tümünü Seç"
+msgstr ""
+
+#: src/paron/ui/archive_browser_tab.py:105
+msgid "Seçimi Temizle"
+msgstr ""
+
+#: src/paron/ui/archive_browser_tab.py:106
+msgid "Seçilenleri Telefona Gönder"
+msgstr ""
+
+#: src/paron/ui/archive_browser_tab.py:107 src/paron/ui/dedup_tab.py:75
+msgid "Seçilenleri Sil"
+msgstr ""
+
+#: src/paron/ui/archive_browser_tab.py:119
+msgid "Harici Diske / NAS'a Aynala"
+msgstr ""
+
+#: src/paron/ui/archive_browser_tab.py:121 src/paron/ui/archive_view.py:178
+msgid "Arşivi harici USB disk veya bağlı NAS klasörüne artımlı kopyalayın."
+msgstr ""
+
+#: src/paron/ui/archive_browser_tab.py:139
+msgid "Tüm Cihazlar"
+msgstr ""
+
+#: src/paron/ui/archive_browser_tab.py:143
+#, python-brace-format
+msgid "{files} dosya • {size} toplam boyut • {off} cihazdan boşaltılmış"
+msgstr ""
+
+#: src/paron/ui/archive_browser_tab.py:145
+msgid "Arşiv Özeti:"
+msgstr ""
+
+#: src/paron/ui/archive_browser_tab.py:166
+msgid "Eşleşen arşiv kaydı bulunamadı."
+msgstr ""
+
+#: src/paron/ui/archive_browser_tab.py:194
+msgid "Diskte yok"
+msgstr ""
+
+#: src/paron/ui/archive_browser_tab.py:239
+#, python-brace-format
+msgid "{count} seçili"
+msgstr ""
+
+#: src/paron/ui/archive_browser_tab.py:258
+#, python-brace-format
+msgid "Telefona Gönder ({name})"
+msgstr ""
+
+#: src/paron/ui/archive_browser_tab.py:258
+msgid "Telefona Gönder"
+msgstr ""
+
+#: src/paron/ui/archive_browser_tab.py:261
+msgid "Klasörde Göster"
+msgstr ""
+
+#: src/paron/ui/archive_browser_tab.py:262 src/paron/ui/dedup_tab.py:295
+msgid "Sil"
+msgstr ""
+
+#: src/paron/ui/archive_browser_tab.py:269
+#, python-brace-format
+msgid "Klasör diskte bulunamadı: {path}"
+msgstr ""
+
+#: src/paron/ui/archive_browser_tab.py:269
+#, python-brace-format
+msgid "Dosya diskte bulunamadı: {path}"
+msgstr ""
+
+#: src/paron/ui/archive_browser_tab.py:272
+#, python-brace-format
+msgid "Klasör açılamadı: {err}"
+msgstr ""
+
+#: src/paron/ui/archive_browser_tab.py:272
+#, python-brace-format
+msgid "Dosya açılamadı: {err}"
+msgstr ""
+
+#: src/paron/ui/archive_browser_tab.py:275
+msgid "Bağlı Wi-Fi cihaz bulunamadı."
+msgstr ""
+
+#: src/paron/ui/archive_browser_tab.py:277
+msgid "Gönderilecek dosya diskte bulunamadı."
+msgstr ""
+
+#: src/paron/ui/archive_browser_tab.py:287
+#, python-brace-format
+msgid "'{name}' cihazına gönderildi."
+msgstr ""
+
+#: src/paron/ui/archive_browser_tab.py:287
+msgid "Dosya gönderilemedi."
+msgstr ""
+
+#: src/paron/ui/archive_browser_tab.py:301
+#, python-brace-format
+msgid "{count} dosya arşivden ve diskten kalıcı olarak silinsin mi?"
+msgstr ""
+
+#: src/paron/ui/archive_browser_tab.py:303
+#, python-brace-format
+msgid "{count} seçili öğe kalıcı olarak kaldırılacak."
+msgstr ""
+
+#: src/paron/ui/archive_browser_tab.py:313
+#, python-brace-format
+msgid "Silme hatası: {err}"
+msgstr ""
+
+#: src/paron/ui/archive_browser_tab.py:316
+#, python-brace-format
+msgid "{entries} kayıt silindi ({files} dosya, {size} alan kurtarıldı)."
+msgstr ""
+
+#: src/paron/ui/archive_ops_cards.py:80
+msgid ""
+"Kaynak cihazın veya Eski Arşiv'in dosyalarını hedef cihaza taşır; aynı "
+"SHA-256 kopyaları otomatik temizler."
+msgstr ""
+
+#: src/paron/ui/archive_ops_cards.py:82
+msgid "Kaynak Arşiv:"
+msgstr ""
+
+#: src/paron/ui/archive_ops_cards.py:83 src/paron/ui/archive_view.py:91
+msgid "Hedef Cihaz:"
+msgstr ""
+
+#: src/paron/ui/archive_ops_cards.py:84
+msgid "Arşivleri Birleştir"
+msgstr ""
+
+#: src/paron/ui/archive_ops_cards.py:89
+msgid "Arşiv Birleştirme"
+msgstr ""
+
+#: src/paron/ui/archive_ops_cards.py:93
+msgid ""
+"Seçili cihazın arşiv dosyalarını ve profil kök dizinini yeni bir klasöre "
+"veya diske taşır."
+msgstr ""
+
+#: src/paron/ui/archive_ops_cards.py:95 src/paron/ui/archive_ops_cards.py:113
+msgid "Cihaz:"
+msgstr ""
+
+#: src/paron/ui/archive_ops_cards.py:97
+msgid "Hedef arşiv kök klasörü seçilmedi..."
+msgstr ""
+
+#: src/paron/ui/archive_ops_cards.py:98 src/paron/ui/archive_view.py:89
+msgid "Klasör Seç..."
+msgstr ""
+
+#: src/paron/ui/archive_ops_cards.py:101
+msgid "Hedef Klasör:"
+msgstr ""
+
+#: src/paron/ui/archive_ops_cards.py:102
+msgid "Arşivi Taşı"
+msgstr ""
+
+#: src/paron/ui/archive_ops_cards.py:107
+msgid "Arşivi Başka Klasöre Taşı"
+msgstr ""
+
+#: src/paron/ui/archive_ops_cards.py:111
+msgid ""
+"Seçili cihazın yedek defteri kayıtlarını ve isteğe bağlı olarak diskteki "
+"dosyalarını kalıcı siler."
+msgstr ""
+
+#: src/paron/ui/archive_ops_cards.py:114
+msgid "Diskteki dosyaları da kalıcı olarak sil"
+msgstr ""
+
+#: src/paron/ui/archive_ops_cards.py:117
+msgid "Arşivi Sil"
+msgstr ""
+
+#: src/paron/ui/archive_ops_cards.py:123
+msgid "Cihaz Arşivini Sil"
+msgstr ""
+
+#: src/paron/ui/archive_ops_cards.py:164 src/paron/ui/archive_ops_cards.py:184
+#: src/paron/ui/archive_view.py:99 src/paron/ui/archive_view.py:208
+#: src/paron/ui/auto_mirror_card.py:168 src/paron/ui/backup_panel.py:260
+#: src/paron/ui/backup_panel.py:355 src/paron/ui/bridge_panel.py:229
+#: src/paron/ui/bridge_panel.py:326 src/paron/ui/dedup_tab.py:148
+#: src/paron/ui/home_panel.py:323 src/paron/ui/notif_section.py:159
+#: src/paron/ui/pairing_dialog.py:133 src/paron/ui/preferences_dialog.py:292
+#: src/paron/ui/profile_editor.py:252 src/paron/ui/profile_editor.py:287
+#: src/paron/ui/tools_panel.py:159
+msgid "İptal"
+msgstr ""
+
+#: src/paron/ui/archive_ops_cards.py:182
+msgid "Yeni Arşiv Kök Klasörünü Seçin"
+msgstr ""
+
+#: src/paron/ui/archive_ops_cards.py:184 src/paron/ui/archive_view.py:208
+#: src/paron/ui/auto_mirror_card.py:168 src/paron/ui/backup_panel.py:417
+#: src/paron/ui/dedup_tab.py:148 src/paron/ui/preferences_dialog.py:292
+#: src/paron/ui/profile_editor.py:252
+msgid "Seç"
+msgstr ""
+
+#: src/paron/ui/archive_ops_cards.py:203
+msgid "Lütfen kaynak ve hedef cihazları seçin."
+msgstr ""
+
+#: src/paron/ui/archive_ops_cards.py:205
+msgid "Kaynak ve hedef cihaz aynı olamaz."
+msgstr ""
+
+#: src/paron/ui/archive_ops_cards.py:206
+#, python-brace-format
+msgid ""
+"'{src}' arşivi '{dst}' arşivine aktarılacak; hedef cihazda zaten bulunan "
+"kopyalar kaldırılacak."
+msgstr ""
+
+#: src/paron/ui/archive_ops_cards.py:209
+msgid "Arşivler birleştirilsin mi?"
+msgstr ""
+
+#: src/paron/ui/archive_ops_cards.py:209 src/paron/ui/mirror_pane.py:259
+msgid "Birleştir"
+msgstr ""
+
+#: src/paron/ui/archive_ops_cards.py:218
+msgid "Lütfen taşınacak cihazı seçin."
+msgstr ""
+
+#: src/paron/ui/archive_ops_cards.py:220
+msgid "Lütfen önce hedef klasörü seçin."
+msgstr ""
+
+#: src/paron/ui/archive_ops_cards.py:221
+#, python-brace-format
+msgid ""
+"'{name}' cihazının arşivi '{path}' konumuna taşınacak ve cihaz profili "
+"güncellenecek."
+msgstr ""
+
+#: src/paron/ui/archive_ops_cards.py:224
+msgid "Arşiv taşınsın mı?"
+msgstr ""
+
+#: src/paron/ui/archive_ops_cards.py:224
+msgid "Taşı"
+msgstr ""
+
+#: src/paron/ui/archive_ops_cards.py:233
+msgid "Lütfen arşivi silinecek cihazı seçin."
+msgstr ""
+
+#: src/paron/ui/archive_ops_cards.py:236
+#, python-brace-format
+msgid ""
+"'{name}' cihazının tüm arşiv kayıtları ve diskteki dosyaları kalıcı olarak "
+"silinecek!"
+msgstr ""
+
+#: src/paron/ui/archive_ops_cards.py:238
+#, python-brace-format
+msgid ""
+"'{name}' cihazının yalnızca yedek defteri kayıtları silinecek; diskteki "
+"dosyalar korunacak."
+msgstr ""
+
+#: src/paron/ui/archive_ops_cards.py:240
+msgid "Cihaz arşivi silinsin mi?"
+msgstr ""
+
+#: src/paron/ui/archive_ops_cards.py:240
+msgid "Kalıcı Olarak Sil"
+msgstr ""
+
+#: src/paron/ui/archive_ops_cards.py:258 src/paron/ui/backup_panel.py:327
+#, python-brace-format
+msgid "İşlem başarısız: {err}"
+msgstr ""
+
+#: src/paron/ui/archive_ops_cards.py:267
+#, python-brace-format
+msgid ""
+"Birleştirme tamamlandı: {moved} taşındı, {dedup} kopya temizlendi ({size} "
+"kazanıldı)."
+msgstr ""
+
+#: src/paron/ui/archive_ops_cards.py:276
+#, python-brace-format
+msgid "Arşiv taşındı: {moved} dosya ({upd} kayıt) → {root}"
+msgstr ""
+
+#: src/paron/ui/archive_ops_cards.py:285
+#, python-brace-format
+msgid ""
+"Arşiv silindi: {entries} kayıt, {files} dosya kaldırıldı ({size} boşaltıldı)."
+msgstr ""
+
+#: src/paron/ui/archive_view.py:69
+msgid "Arşiv Gezgini"
+msgstr ""
+
+#: src/paron/ui/archive_view.py:70
+msgid "Tekilleştirme"
+msgstr ""
+
+#: src/paron/ui/archive_view.py:71
+msgid "Arşiv İşlemleri"
+msgstr ""
+
+#: src/paron/ui/archive_view.py:82
+msgid "Dağınık Eski Telefon Yedeklerini İçe Aktar"
+msgstr ""
+
+#: src/paron/ui/archive_view.py:83
+msgid ""
+"Mevcut arşivdeki SHA-256 kopyaları otomatik atlanır; yeni dosyalar tarih ve "
+"kategoriye göre düzenlenir."
+msgstr ""
+
+#: src/paron/ui/archive_view.py:86
+msgid "Kaynak klasör seçilmedi..."
+msgstr ""
+
+#: src/paron/ui/archive_view.py:87
+msgid "Kaynak Klasör:"
+msgstr ""
+
+#: src/paron/ui/archive_view.py:93
+msgid "Dosyaları Taşı (Kopyalayıp Kaynağı Sil)"
+msgstr ""
+
+#: src/paron/ui/archive_view.py:97 src/paron/ui/backup_panel.py:129
+msgid "Önizle (Kuru Çalıştırma)"
+msgstr ""
+
+#: src/paron/ui/archive_view.py:98
+msgid "İçe Aktarmayı Başlat"
+msgstr ""
+
+#: src/paron/ui/archive_view.py:105 src/paron/ui/backup_panel.py:148
+#: src/paron/ui/backup_panel.py:164 src/paron/ui/mirror_pane.py:90
+msgid "Hazır"
+msgstr ""
+
+#: src/paron/ui/archive_view.py:155
+msgid "Eski Arşiv (İçe Aktarılan)"
+msgstr ""
+
+#: src/paron/ui/archive_view.py:175 src/paron/ui/archive_view.py:231
+#, python-brace-format
+msgid "Aynalanıyor... ({n} hedef)"
+msgstr ""
+
+#: src/paron/ui/archive_view.py:184
+#, python-brace-format
+msgid "{n} hata"
+msgstr ""
+
+#: src/paron/ui/archive_view.py:186
+#, python-brace-format
+msgid "{n} erişilemiyor"
+msgstr ""
+
+#: src/paron/ui/archive_view.py:188
+msgid "tümü güncel ✓"
+msgstr ""
+
+#: src/paron/ui/archive_view.py:190
+#, python-brace-format
+msgid "{ok}/{n} güncel"
+msgstr ""
+
+#: src/paron/ui/archive_view.py:192
+msgid "henüz aynalanmadı"
+msgstr ""
+
+#: src/paron/ui/archive_view.py:193
+#, python-brace-format
+msgid "{n} ayna hedefi • {detail}"
+msgstr ""
+
+#: src/paron/ui/archive_view.py:233
+msgid "Harici Disk veya NAS Hedef Klasörü Seçin"
+msgstr ""
+
+#: src/paron/ui/archive_view.py:241
+#, python-brace-format
+msgid "Kaynak arşiv dizini henüz yok: {path}"
+msgstr ""
+
+#: src/paron/ui/archive_view.py:244
+msgid "Aynalama başlatılıyor..."
+msgstr ""
+
+#: src/paron/ui/archive_view.py:251
+#, python-brace-format
+msgid "Aynalanıyor {d}/{t}: {f}"
+msgstr ""
+
+#: src/paron/ui/archive_view.py:268
+#, python-brace-format
+msgid "Aynalama başarısız: {err}"
+msgstr ""
+
+#: src/paron/ui/archive_view.py:270
+#, python-brace-format
+msgid "Aynalama tamamlandı: {copied} kopyalandı ({size}), {skip} atlandı."
+msgstr ""
+
+#: src/paron/ui/archive_view.py:278
+msgid "Eski Arşiv Klasörünü Seçin"
+msgstr ""
+
+#: src/paron/ui/archive_view.py:290
+msgid "Lütfen önce içe aktarılacak klasörü seçin."
+msgstr ""
+
+#: src/paron/ui/archive_view.py:299
+msgid "Önizleme çalıştırılıyor..."
+msgstr ""
+
+#: src/paron/ui/archive_view.py:299
+msgid "İçe aktarılıyor..."
+msgstr ""
+
+#: src/paron/ui/archive_view.py:308
+msgid "İptal ediliyor..."
+msgstr ""
+
+#: src/paron/ui/archive_view.py:327
+#, python-brace-format
+msgid "{s}/{t} taranıyor • Yeni: {imp} • Kopya atlandı: {dup}"
+msgstr ""
+
+#: src/paron/ui/archive_view.py:337
+msgid "İçe aktarma hatası"
+msgstr ""
+
+#: src/paron/ui/archive_view.py:338
+#, python-brace-format
+msgid "İçe aktarma başarısız: {err}"
+msgstr ""
+
+#: src/paron/ui/archive_view.py:340 src/paron/ui/backup_panel.py:272
+msgid "Önizleme"
+msgstr ""
+
+#: src/paron/ui/archive_view.py:340
+msgid "İçe aktarma"
+msgstr ""
+
+#: src/paron/ui/archive_view.py:341
+#, python-brace-format
+msgid ""
+"{mode} ({status}): {imp} yeni ({b_imp}), {dup} kopya atlandı ({b_sav} "
+"tasarruf), {err} hata."
+msgstr ""
+
+#: src/paron/ui/archive_view.py:345 src/paron/ui/backup_panel.py:27
+#: src/paron/ui/backup_panel.py:331
+msgid "Tamamlandı"
+msgstr ""
+
+#: src/paron/ui/auto_mirror_card.py:21
+msgid "Yalnızca yedek sonrası"
+msgstr ""
+
+#: src/paron/ui/auto_mirror_card.py:22
+msgid "Her 15 dakika"
+msgstr ""
+
+#: src/paron/ui/auto_mirror_card.py:23
+msgid "Her 30 dakika"
+msgstr ""
+
+#: src/paron/ui/auto_mirror_card.py:24
+msgid "Her 60 dakika"
+msgstr ""
+
+#: src/paron/ui/auto_mirror_card.py:41
+#, python-brace-format
+msgid "Güncel ✓ • {ts}"
+msgstr ""
+
+#: src/paron/ui/auto_mirror_card.py:41
+msgid "Güncel ✓"
+msgstr ""
+
+#: src/paron/ui/auto_mirror_card.py:43
+msgid "Erişilemiyor"
+msgstr ""
+
+#: src/paron/ui/auto_mirror_card.py:44 src/paron/ui/backup_panel.py:27
+#: src/paron/ui/backup_panel.py:326
+msgid "Hata"
+msgstr ""
+
+#: src/paron/ui/auto_mirror_card.py:46
+msgid "Henüz aynalanmadı"
+msgstr ""
+
+#: src/paron/ui/auto_mirror_card.py:68
+msgid "Otomatik Aynalama"
+msgstr ""
+
+#: src/paron/ui/auto_mirror_card.py:71
+msgid ""
+"Arşivinizi harici disk, NAS veya bulut senkron klasörü gibi bir veya birden "
+"fazla konumla otomatik güncel tutun."
+msgstr ""
+
+#: src/paron/ui/auto_mirror_card.py:79
+msgid "Yedek sonrası otomatik"
+msgstr ""
+
+#: src/paron/ui/auto_mirror_card.py:81
+msgid "Hedef Ekle"
+msgstr ""
+
+#: src/paron/ui/auto_mirror_card.py:82
+msgid "Tümünü Aynala"
+msgstr ""
+
+#: src/paron/ui/auto_mirror_card.py:110
+msgid ""
+"Henüz ayna hedefi eklenmedi. 'Hedef Ekle' ile harici disk, NAS veya bulut "
+"klasörü tanımlayın."
+msgstr ""
+
+#: src/paron/ui/auto_mirror_card.py:135
+msgid "Etkin"
+msgstr ""
+
+#: src/paron/ui/auto_mirror_card.py:136
+msgid "Hardlink"
+msgstr ""
+
+#: src/paron/ui/auto_mirror_card.py:136
+msgid ""
+"Aynı disk bölümünde ekstra yer kaplamadan bağlar; farklı diskte otomatik "
+"kopyalar"
+msgstr ""
+
+#: src/paron/ui/auto_mirror_card.py:137
+msgid "Silinenleri kaldır"
+msgstr ""
+
+#: src/paron/ui/auto_mirror_card.py:137
+msgid "Kaynak arşivden silinen dosyaları hedeften de kaldırır"
+msgstr ""
+
+#: src/paron/ui/auto_mirror_card.py:140 src/paron/ui/preferences_dialog.py:194
+msgid "Kaldır"
+msgstr ""
+
+#: src/paron/ui/auto_mirror_card.py:141
+msgid "Şimdi Aynala"
+msgstr ""
+
+#: src/paron/ui/auto_mirror_card.py:168
+msgid "Ayna Hedef Klasörünü Seçin"
+msgstr ""
+
+#: src/paron/ui/auto_mirror_card.py:179
+#, python-brace-format
+msgid "Ayna hedefi eklendi: {path}"
+msgstr ""
+
+#: src/paron/ui/auto_mirror_card.py:183
+msgid "Aynalama başlatılamadı veya zaten çalışıyor."
+msgstr ""
+
+#: src/paron/ui/auto_mirror_card.py:191
+msgid "Ayna hedefi kaldırıldı."
+msgstr ""
+
+#: src/paron/ui/backup_panel.py:27
+msgid "İptal Edildi"
+msgstr ""
+
+#: src/paron/ui/backup_panel.py:27
+msgid "Çalışıyor"
+msgstr ""
+
+#: src/paron/ui/backup_panel.py:28
+msgid "Taranan: 0 • Kopyalanan: 0 • Atlanan: 0 • Boşaltılan: 0 • Hata: 0"
+msgstr ""
+
+#: src/paron/ui/backup_panel.py:50
+msgid ""
+"Cihaz çevrimdışı — Önizleme veya yedekleme için cihazı USB veya Wi-Fi ile "
+"bağlayın."
+msgstr ""
+
+#: src/paron/ui/backup_panel.py:53
+msgid ""
+"ADB yetkilendirmesi bekleniyor — Telefon ekranındaki USB hata ayıklama "
+"onayını verin."
+msgstr ""
+
+#: src/paron/ui/backup_panel.py:54
+msgid ""
+"Profil yalnızca ADB kanalını istiyor, ancak yetkili ADB bağlantısı "
+"bulunamadı."
+msgstr ""
+
+#: src/paron/ui/backup_panel.py:55
+msgid ""
+"Profil yalnızca MTP kanalını istiyor, ancak cihazda MTP depolama erişimi "
+"bulunamadı."
+msgstr ""
+
+#: src/paron/ui/backup_panel.py:56
+msgid ""
+"Profil yalnızca Wi-Fi kanalını istiyor, ancak KDE Connect SFTP erişimi "
+"bulunamadı."
+msgstr ""
+
+#: src/paron/ui/backup_panel.py:57
+#, python-brace-format
+msgid ""
+"Seçili taşıma tercihi ({transport}) için kullanılabilir bir aktarım kanalı "
+"yok."
+msgstr ""
+
+#: src/paron/ui/backup_panel.py:76
+msgid "Rehberi vCard (.vcf) olarak yedekle"
+msgstr ""
+
+#: src/paron/ui/backup_panel.py:98
+msgid "Geçmişi Temizle"
+msgstr ""
+
+#: src/paron/ui/backup_panel.py:100
+msgid "Yedekleme Geçmişi"
+msgstr ""
+
+#: src/paron/ui/backup_panel.py:113
+msgid "Hedef:"
+msgstr ""
+
+#: src/paron/ui/backup_panel.py:117
+msgid "Cihaz seçilmedi"
+msgstr ""
+
+#: src/paron/ui/backup_panel.py:121
+msgid "Politika:"
+msgstr ""
+
+#: src/paron/ui/backup_panel.py:122
+msgid "Boşaltma:"
+msgstr ""
+
+#: src/paron/ui/backup_panel.py:124
+msgid "Etkin Profil ve Yedek Özeti"
+msgstr ""
+
+#: src/paron/ui/backup_panel.py:128
+msgid "Önizle"
+msgstr ""
+
+#: src/paron/ui/backup_panel.py:130
+msgid "Şimdi Yedekle"
+msgstr ""
+
+#: src/paron/ui/backup_panel.py:131
+msgid "İptal Et"
+msgstr ""
+
+#: src/paron/ui/backup_panel.py:136
+msgid "Uygulamalar"
+msgstr ""
+
+#: src/paron/ui/backup_panel.py:136
+msgid "Yüklü kullanıcı uygulamalarını listele ve APK yedeği al"
+msgstr ""
+
+#: src/paron/ui/backup_panel.py:137
+msgid "APK Kur"
+msgstr ""
+
+#: src/paron/ui/backup_panel.py:137
+msgid "PC'den cihaza APK kur"
+msgstr ""
+
+#: src/paron/ui/backup_panel.py:138
+msgid "Rehber (.vcf)"
+msgstr ""
+
+#: src/paron/ui/backup_panel.py:139
+msgid "SMS (.json)"
+msgstr ""
+
+#: src/paron/ui/backup_panel.py:139
+msgid "SMS mesajlarını JSON olarak yedekle"
+msgstr ""
+
+#: src/paron/ui/backup_panel.py:149 src/paron/ui/backup_panel.py:165
+msgid "Henüz işlem başlatılmadı."
+msgstr ""
+
+#: src/paron/ui/backup_panel.py:152
+msgid "Canlı İlerleme ve Sonuç"
+msgstr ""
+
+#: src/paron/ui/backup_panel.py:173
+#, python-brace-format
+msgid "Açık ({days} gün)"
+msgstr ""
+
+#: src/paron/ui/backup_panel.py:173
+#, python-brace-format
+msgid "Açık (Son {days} gün telefonda korunur)"
+msgstr ""
+
+#: src/paron/ui/backup_panel.py:173 src/paron/ui/mirror_pane.py:276
+msgid "Kapalı"
+msgstr ""
+
+#: src/paron/ui/backup_panel.py:173
+msgid "Kapalı (Telefondan dosya silinmez)"
+msgstr ""
+
+#: src/paron/ui/backup_panel.py:174
+#, python-brace-format
+msgid "{files} dosya • {size} • {offloaded} boşaltıldı"
+msgstr ""
+
+#: src/paron/ui/backup_panel.py:191
+msgid "İşlem Sürüyor"
+msgstr ""
+
+#: src/paron/ui/backup_panel.py:191
+msgid "Aktif yedekleme veya önizleme işlemi sürüyor..."
+msgstr ""
+
+#: src/paron/ui/backup_panel.py:196
+msgid "Cihaz Seçilmedi"
+msgstr ""
+
+#: src/paron/ui/backup_panel.py:196
+msgid "Cihaz seçilmedi."
+msgstr ""
+
+#: src/paron/ui/backup_panel.py:204
+#, python-brace-format
+msgid "{channel} Hazır"
+msgstr ""
+
+#: src/paron/ui/backup_panel.py:204
+#, python-brace-format
+msgid "Aktarım kanalı hazır: {channel}"
+msgstr ""
+
+#: src/paron/ui/backup_panel.py:209 src/paron/ui/bridge_panel.py:174
+#: src/paron/ui/home_panel.py:96 src/paron/ui/home_panel.py:202
+#: src/paron/ui/window.py:90
+msgid "Çevrimdışı"
+msgstr ""
+
+#: src/paron/ui/backup_panel.py:211
+msgid "ADB Onayı Bekliyor"
+msgstr ""
+
+#: src/paron/ui/backup_panel.py:213
+msgid "Kanal Hazır Değil"
+msgstr ""
+
+#: src/paron/ui/backup_panel.py:225
+msgid "Yetkili ADB bağlantısı gerekir."
+msgstr ""
+
+#: src/paron/ui/backup_panel.py:229
+msgid "KDE Connect veya yetkili ADB bağlantısı gerekir."
+msgstr ""
+
+#: src/paron/ui/backup_panel.py:243
+msgid "Bu cihaz için henüz yedekleme veya önizleme kaydı yok."
+msgstr ""
+
+#: src/paron/ui/backup_panel.py:249
+msgid "İlk 5 Kaydı Göster"
+msgstr ""
+
+#: src/paron/ui/backup_panel.py:249
+#, python-brace-format
+msgid "Tümünü Göster ({count})"
+msgstr ""
+
+#: src/paron/ui/backup_panel.py:258
+msgid "Yedekleme geçmişi temizlensin mi?"
+msgstr ""
+
+#: src/paron/ui/backup_panel.py:259
+msgid ""
+"Yalnızca bu cihazın geçmiş kayıt listesi silinir; yedeklenmiş dosyalarınız "
+"ve artımlı kayıt defteri korunur."
+msgstr ""
+
+#: src/paron/ui/backup_panel.py:260
+msgid "Temizle"
+msgstr ""
+
+#: src/paron/ui/backup_panel.py:268
+#, python-brace-format
+msgid "{count} geçmiş kaydı temizlendi."
+msgstr ""
+
+#: src/paron/ui/backup_panel.py:272
+msgid "Otomatik Yedek"
+msgstr ""
+
+#: src/paron/ui/backup_panel.py:272
+msgid "Yedek"
+msgstr ""
+
+#: src/paron/ui/backup_panel.py:278
+#, python-brace-format
+msgid ""
+"{copy_lbl}: {copied} • Atlanan: {skipped} • Boşaltılan: {offloaded} • Hata: "
+"{errors} • {size}"
+msgstr ""
+
+#: src/paron/ui/backup_panel.py:279 src/paron/ui/backup_panel.py:319
+msgid "Kopyalanacak"
+msgstr ""
+
+#: src/paron/ui/backup_panel.py:279 src/paron/ui/backup_panel.py:319
+msgid "Kopyalanan"
+msgstr ""
+
+#: src/paron/ui/backup_panel.py:287
+msgid "Bu cihaz için zaten aktif bir yedekleme çalışıyor."
+msgstr ""
+
+#: src/paron/ui/backup_panel.py:293
+msgid "Taranıyor..."
+msgstr ""
+
+#: src/paron/ui/backup_panel.py:294
+msgid "Cihaz dosyaları taranıyor..."
+msgstr ""
+
+#: src/paron/ui/backup_panel.py:306
+msgid "İptal ediliyor, mevcut dosya tamamlanıyor..."
+msgstr ""
+
+#: src/paron/ui/backup_panel.py:318
+msgid "Kaynak klasörler taranıyor..."
+msgstr ""
+
+#: src/paron/ui/backup_panel.py:319
+#, python-brace-format
+msgid ""
+"{copy_lbl}: {copied} • Atlanan: {skipped} • Boşaltılan: {offloaded} • Hata: "
+"{errors} • Taranan: {total}"
+msgstr ""
+
+#: src/paron/ui/backup_panel.py:325
+msgid "Bilinmeyen bir hata oluştu."
+msgstr ""
+
+#: src/paron/ui/backup_panel.py:332
+#, python-brace-format
+msgid ""
+"Önizleme ({status}): {copied} dosya kopyalanacak ({size}), {skipped} dosya "
+"atlanacak, {offloaded} dosya boşaltma adayı."
+msgstr ""
+
+#: src/paron/ui/backup_panel.py:332
+#, python-brace-format
+msgid ""
+"Sonuç ({status}): {copied} dosya kopyalandı ({size}), {skipped} dosya "
+"atlandı, {offloaded} dosya boşaltıldı, {errors} hata."
+msgstr ""
+
+#: src/paron/ui/backup_panel.py:334
+msgid "İlk hata:"
+msgstr ""
+
+#: src/paron/ui/backup_panel.py:377
+msgid "Yüklü Kullanıcı Uygulamaları (APK)"
+msgstr ""
+
+#: src/paron/ui/backup_panel.py:378 src/paron/ui/bridge_panel.py:308
+#: src/paron/ui/notif_section.py:117 src/paron/ui/tools_panel.py:250
+msgid "Kapat"
+msgstr ""
+
+#: src/paron/ui/backup_panel.py:382
+msgid "Paket adına göre filtrele..."
+msgstr ""
+
+#: src/paron/ui/backup_panel.py:384
+msgid "Listeleniyor..."
+msgstr ""
+
+#: src/paron/ui/backup_panel.py:392
+msgid "Kullanıcı uygulamaları listeleniyor..."
+msgstr ""
+
+#: src/paron/ui/backup_panel.py:403
+msgid "0 uygulama"
+msgstr ""
+
+#: src/paron/ui/backup_panel.py:404
+msgid "Yüklü üçüncü parti kullanıcı uygulaması bulunamadı."
+msgstr ""
+
+#: src/paron/ui/backup_panel.py:407
+#, python-brace-format
+msgid "{shown}/{total} uygulama"
+msgstr ""
+
+#: src/paron/ui/backup_panel.py:407
+#, python-brace-format
+msgid "{count} uygulama"
+msgstr ""
+
+#: src/paron/ui/backup_panel.py:408
+msgid "Aramayla eşleşen uygulama bulunamadı."
+msgstr ""
+
+#: src/paron/ui/backup_panel.py:413
+msgid "APK Yedeği Al"
+msgstr ""
+
+#: src/paron/ui/backup_panel.py:417
+msgid "APK Yedeği İçin Klasör Seçin"
+msgstr ""
+
+#: src/paron/ui/backup_panel.py:419
+msgid "Cihaza Kurulacak APK Dosyasını Seçin"
+msgstr ""
+
+#: src/paron/ui/backup_panel.py:419 src/paron/ui/preferences_dialog.py:194
+msgid "Kur"
+msgstr ""
+
+#: src/paron/ui/backup_panel.py:422
+msgid "Rehberi vCard Olarak Kaydet"
+msgstr ""
+
+#: src/paron/ui/backup_panel.py:422 src/paron/ui/backup_panel.py:433
+#: src/paron/ui/profile_editor.py:287 src/paron/ui/tools_panel.py:202
+#: src/paron/ui/tools_panel.py:206
+msgid "Kaydet"
+msgstr ""
+
+#: src/paron/ui/backup_panel.py:431
+msgid "Rehber yedeklenemedi."
+msgstr ""
+
+#: src/paron/ui/backup_panel.py:433
+msgid "SMS Mesajlarını JSON Olarak Kaydet"
+msgstr ""
+
+#: src/paron/ui/bridge_panel.py:85
+msgid "Ağı Yeniden Tara"
+msgstr ""
+
+#: src/paron/ui/bridge_panel.py:89
+msgid "Wi-Fi Köprü Motoru"
+msgstr ""
+
+#: src/paron/ui/bridge_panel.py:89
+msgid "Wi-Fi Bağlantı Durumu"
+msgstr ""
+
+#: src/paron/ui/bridge_panel.py:89
+msgid "Pil ve Şarj Durumu"
+msgstr ""
+
+#: src/paron/ui/bridge_panel.py:101 src/paron/ui/home_panel.py:120
+#: src/paron/ui/pairing_dialog.py:105
+msgid "Eşleştirme İsteği Gönder"
+msgstr ""
+
+#: src/paron/ui/bridge_panel.py:101 src/paron/ui/home_panel.py:120
+#: src/paron/ui/pairing_dialog.py:105
+msgid "Gelen İsteği Onayla"
+msgstr ""
+
+#: src/paron/ui/bridge_panel.py:104
+msgid "Bağlantı ve Pil Durumu"
+msgstr ""
+
+#: src/paron/ui/bridge_panel.py:111 src/paron/ui/help_content.py:187
+#: src/paron/ui/home_panel.py:125
+msgid "Telefonumu Bul"
+msgstr ""
+
+#: src/paron/ui/bridge_panel.py:111 src/paron/ui/home_panel.py:125
+msgid "Telefon çaldırma sinyali gönderildi."
+msgstr ""
+
+#: src/paron/ui/bridge_panel.py:111 src/paron/ui/home_panel.py:125
+msgid "Telefon çaldırılamadı."
+msgstr ""
+
+#: src/paron/ui/bridge_panel.py:112 src/paron/ui/home_panel.py:126
+msgid "Ping Gönder"
+msgstr ""
+
+#: src/paron/ui/bridge_panel.py:112 src/paron/ui/home_panel.py:126
+msgid "Cihaza ping gönderildi."
+msgstr ""
+
+#: src/paron/ui/bridge_panel.py:112 src/paron/ui/home_panel.py:126
+msgid "Ping gönderilemedi."
+msgstr ""
+
+#: src/paron/ui/bridge_panel.py:113 src/paron/ui/home_panel.py:127
+msgid "Panoyu Gönder"
+msgstr ""
+
+#: src/paron/ui/bridge_panel.py:113 src/paron/ui/home_panel.py:127
+msgid "Bilgisayar panosu cihaza gönderildi."
+msgstr ""
+
+#: src/paron/ui/bridge_panel.py:113 src/paron/ui/home_panel.py:127
+msgid "Pano gönderilemedi."
+msgstr ""
+
+#: src/paron/ui/bridge_panel.py:114 src/paron/ui/home_panel.py:128
+msgid "Dosya Gönder"
+msgstr ""
+
+#: src/paron/ui/bridge_panel.py:120
+msgid ""
+"İpucu: Dosyaları bu panelin üzerine sürükleyip bırakarak da "
+"gönderebilirsiniz."
+msgstr ""
+
+#: src/paron/ui/bridge_panel.py:121
+msgid "Hızlı Köprü Aksiyonları"
+msgstr ""
+
+#: src/paron/ui/bridge_panel.py:126 src/paron/ui/home_panel.py:131
+msgid "Paylaşılacak metin veya https://... bağlantısı yazın"
+msgstr ""
+
+#: src/paron/ui/bridge_panel.py:128 src/paron/ui/bridge_panel.py:229
+#: src/paron/ui/bridge_panel.py:326 src/paron/ui/home_panel.py:132
+#: src/paron/ui/home_panel.py:323 src/paron/ui/notif_section.py:159
+#: src/paron/ui/sms_section.py:54
+msgid "Gönder"
+msgstr ""
+
+#: src/paron/ui/bridge_panel.py:133
+msgid "Metin veya URL Gönder"
+msgstr ""
+
+#: src/paron/ui/bridge_panel.py:136 src/paron/ui/notif_section.py:44
+msgid "Bildirimleri Yenile"
+msgstr ""
+
+#: src/paron/ui/bridge_panel.py:141
+msgid "Canlı Telefon Bildirimleri"
+msgstr ""
+
+#: src/paron/ui/bridge_panel.py:155 src/paron/ui/notif_section.py:55
+#: src/paron/ui/notif_section.py:66
+msgid "Bildirimleri görmek için Wi-Fi köprüsünün bağlı olması gerekir."
+msgstr ""
+
+#: src/paron/ui/bridge_panel.py:159
+#, python-brace-format
+msgid "Çalışıyor ({backend})"
+msgstr ""
+
+#: src/paron/ui/bridge_panel.py:159
+msgid "Çalışıyor (org.kde.kdeconnect)"
+msgstr ""
+
+#: src/paron/ui/bridge_panel.py:160
+msgid "Kullanılamıyor — kdeconnectd çalışmıyor"
+msgstr ""
+
+#: src/paron/ui/bridge_panel.py:166 src/paron/ui/home_panel.py:226
+msgid "Şarj oluyor"
+msgstr ""
+
+#: src/paron/ui/bridge_panel.py:166
+msgid "Pilde"
+msgstr ""
+
+#: src/paron/ui/bridge_panel.py:172
+msgid "Servis bekleniyor"
+msgstr ""
+
+#: src/paron/ui/bridge_panel.py:172
+msgid ""
+"Sistemde KDE Connect servisi etkin değil. `kdeconnect` paketinin kurulu ve "
+"çalışır olduğundan emin olun."
+msgstr ""
+
+#: src/paron/ui/bridge_panel.py:173
+msgid "KDE Connect kimliği bağlı değil"
+msgstr ""
+
+#: src/paron/ui/bridge_panel.py:173
+msgid ""
+"Bu cihaza henüz bir Wi-Fi (KDE Connect) kimliği bağlanmamış. '+ Yeni Cihaz "
+"Ekle' üzerinden mevcut cihazla birleştirin."
+msgstr ""
+
+#: src/paron/ui/bridge_panel.py:174
+msgid ""
+"Telefonunuz aynı Wi-Fi ağında erişilebilir değil. Telefon ve bilgisayarın "
+"aynı ağda olduğunu doğrulayıp 'Ağı Yeniden Tara'ya tıklayın."
+msgstr ""
+
+#: src/paron/ui/bridge_panel.py:175
+msgid "Çevrimiçi — Eşleştirme Onayı Bekleniyor"
+msgstr ""
+
+#: src/paron/ui/bridge_panel.py:175
+msgid ""
+"Cihaz Wi-Fi ağında görüldü ancak KDE Connect eşleştirmesi tamamlanmamış. "
+"Telefonunuzdan eşleştirme isteğini onaylayın."
+msgstr ""
+
+#: src/paron/ui/bridge_panel.py:181
+msgid "Profilde bazı eşitlemeler kapalı"
+msgstr ""
+
+#: src/paron/ui/bridge_panel.py:182
+msgid "Çevrimiçi ve Eşleşmiş"
+msgstr ""
+
+#: src/paron/ui/bridge_panel.py:201 src/paron/ui/home_panel.py:294
+#: src/paron/ui/home_panel.py:296 src/paron/ui/pairing_dialog.py:299
+msgid "Eşleştirme isteği gönderilemedi."
+msgstr ""
+
+#: src/paron/ui/bridge_panel.py:203 src/paron/ui/home_panel.py:297
+msgid ""
+"Telefonunuza eşleştirme isteği gönderildi; telefon ekranından onaylayın."
+msgstr ""
+
+#: src/paron/ui/bridge_panel.py:210 src/paron/ui/home_panel.py:306
+#: src/paron/ui/home_panel.py:307 src/paron/ui/pairing_dialog.py:299
+msgid "Gelen eşleştirme isteği onaylanamadı."
+msgstr ""
+
+#: src/paron/ui/bridge_panel.py:212 src/paron/ui/home_panel.py:307
+msgid "Eşleştirme onaylandı."
+msgstr ""
+
+#: src/paron/ui/bridge_panel.py:218
+msgid "KDE Connect ağı yeniden tarandı."
+msgstr ""
+
+#: src/paron/ui/bridge_panel.py:228 src/paron/ui/home_panel.py:323
+msgid "Telefona Gönderilecek Dosyaları Seçin"
+msgstr ""
+
+#: src/paron/ui/bridge_panel.py:247 src/paron/ui/home_panel.py:330
+msgid "Dosya göndermek için cihazın Wi-Fi köprüsü bağlı olmalıdır."
+msgstr ""
+
+#: src/paron/ui/bridge_panel.py:255 src/paron/ui/home_panel.py:336
+#, python-brace-format
+msgid "{count} dosya cihaza gönderildi."
+msgstr ""
+
+#: src/paron/ui/bridge_panel.py:257 src/paron/ui/home_panel.py:336
+#, python-brace-format
+msgid "{sent}/{total} dosya gönderildi."
+msgstr ""
+
+#: src/paron/ui/bridge_panel.py:259 src/paron/ui/home_panel.py:336
+msgid "Dosya gönderimi başarısız oldu."
+msgstr ""
+
+#: src/paron/ui/bridge_panel.py:269 src/paron/ui/home_panel.py:343
+msgid "Bağlantı cihaza gönderildi."
+msgstr ""
+
+#: src/paron/ui/bridge_panel.py:269 src/paron/ui/home_panel.py:343
+msgid "Metin cihaza gönderildi."
+msgstr ""
+
+#: src/paron/ui/bridge_panel.py:269 src/paron/ui/home_panel.py:343
+msgid "Paylaşım gönderilemedi."
+msgstr ""
+
+#: src/paron/ui/bridge_panel.py:283
+msgid "Aktif telefon bildirimi yok."
+msgstr ""
+
+#: src/paron/ui/bridge_panel.py:291 src/paron/ui/notif_section.py:83
+#, python-brace-format
+msgid "{count} aktif bildirim yüklendi."
+msgstr ""
+
+#: src/paron/ui/bridge_panel.py:297 src/paron/ui/notif_section.py:111
+#: src/paron/ui/welcome_scenes.py:385
+msgid "Bildirim"
+msgstr ""
+
+#: src/paron/ui/bridge_panel.py:305 src/paron/ui/notif_section.py:116
+msgid "Yanıtla"
+msgstr ""
+
+#: src/paron/ui/bridge_panel.py:316 src/paron/ui/notif_section.py:153
+msgid "Bildirim kapatıldı."
+msgstr ""
+
+#: src/paron/ui/bridge_panel.py:318 src/paron/ui/notif_section.py:153
+msgid "Bildirim kapatılamadı."
+msgstr ""
+
+#: src/paron/ui/bridge_panel.py:324 src/paron/ui/notif_section.py:158
+msgid "Bildirimi Yanıtla"
+msgstr ""
+
+#: src/paron/ui/bridge_panel.py:330 src/paron/ui/notif_section.py:162
+msgid "Yanıtınızı yazın..."
+msgstr ""
+
+#: src/paron/ui/bridge_panel.py:340 src/paron/ui/notif_section.py:168
+msgid "Yanıt gönderildi."
+msgstr ""
+
+#: src/paron/ui/bridge_panel.py:340 src/paron/ui/notif_section.py:168
+msgid "Yanıt gönderilemedi."
+msgstr ""
+
+#: src/paron/ui/dedup_tab.py:102
+msgid ""
+"Kesin kopyaları ve benzer görselleri bulmak için kapsam seçip 'Arşivi Tara' "
+"düğmesine basın."
+msgstr ""
+
+#: src/paron/ui/dedup_tab.py:107
+msgid "Arşivi Tara"
+msgstr ""
+
+#: src/paron/ui/dedup_tab.py:111
+msgid "0: birebir görsel, 8: yaklaşık %87.5 ve üzeri benzerlik"
+msgstr ""
+
+#: src/paron/ui/dedup_tab.py:114
+msgid "Tarama bekleniyor"
+msgstr ""
+
+#: src/paron/ui/dedup_tab.py:115
+msgid "Benzerlik Eşiği (Hamming):"
+msgstr ""
+
+#: src/paron/ui/dedup_tab.py:126
+msgid "Tüm Paron Arşivi"
+msgstr ""
+
+#: src/paron/ui/dedup_tab.py:129
+msgid "Özel Klasör Seç..."
+msgstr ""
+
+#: src/paron/ui/dedup_tab.py:130
+msgid "Başka Klasör Seç..."
+msgstr ""
+
+#: src/paron/ui/dedup_tab.py:147
+msgid "Tekilleştirilecek Klasörü Seçin"
+msgstr ""
+
+#: src/paron/ui/dedup_tab.py:174
+msgid "Klasör taranıyor..."
+msgstr ""
+
+#: src/paron/ui/dedup_tab.py:174
+msgid "Görsel özetler (dHash) hazırlanıyor..."
+msgstr ""
+
+#: src/paron/ui/dedup_tab.py:193
+#, python-brace-format
+msgid "Klasör taranıyor: {done}/{total}"
+msgstr ""
+
+#: src/paron/ui/dedup_tab.py:199
+#, python-brace-format
+msgid "Görsel özetler hesaplanıyor: {done}/{total}"
+msgstr ""
+
+#: src/paron/ui/dedup_tab.py:200
+msgid "Kesin ve görsel benzer kopyalar aranıyor..."
+msgstr ""
+
+#: src/paron/ui/dedup_tab.py:202
+msgid "Kesin kopyalar aranıyor..."
+msgstr ""
+
+#: src/paron/ui/dedup_tab.py:216
+#, python-brace-format
+msgid "{exact} kesin grup • Görsel benzerlik kapalı • {size} kurtarılabilir"
+msgstr ""
+
+#: src/paron/ui/dedup_tab.py:219
+#, python-brace-format
+msgid "{exact} kesin grup • {near} benzer grup • {size} kurtarılabilir"
+msgstr ""
+
+#: src/paron/ui/dedup_tab.py:224
+msgid ""
+"Seçili kapsamda kesin kopya bulunamadı (görsel benzerlik kontrolü kapalı)."
+msgstr ""
+
+#: src/paron/ui/dedup_tab.py:225
+msgid ""
+"Harika! Seçili kapsamda kesin kopya veya eşik altında benzer görsel "
+"bulunamadı."
+msgstr ""
+
+#: src/paron/ui/dedup_tab.py:231
+msgid "Tarama hatası"
+msgstr ""
+
+#: src/paron/ui/dedup_tab.py:231
+#, python-brace-format
+msgid "Tekilleştirme taraması başarısız: {err}"
+msgstr ""
+
+#: src/paron/ui/dedup_tab.py:251 src/paron/ui/dedup_tab.py:367
+#, python-brace-format
+msgid "Kademe 1 — Kesin Kopyalar ({count} grup)"
+msgstr ""
+
+#: src/paron/ui/dedup_tab.py:256 src/paron/ui/dedup_tab.py:368
+#, python-brace-format
+msgid "Kademe 2 — Görsel Benzerlik Avcısı ({count} grup)"
+msgstr ""
+
+#: src/paron/ui/dedup_tab.py:265
+#, python-brace-format
+msgid "{count} kopya • Kurtarılabilir: {size}"
+msgstr ""
+
+#: src/paron/ui/dedup_tab.py:273
+msgid "Varsayılan uygulamada açmak için tıklayın"
+msgstr ""
+
+#: src/paron/ui/dedup_tab.py:279
+#, python-brace-format
+msgid ""
+"{count} benzer görsel • En düşük benzerlik: %{sim:.1f} • Kurtarılabilir: "
+"{size}"
+msgstr ""
+
+#: src/paron/ui/dedup_tab.py:293
+msgid "Çözünürlük yok"
+msgstr ""
+
+#: src/paron/ui/dedup_tab.py:294
+msgid "Varsayılan görüntüleyicide tam boy açmak için tıklayın"
+msgstr ""
+
+#: src/paron/ui/dedup_tab.py:296
+msgid "Önerilen"
+msgstr ""
+
+#: src/paron/ui/dedup_tab.py:296
+msgid "Benzer"
+msgstr ""
+
+#: src/paron/ui/dedup_tab.py:299
+#, python-brace-format
+msgid "Benzerlik: %{sim:.1f}"
+msgstr ""
+
+#: src/paron/ui/dedup_tab.py:316
+msgid "Benzer görseller temizlensin mi?"
+msgstr ""
+
+#: src/paron/ui/dedup_tab.py:316
+msgid "Kesin kopyalar temizlensin mi?"
+msgstr ""
+
+#: src/paron/ui/dedup_tab.py:317
+#, python-brace-format
+msgid ""
+"'{name}' dosyası korunacak, seçilen {count} dosya silinip {size} alan "
+"kurtarılacak."
+msgstr ""
+
+#: src/paron/ui/dedup_tab.py:325
+#, python-brace-format
+msgid "Temizlik hatası: {err}"
+msgstr ""
+
+#: src/paron/ui/dedup_tab.py:326
+#, python-brace-format
+msgid "{files} dosya silindi, {size} alan kurtarıldı."
+msgstr ""
+
+#: src/paron/ui/device_view.py:81
+msgid "Telefon Ekranını Göster / Gizle"
+msgstr ""
+
+#: src/paron/ui/device_view.py:106 src/paron/ui/mirror_pane.py:117
+msgid "Ana Ekran"
+msgstr ""
+
+#: src/paron/ui/device_view.py:107
+msgid "Yedekleme"
+msgstr ""
+
+#: src/paron/ui/device_view.py:108
+msgid "Cihaz Ayarları"
+msgstr ""
+
+#: src/paron/ui/help_content.py:50
+msgid "Başlangıç ve İlk Cihaz Eşleştirme"
+msgstr ""
+
+#: src/paron/ui/help_content.py:52
+msgid ""
+"Telefonunuzu USB veya Wi-Fi üzerinden tek seferde tanıtın, misafir cihazları "
+"güvenli biçimde onaylayın."
+msgstr ""
+
+#: src/paron/ui/help_content.py:55
+msgid "1. Yeni Cihaz Nasıl Eklenir?"
+msgstr ""
+
+#: src/paron/ui/help_content.py:56
+msgid ""
+"Sol kenar çubuğunun altındaki 'Yeni Cihaz Ekle' düğmesine tıklayın. Açılan 3 "
+"adımlı sihirbazda USB veya Wi-Fi üzerinden algılanan cihazlar listelenir. "
+"Cihazınıza anlaşılır bir ad verip eklediğinizde sol listedeki 'Tanınan "
+"Cihazlar' bölümüne kaydedilir."
+msgstr ""
+
+#: src/paron/ui/help_content.py:57
+msgid "2. Tek Seferlik Eşleştirme ve Misafir İzolasyonu"
+msgstr ""
+
+#: src/paron/ui/help_content.py:58
+msgid ""
+"Ortak Wi-Fi ağında görülen yabancı telefonlar ana listenize otomatik "
+"eklenmez. Yeni bir cihaz algılandığında kenar çubuğunun üstünde bilgi bandı "
+"belirir; yalnızca kendi cihazlarınızı 'Eşleştir' ile onaylarsınız."
+msgstr ""
+
+#: src/paron/ui/help_content.py:59
+msgid "3. USB ve Wi-Fi Kanallarını Birleştirme"
+msgstr ""
+
+#: src/paron/ui/help_content.py:60
+msgid ""
+"Aynı telefonu daha önce Wi-Fi ile eklediyseniz sonradan USB ile "
+"bağladığınızda ikinci kez yeni cihaz açmayın. Sihirbazın ilk adımında "
+"'Mevcut Cihaza Bağla (USB + Wi-Fi Birleştir)' seçeneğini işaretleyip var "
+"olan cihazınızı seçin."
+msgstr ""
+
+#: src/paron/ui/help_content.py:65
+msgid "F-Droid KDE Connect Kurulumu (Wi-Fi Köprüsü)"
+msgstr ""
+
+#: src/paron/ui/help_content.py:67
+msgid ""
+"Kablosuz dosya aktarımı, SFTP yedekleme, bildirim ve SMS köprüsü için "
+"telefon tarafında F-Droid KDE Connect kurun."
+msgstr ""
+
+#: src/paron/ui/help_content.py:70
+msgid "Neden Google Play Yerine F-Droid Sürümü?"
+msgstr ""
+
+#: src/paron/ui/help_content.py:71
+msgid ""
+"Google Play politika kısıtlamaları nedeniyle Play Store'daki KDE Connect "
+"sürümü telefonun tüm depolama alanına SFTP erişimi veremeyebilir ve arka "
+"planda kısıtlanabilir. F-Droid sürümü tam dosya erişimi ve kararlı Wi-Fi "
+"yedekleme sunar."
+msgstr ""
+
+#: src/paron/ui/help_content.py:72
+msgid "Kurulum ve Gerekli İzinler"
+msgstr ""
+
+#: src/paron/ui/help_content.py:73
+msgid ""
+"1) Telefonunuza f-droid.org üzerinden F-Droid uygulamasını kurun.\n"
+"2) F-Droid içinden 'KDE Connect' aratıp yükleyin.\n"
+"3) Uygulamada 'Dosya sistemi sunucusu (SFTP)' eklentisini açın ve tüm "
+"depolama erişimi iznini verin.\n"
+"4) Bildirim, SMS, Rehber ve Çağrı izinlerini onaylayarak Ana Ekran canlı "
+"köprüsünü etkinleştirin."
+msgstr ""
+
+#: src/paron/ui/help_content.py:77
+msgid "Cihaz Wi-Fi Listesinde Görünmüyorsa"
+msgstr ""
+
+#: src/paron/ui/help_content.py:78
+msgid ""
+"Bilgisayar ve telefonun aynı Wi-Fi ağında olduğundan emin olun. Ev "
+"yönlendiricisinde 'AP/İstemci İzolasyonu' kapalı olmalıdır. Yine de "
+"görünmezse 'Yeni Cihaz Ekle' penceresindeki 'Wi-Fi IP ile Bul' kutusuna "
+"telefondaki IP adresini yazıp 'IP Ekle' düğmesine basın."
+msgstr ""
+
+#: src/paron/ui/help_content.py:83
+msgid "USB & Kablosuz ADB (Geliştirici Seçenekleri)"
+msgstr ""
+
+#: src/paron/ui/help_content.py:85
+msgid ""
+"Yüksek hızlı USB/Wi-Fi yedekleme ve scrcpy ekran yansıtma için Android "
+"Geliştirici Seçeneklerini etkinleştirin."
+msgstr ""
+
+#: src/paron/ui/help_content.py:88
+msgid "Geliştirici Seçeneklerini Açma"
+msgstr ""
+
+#: src/paron/ui/help_content.py:89
+msgid ""
+"Telefonda Ayarlar > Telefon Hakkında > Yazılım Bilgileri yolunu açın ve "
+"'Derleme Numarası' (veya MIUI/HyperOS sürümü) üzerine 7 kez art arda "
+"dokunun. Ekran kilidiniz istendiğinde onaylayın."
+msgstr ""
+
+#: src/paron/ui/help_content.py:90
+msgid "USB Hata Ayıklama ve Bilgisayar Onayı"
+msgstr ""
+
+#: src/paron/ui/help_content.py:91
+msgid ""
+"Ayarlar > Geliştirici Seçenekleri menüsünden 'USB Hata Ayıklama' anahtarını "
+"açın. Telefonu USB kablosuyla Pardus'a bağladığınızda telefonda beliren RSA "
+"parmak izi penceresinde 'Bu bilgisayara her zaman izin ver' kutusunu "
+"işaretleyip 'İzin Ver' deyin."
+msgstr ""
+
+#: src/paron/ui/help_content.py:92
+msgid "Kablosuz ADB (Android 11+ Satır A ve Satır B)"
+msgstr ""
+
+#: src/paron/ui/help_content.py:93
+msgid ""
+"Kablo olmadan ekran yansıtma veya hızlı aktarım için telefonda 'Kablosuz "
+"Hata Ayıklama'yı açın:\n"
+"• Satır A (İlk Eşleştirme): Telefonda 'Eşleştirme koduyla cihaz eşleştir' "
+"ekranını açın; gösterilen IP:Port ve 6 haneli kodu sihirbazın 3. adımındaki "
+"eşleştirme satırına girin.\n"
+"• Satır B (Bağlantı): Eşleştirme sonrası ana Kablosuz Hata Ayıklama "
+"ekranındaki IP:Port bilgisini bağlantı alanına yazıp bağlanın. Cihaz USB ile "
+"bağlıyken tek tıkla kablosuz ADB'ye de geçebilirsiniz."
+msgstr ""
+
+#: src/paron/ui/help_content.py:100
+msgid "Akıllı Yedekleme ve Güvenli Boşaltma"
+msgstr ""
+
+#: src/paron/ui/help_content.py:102
+msgid ""
+"Fotoğraf, video, belge, APK, rehber ve SMS'lerinizi SHA-256 hash "
+"doğrulamasıyla güvenle yedekleyin ve yer açın."
+msgstr ""
+
+#: src/paron/ui/help_content.py:105
+msgid "Önizleme ve Şimdi Yedekle"
+msgstr ""
+
+#: src/paron/ui/help_content.py:106
+msgid ""
+"Sol listeden cihazınızı seçip 'Yedekleme' sekmesine geçin. 'Önizleme' "
+"düğmesi önce kopyalanacak yeni dosyaları, atlanacak mevcut kopyaları ve "
+"toplam boyutu hesaplar. Hazır olduğunuzda 'Şimdi Yedekle' ile aktarımı "
+"başlatın."
+msgstr ""
+
+#: src/paron/ui/help_content.py:107
+msgid "Doğrulamalı Güvenli Boşaltma ve Son X Gün Koruması"
+msgstr ""
+
+#: src/paron/ui/help_content.py:108
+msgid ""
+"Telefondan dosya silme varsayılan olarak kapalıdır. 'Güvenli Boşaltma'yı "
+"açtığınızda Paron yalnızca hedef diske eksiksiz aktarılan ve SHA-256 "
+"bütünlük doğrulaması %100 onaylanan dosyaları telefondan kaldırır. 'Son X "
+"gün içindekileri koru' ayarıyla yeni çekilen fotoğraf ve videolarınızı "
+"telefonda tutabilirsiniz."
+msgstr ""
+
+#: src/paron/ui/help_content.py:109
+msgid "Otomatik Yedekleme, APK, Rehber ve SMS"
+msgstr ""
+
+#: src/paron/ui/help_content.py:110
+msgid ""
+"Cihaz ayarlarından 'Cihaz bağlandığında otomatik yedekle' veya periyodik "
+"zamanlama tanımlayabilirsiniz. Ayrıca yüklü uygulamaların APK yedeğini, "
+"Rehberi (.vcf) ve SMS mesajlarını da tek yedekleme görevine dahil "
+"edebilirsiniz."
+msgstr ""
+
+#: src/paron/ui/help_content.py:115
+msgid "Tekilleştirme (Hardlink ve Görsel Benzerlik)"
+msgstr ""
+
+#: src/paron/ui/help_content.py:117
+msgid ""
+"Birebir aynı dosyalar için diskte sıfır ekstra alan harcayın ve görsel "
+"olarak benzer fotoğrafları tespit edin."
+msgstr ""
+
+#: src/paron/ui/help_content.py:120
+msgid "Kopya Dosya Politikaları"
+msgstr ""
+
+#: src/paron/ui/help_content.py:121
+msgid ""
+"Yedekleme veya profil ayarlarında 3 mod seçebilirsiniz:\n"
+"• Kesin Kopyaları Atla: SHA-256 defterinde zaten varsa dosyayı yeniden "
+"kopyalamaz.\n"
+"• Hardlink ile Yer Kazan: Aynı dosya sisteminde farklı klasör/cihaz "
+"görünümleri oluştururken diskte yalnızca tek veri bloğu tutar.\n"
+"• Tümünü Koru: Tekilleştirme uygulamadan her kopyayı ayrı saklar."
+msgstr ""
+
+#: src/paron/ui/help_content.py:125
+msgid "dHash Görsel Benzerlik Avcısı"
+msgstr ""
+
+#: src/paron/ui/help_content.py:126
+msgid ""
+"Sol alttaki 'Arşiv ve Tekilleştirme' > 'Tekilleştirme' sekmesinden tüm "
+"arşivde veya seçili klasörde görsel benzerlik taraması başlatabilirsiniz. "
+"Paron algısal dHash parmak iziyle seri çekimleri veya yeniden "
+"boyutlandırılmış kopyaları yakalar."
+msgstr ""
+
+#: src/paron/ui/help_content.py:127
+msgid "Hamming Eşiği ve Güvenli Temizlik"
+msgstr ""
+
+#: src/paron/ui/help_content.py:128
+msgid ""
+"Hamming eşiği küçüldükçe (ör. 4-6) yalnızca neredeyse özdeş kareler eşleşir; "
+"büyüdükçe (ör. 10-12) farklı açılar da listelenir. Sonuçları yan yana "
+"önizleyip yalnızca saklamak istemediklerinizi bilinçli biçimde "
+"kaldırabilirsiniz."
+msgstr ""
+
+#: src/paron/ui/help_content.py:133
+msgid "Arşiv Gezgini ve Arşiv İşlemleri"
+msgstr ""
+
+#: src/paron/ui/help_content.py:135
+msgid ""
+"Telefon bağlı değilken bile tüm yedeklerinizi arayın, önizleyin; eski "
+"arşivlerinizi düzenli Paron yapısına aktarın."
+msgstr ""
+
+#: src/paron/ui/help_content.py:138
+msgid "Çevrimdışı Arama, Önizleme ve Çoklu Seçim"
+msgstr ""
+
+#: src/paron/ui/help_content.py:139
+msgid ""
+"Sol alttan 'Arşiv ve Tekilleştirme' > 'Arşiv Gezgini'ni açın. Ad, cihaz, "
+"medya türü veya tarih filtresiyle telefon bağlı olmasa bile anında arama "
+"yapabilirsiniz. Küçük resim önizlemeleriyle dosyaları inceleyin; sağ tık "
+"menüsüyle açın, panoya kopyalayın veya Ctrl/Shift ile çoklu seçim yapıp "
+"toplu işlem uygulayın."
+msgstr ""
+
+#: src/paron/ui/help_content.py:140
+msgid "Eski Arşivi İçe Aktar"
+msgstr ""
+
+#: src/paron/ui/help_content.py:141
+msgid ""
+"'Arşiv İşlemleri' sekmesinden bilgisayarınızdaki dağınık eski telefon yedek "
+"klasörlerini seçebilirsiniz. Paron dosyaları EXIF/tarih bilgisine göre "
+"düzenler ve SHA-256 hash defterine işler; böylece sonraki yedeklerde aynı "
+"fotoğraflar tekrar kopyalanmaz."
+msgstr ""
+
+#: src/paron/ui/help_content.py:142
+msgid "Arşiv Birleştirme, Taşıma ve Silme"
+msgstr ""
+
+#: src/paron/ui/help_content.py:143
+msgid ""
+"Aynı sekmeden farklı cihaz veya eski arşiv kayıtlarını birleştirebilir, "
+"arşiv kök klasörünü başka bir diske taşıyabilir ya da seçili arşiv "
+"kayıtlarını temizleyebilirsiniz."
+msgstr ""
+
+#: src/paron/ui/help_content.py:148
+msgid "Otomatik Aynalama ve Bulut Senkronu"
+msgstr ""
+
+#: src/paron/ui/help_content.py:150
+msgid ""
+"Arşivinizi harici USB disk, NAS veya Nextcloud/Syncthing klasörlerine "
+"otomatik ve güvenli biçimde aynalayın."
+msgstr ""
+
+#: src/paron/ui/help_content.py:153
+msgid "Çoklu Hedef ve Bulut Klasörü Ekleme"
+msgstr ""
+
+#: src/paron/ui/help_content.py:154
+msgid ""
+"Arşiv veya genel ayarlar üzerinden birden fazla aynalama hedefi "
+"ekleyebilirsiniz. Nextcloud, Syncthing veya Dropbox senkron klasörünüzü "
+"hedef göstererek yedeklerin otomatik buluta akmasını sağlayabilirsiniz."
+msgstr ""
+
+#: src/paron/ui/help_content.py:155
+msgid "Aynı Diskte Sıfır Alan Harcayan Hardlink Aynalama"
+msgstr ""
+
+#: src/paron/ui/help_content.py:156
+msgid ""
+"Hedef klasör ana arşivle aynı dosya sistemindeyse Paron kopya oluşturmak "
+"yerine hardlink kullanır; böylece örneğin bulut klasöründe 0 bayt ekstra "
+"disk alanı harcanır. Farklı fiziksel disklerde artımlı kopyalama yapılır."
+msgstr ""
+
+#: src/paron/ui/help_content.py:157
+msgid "Harici USB / NAS Mount Koruması ve Silme Politikası"
+msgstr ""
+
+#: src/paron/ui/help_content.py:158
+msgid ""
+"Harici disk veya ağ paylaşımı bağlı değilken Paron boş bağlama noktasına "
+"(mount point) yazıp kök diskinizi doldurmaz; hedef doğrulanmazsa işlemi "
+"güvenle atlar. Silinen dosyaların hedefte korunup korunmayacağını hedef "
+"politikasından seçebilirsiniz."
+msgstr ""
+
+#: src/paron/ui/help_content.py:163
+msgid "Ekran Yansıtma ve Sanal Webcam (scrcpy)"
+msgstr ""
+
+#: src/paron/ui/help_content.py:165
+msgid ""
+"Telefon ekranınızı Paron içinde canlı kontrol edin, ekran kapalıyken "
+"yayınlayın veya telefon kamerasını webcam yapın."
+msgstr ""
+
+#: src/paron/ui/help_content.py:168
+msgid "Gömülü Canlı Ekran ve Harici Pencere"
+msgstr ""
+
+#: src/paron/ui/help_content.py:169
+msgid ""
+"ADB yetkili cihaz seçiliyken sağ üstteki ekran yansıtma düğmesine tıklayarak "
+"telefon ekranını doğrudan Paron penceresinin sağ sütununda (3. sütun) açıp "
+"fare/klavye ile yönetebilirsiniz. İsterseniz araçlar bölümünden bağımsız "
+"harici pencere olarak da başlatabilirsiniz."
+msgstr ""
+
+#: src/paron/ui/help_content.py:170
+msgid "Ekranı Kapatarak Yansıtma ve Performans"
+msgstr ""
+
+#: src/paron/ui/help_content.py:171
+msgid ""
+"Telefonun fiziksel ekranını kapalı tutup yalnızca bilgisayardan görüntülemek "
+"için 'Ekranı Kapat' seçeneğini kullanın; böylece pil ve ısınma azalır. "
+"Çözünürlük, bit hızı ve 'Her Zaman Üstte' seçenekleri cihaz profilinden "
+"özelleştirilebilir."
+msgstr ""
+
+#: src/paron/ui/help_content.py:172
+msgid "Sanal Webcam (v4l2loopback)"
+msgstr ""
+
+#: src/paron/ui/help_content.py:173
+msgid ""
+"Pardus üzerinde `v4l2loopback` çekirdek modülü etkinse telefon kamerasını "
+"'Paron Webcam' sanal kamera aygıtına yönlendirebilirsiniz. Ardından Firefox, "
+"Chrome/Meet, OBS Studio veya Zoom içinde doğrudan kameranız olarak "
+"seçebilirsiniz."
+msgstr ""
+
+#: src/paron/ui/help_content.py:178
+msgid "Canlı Köprü: Bildirimler, SMS, Pano ve Dosya Paylaşımı"
+msgstr ""
+
+#: src/paron/ui/help_content.py:180
+msgid ""
+"Bildirimleri görün, SMS yanıtlayın, panoyu paylaşın ve sürükle-bırak ile "
+"anında dosya gönderin."
+msgstr ""
+
+#: src/paron/ui/help_content.py:183
+msgid "Ana Ekran Kartları, Bildirim ve SMS"
+msgstr ""
+
+#: src/paron/ui/help_content.py:184
+msgid ""
+"Cihazın 'Ana Ekran' sekmesinde anlık pil yüzdesi, şarj durumu, depolama "
+"çubuğu, son bildirimler ve SMS konuşma akışı yer alır. Bilgisayardan gelen "
+"bildirimleri görebilir, yeni SMS yazıp yanıtlayabilirsiniz."
+msgstr ""
+
+#: src/paron/ui/help_content.py:185
+msgid "Pano Paylaşımı ve Sürükle-Bırak Dosya Gönderme"
+msgstr ""
+
+#: src/paron/ui/help_content.py:186
+msgid ""
+"Metin veya bağlantıları telefonla paylaşmak için pano düğmelerini kullanın; "
+"bilgisayarınızdaki herhangi bir dosyayı Ana Ekran'daki bırakma alanına "
+"sürükleyip bırakarak kablosuz gönderin. 'Genel Tercihler' içinden dosya "
+"yöneticisi sağ tık menüsünü de kurabilirsiniz."
+msgstr ""
+
+#: src/paron/ui/help_content.py:188
+msgid ""
+"Telefonunuz ev içinde kaybolduğunda Ana Ekran'daki 'Telefonumu Bul' düğmesi "
+"cihaz sessiz modda olsa bile yüksek sesle çaldırarak yerini bulmanızı sağlar."
+msgstr ""
+
+#: src/paron/ui/help_content.py:193
+msgid "Cihaz Profilleri, Genel Tercihler ve Sorun Giderme (SSS)"
+msgstr ""
+
+#: src/paron/ui/help_content.py:195
+msgid ""
+"Miras/özel ayar mantığını anlayın, sistem tepsisini yönetin ve sık "
+"karşılaşılan bağlantı sorunlarını çözün."
+msgstr ""
+
+#: src/paron/ui/help_content.py:198
+msgid "Miras ve Cihaz Bazlı Özel Ayarlar"
+msgstr ""
+
+#: src/paron/ui/help_content.py:199
+msgid ""
+"Sol üstteki 'Genel Tercihler' > 'Varsayılan Cihaz Şablonu' tüm cihazlar için "
+"temel kuralları belirler. Herhangi bir cihazın 'Cihaz Ayarları' sekmesinde "
+"değiştirdiğiniz ayarlar mavi kenar şeridi ve 'Özel' rozetiyle işaretlenir; "
+"diğer cihazları etkilemeden yalnızca o cihazda geçerli olur."
+msgstr ""
+
+#: src/paron/ui/help_content.py:200
+msgid "Sistem Tepsisi ve Dil Ayarları"
+msgstr ""
+
+#: src/paron/ui/help_content.py:201
+msgid ""
+"'Genel Tercihler' > 'Genel Uygulama' sekmesinden pencere kapatıldığında "
+"sistem tepsisinde çalışmaya devam etme davranışını, uygulama dilini (Türkçe/"
+"İngilizce) ve masaüstü/dosya yöneticisi entegrasyonunu yönetebilirsiniz."
+msgstr ""
+
+#: src/paron/ui/help_content.py:202
+msgid "Sık Sorulan Sorunlar ve Hızlı Çözümler"
+msgstr ""
+
+#: src/paron/ui/help_content.py:203
+msgid ""
+"• Cihaz görünmüyor: Aynı Wi-Fi'da olduğunuzdan ve telefonda F-Droid KDE "
+"Connect'in açık olduğundan emin olun; gerekirse IP ile ekleyin.\n"
+"• ADB 'yetkisiz' görünüyor: USB kablosunu çıkarıp takın ve telefon "
+"ekranındaki 'USB Hata Ayıklamaya İzin Ver' onayını kabul edin.\n"
+"• Yedekleme dosyaları göremiyor: Telefonda KDE Connect SFTP eklentisinin ve "
+"'Tüm dosyalara erişim' izninin açık olduğunu kontrol edin.\n"
+"• Sanal Webcam görünmüyor: `sudo modprobe v4l2loopback exclusive_caps=1` "
+"modülünün yüklü olduğunu ve tarayıcıyı yeniden başlattığınızı doğrulayın."
+msgstr ""
+
+#: src/paron/ui/help_dialog.py:77 src/paron/ui/help_dialog.py:79
+msgid "Paron Yardım Merkezi"
+msgstr ""
+
+#: src/paron/ui/help_dialog.py:102
+msgid "Konularda ve içerikte ara..."
+msgstr ""
+
+#: src/paron/ui/help_dialog.py:134
+#, python-brace-format
+msgid "{count} konu eşleşti"
+msgstr ""
+
+#: src/paron/ui/help_dialog.py:134
+msgid "Eşleşen konu yok"
+msgstr ""
+
+#: src/paron/ui/help_dialog.py:208
+msgid "Aramanızla eşleşen yardım konusu bulunamadı."
+msgstr ""
+
+#: src/paron/ui/help_dialog.py:209
+msgid "Aramayı Temizle"
+msgstr ""
+
+#: src/paron/ui/home_panel.py:79
+msgid "SMS Aksiyonları"
+msgstr ""
+
+#: src/paron/ui/home_panel.py:91
+msgid "Cihaz Durumu"
+msgstr ""
+
+#: src/paron/ui/home_panel.py:98
+msgid "Bluetooth Açık"
+msgstr ""
+
+#: src/paron/ui/home_panel.py:98
+msgid "Konum Açık"
+msgstr ""
+
+#: src/paron/ui/home_panel.py:99
+msgid "NFC Açık"
+msgstr ""
+
+#: src/paron/ui/home_panel.py:107
+msgid "Depolama ve Telemetriyi Yenile"
+msgstr ""
+
+#: src/paron/ui/home_panel.py:112 src/paron/ui/home_panel.py:244
+msgid "Depolama ve pil sağlığı için Wi-Fi veya ADB bağlantısı bekleniyor."
+msgstr ""
+
+#: src/paron/ui/home_panel.py:128
+msgid "Dosyalara Göz At"
+msgstr ""
+
+#: src/paron/ui/home_panel.py:136
+msgid "Dosyaları telefona göndermek için buraya sürükleyip bırakın"
+msgstr ""
+
+#: src/paron/ui/home_panel.py:139
+msgid "Köprü Aksiyonları"
+msgstr ""
+
+#: src/paron/ui/home_panel.py:187
+msgid "Mobil şebeke"
+msgstr ""
+
+#: src/paron/ui/home_panel.py:198 src/paron/ui/home_panel.py:202
+#: src/paron/ui/pairing_guides.py:84
+msgid "Wi-Fi"
+msgstr ""
+
+#: src/paron/ui/home_panel.py:199 src/paron/ui/window.py:90
+msgid "Çevrimiçi"
+msgstr ""
+
+#: src/paron/ui/home_panel.py:200 src/paron/ui/pairing_guides.py:85
+msgid "ADB Yetkisi Bekleniyor"
+msgstr ""
+
+#: src/paron/ui/home_panel.py:207
+msgid "Bağlı"
+msgstr ""
+
+#: src/paron/ui/home_panel.py:210
+msgid "Wi-Fi bağlı"
+msgstr ""
+
+#: src/paron/ui/home_panel.py:210
+msgid "Wi-Fi bağlı değil"
+msgstr ""
+
+#: src/paron/ui/home_panel.py:220
+msgid "Mobil şebeke bilgisi yok"
+msgstr ""
+
+#: src/paron/ui/home_panel.py:226 src/paron/ui/home_panel.py:239
+msgid "Pil"
+msgstr ""
+
+#: src/paron/ui/home_panel.py:227
+msgid "Pil bilgisi yok"
+msgstr ""
+
+#: src/paron/ui/home_panel.py:235
+#, python-brace-format
+msgid "{used} / {total} (%{pct:.0f} dolu • {free} boş)"
+msgstr ""
+
+#: src/paron/ui/home_panel.py:236
+msgid "Depolama"
+msgstr ""
+
+#: src/paron/ui/home_panel.py:242
+msgid "Depolama bilgisi okunamadı."
+msgstr ""
+
+#: src/paron/ui/home_panel.py:243
+msgid "Gerçek depolama ve pil sağlığı için ADB bağlantısı gerekir."
+msgstr ""
+
+#: src/paron/ui/home_panel.py:283
+msgid "Depolama ve cihaz telemetrisi güncellendi."
+msgstr ""
+
+#: src/paron/ui/home_panel.py:283
+msgid "Telemetri okunamadı."
+msgstr ""
+
+#: src/paron/ui/home_panel.py:319
+msgid ""
+"Telefon dosyaları açılamadı. Wi-Fi erişimi için F-Droid KDE Connect kurup "
+"'Dosya sistemi erişimi' iznini açın."
+msgstr ""
+
+#: src/paron/ui/mirror_dock.py:20
+msgid "Ekran yansıtma için yetkili ADB bağlantısı gerekli"
+msgstr ""
+
+#: src/paron/ui/mirror_dock.py:21
+msgid "Telefon Ekranını Göster ve Yansıtmayı Başlat"
+msgstr ""
+
+#: src/paron/ui/mirror_dock.py:22
+msgid "Telefon Ekranını Gizle ve Yansıtmayı Durdur"
+msgstr ""
+
+#: src/paron/ui/mirror_pane.py:82 src/paron/ui/mirror_pane.py:88
+#: src/paron/ui/mirror_pane.py:89
+msgid "Telefon Ekranı"
+msgstr ""
+
+#: src/paron/ui/mirror_pane.py:96 src/paron/ui/mirror_pane.py:259
+msgid "Ayır"
+msgstr ""
+
+#: src/paron/ui/mirror_pane.py:97 src/paron/ui/mirror_pane.py:259
+msgid "Bağımsız pencereye ayır"
+msgstr ""
+
+#: src/paron/ui/mirror_pane.py:111
+msgid "Ekran yansıtma başlatılıyor…"
+msgstr ""
+
+#: src/paron/ui/mirror_pane.py:117
+msgid "◀"
+msgstr ""
+
+#: src/paron/ui/mirror_pane.py:117 src/paron/ui/pairing_dialog.py:134
+msgid "Geri"
+msgstr ""
+
+#: src/paron/ui/mirror_pane.py:117
+msgid "●"
+msgstr ""
+
+#: src/paron/ui/mirror_pane.py:117
+msgid "■"
+msgstr ""
+
+#: src/paron/ui/mirror_pane.py:117
+msgid "Son Uygulamalar"
+msgstr ""
+
+#: src/paron/ui/mirror_pane.py:119
+msgid "Telefon Ekranını Aç / Kapat"
+msgstr ""
+
+#: src/paron/ui/mirror_pane.py:122
+msgid "Sesi Azalt"
+msgstr ""
+
+#: src/paron/ui/mirror_pane.py:123
+msgid "Sesi Artır"
+msgstr ""
+
+#: src/paron/ui/mirror_pane.py:129
+msgid "Geçerli bir cihaz seri numarası bulunamadı."
+msgstr ""
+
+#: src/paron/ui/mirror_pane.py:139 src/paron/ui/mirror_pane.py:207
+msgid "Bağlanıyor..."
+msgstr ""
+
+#: src/paron/ui/mirror_pane.py:175
+msgid "Durduruldu"
+msgstr ""
+
+#: src/paron/ui/mirror_pane.py:181 src/paron/ui/mirror_pane.py:220
+#, python-brace-format
+msgid "Canlı {w}x{h}"
+msgstr ""
+
+#: src/paron/ui/mirror_pane.py:181
+msgid "Canlı"
+msgstr ""
+
+#: src/paron/ui/mirror_pane.py:198
+msgid "GStreamer video widget'ı oluşturulamadı."
+msgstr ""
+
+#: src/paron/ui/mirror_pane.py:201
+msgid "Bağlantı başarısız."
+msgstr ""
+
+#: src/paron/ui/mirror_pane.py:211
+msgid "Bağlantı sonlandı."
+msgstr ""
+
+#: src/paron/ui/mirror_pane.py:212
+msgid "Bağlantı kesildi"
+msgstr ""
+
+#: src/paron/ui/mirror_pane.py:259
+msgid "Paron penceresine geri birleştir"
+msgstr ""
+
+#: src/paron/ui/mirror_pane.py:276
+msgid "Açık"
+msgstr ""
+
+#: src/paron/ui/mirror_pane.py:277
+#, python-brace-format
+msgid "Telefon Ekranını Aç / Kapat ({state})"
+msgstr ""
+
+#: src/paron/ui/notif_section.py:45 src/paron/ui/notif_section.py:102
+msgid "Tüm Bildirimleri Göster"
+msgstr ""
+
+#: src/paron/ui/notif_section.py:46
+msgid "Tüm Bildirimleri Temizle"
+msgstr ""
+
+#: src/paron/ui/notif_section.py:90
+#, python-brace-format
+msgid "Bildirimler ({count})"
+msgstr ""
+
+#: src/paron/ui/notif_section.py:90
+msgid "Bildirimler"
+msgstr ""
+
+#: src/paron/ui/notif_section.py:102
+msgid "İlk 2 Bildirimi Göster"
+msgstr ""
+
+#: src/paron/ui/notif_section.py:103
+msgid "Aktif bildirim yok."
+msgstr ""
+
+#: src/paron/ui/notif_section.py:146
+msgid "Tüm bildirimler temizlendi."
+msgstr ""
+
+#: src/paron/ui/notif_section.py:146
+#, python-brace-format
+msgid "{done}/{total} bildirim temizlendi."
+msgstr ""
+
+#: src/paron/ui/notif_section.py:146 src/paron/ui/notif_section.py:148
+msgid "Bildirimler temizlenemedi."
+msgstr ""
+
+#: src/paron/ui/pairing_dialog.py:35 src/paron/ui/pairing_dialog.py:45
+#: src/paron/ui/welcome_tour.py:178 src/paron/ui/window.py:230
+msgid "Yeni Cihaz Ekle"
+msgstr ""
+
+#: src/paron/ui/pairing_dialog.py:47 src/paron/ui/pairing_dialog.py:70
+#: src/paron/ui/pairing_guides.py:176 src/paron/ui/welcome_tour.py:180
+msgid "Yeniden Tara"
+msgstr ""
+
+#: src/paron/ui/pairing_dialog.py:71
+msgid "USB veya Wi-Fi ile görülen cihazı seçin ya da IP ile ekleyin."
+msgstr ""
+
+#: src/paron/ui/pairing_dialog.py:82
+msgid "Wi-Fi IP ile Bul (örn. 192.168.1.35)"
+msgstr ""
+
+#: src/paron/ui/pairing_dialog.py:83
+msgid "IP Ekle"
+msgstr ""
+
+#: src/paron/ui/pairing_dialog.py:85
+msgid ""
+"Otomatik bulunmazsa telefonda Ayarlar → Wi-Fi → bağlı ağ ayrıntılarından IP "
+"adresini girin."
+msgstr ""
+
+#: src/paron/ui/pairing_dialog.py:91
+msgid "Yeni Cihaz Olarak Ekle"
+msgstr ""
+
+#: src/paron/ui/pairing_dialog.py:92
+msgid "Cihaz Adı"
+msgstr ""
+
+#: src/paron/ui/pairing_dialog.py:94
+msgid "Mevcut Cihaza Bağla (USB + Wi-Fi Birleştir)"
+msgstr ""
+
+#: src/paron/ui/pairing_dialog.py:105
+msgid "Durumu Kontrol Et"
+msgstr ""
+
+#: src/paron/ui/pairing_dialog.py:107
+msgid "Wi-Fi eşleştirmeyi şimdilik atla"
+msgstr ""
+
+#: src/paron/ui/pairing_dialog.py:108
+msgid "Canlı Eşleştirme Durumu"
+msgstr ""
+
+#: src/paron/ui/pairing_dialog.py:112
+msgid "ADB Durumu"
+msgstr ""
+
+#: src/paron/ui/pairing_dialog.py:114
+msgid "USB ADB Durumunu Kontrol Et"
+msgstr ""
+
+#: src/paron/ui/pairing_dialog.py:115
+msgid ""
+"USB kablosu algılandı. Telefondaki 'USB hata ayıklamaya izin verilsin mi?' "
+"istemini onaylayın."
+msgstr ""
+
+#: src/paron/ui/pairing_dialog.py:117
+msgid "Eşleme IP:Port (ör. 192.168.1.35:37123)"
+msgstr ""
+
+#: src/paron/ui/pairing_dialog.py:117 src/paron/ui/tools_panel.py:246
+msgid "6 Haneli Kod"
+msgstr ""
+
+#: src/paron/ui/pairing_dialog.py:118 src/paron/ui/tools_panel.py:247
+msgid "Eşle"
+msgstr ""
+
+#: src/paron/ui/pairing_dialog.py:120
+msgid "Bağlantı IP:Port (ör. 192.168.1.35:41235)"
+msgstr ""
+
+#: src/paron/ui/pairing_dialog.py:120 src/paron/ui/tools_panel.py:247
+msgid "Bağla"
+msgstr ""
+
+#: src/paron/ui/pairing_dialog.py:123
+msgid "ADB kurulumunu şimdilik atla (sonra eklenebilir)"
+msgstr ""
+
+#: src/paron/ui/pairing_dialog.py:124
+msgid "Kablosuz ADB — Satır A (Tek Seferlik Eşleme):"
+msgstr ""
+
+#: src/paron/ui/pairing_dialog.py:124
+msgid "Kablosuz ADB — Satır B (Bağlantı):"
+msgstr ""
+
+#: src/paron/ui/pairing_dialog.py:134
+msgid "İleri"
+msgstr ""
+
+#: src/paron/ui/pairing_dialog.py:134
+msgid "Tamamla"
+msgstr ""
+
+#: src/paron/ui/pairing_dialog.py:245
+msgid "Eşleşti ✓"
+msgstr ""
+
+#: src/paron/ui/pairing_dialog.py:246
+msgid "KDE Connect Wi-Fi köprüsü hazır. 'İleri' ile devam edebilirsiniz."
+msgstr ""
+
+#: src/paron/ui/pairing_dialog.py:249
+msgid "Durum: Cihaza şu anda erişilemiyor"
+msgstr ""
+
+#: src/paron/ui/pairing_dialog.py:249
+msgid ""
+"Telefon ve bilgisayarın aynı Wi-Fi ağında olduğundan emin olup 'Durumu "
+"Kontrol Et'e tıklayın."
+msgstr ""
+
+#: src/paron/ui/pairing_dialog.py:251
+msgid "Durum: Onay Bekleniyor"
+msgstr ""
+
+#: src/paron/ui/pairing_dialog.py:251
+msgid ""
+"Eşleştirme isteği gönderip telefonunuzdan onaylayın veya telefondan gelen "
+"isteği onaylayın."
+msgstr ""
+
+#: src/paron/ui/pairing_dialog.py:256 src/paron/ui/pairing_dialog.py:270
+msgid "Seçili Cihaz"
+msgstr ""
+
+#: src/paron/ui/pairing_dialog.py:259
+msgid "Wi-Fi (KDE Connect) kanalı algılanmadı."
+msgstr ""
+
+#: src/paron/ui/pairing_dialog.py:259
+msgid ""
+"Bu cihaz yalnızca USB ile bağlı görünüyor; doğrudan 'İleri' ile devam "
+"edebilirsiniz."
+msgstr ""
+
+#: src/paron/ui/pairing_dialog.py:262
+msgid "Durum: KDE Connect kimliği veya servisi henüz hazır değil"
+msgstr ""
+
+#: src/paron/ui/pairing_dialog.py:262
+msgid ""
+"İsterseniz 'Wi-Fi eşleştirmeyi şimdilik atla' kutusunu işaretleyip devam "
+"edebilirsiniz."
+msgstr ""
+
+#: src/paron/ui/pairing_dialog.py:273
+msgid "✓ ADB Bağlantısı Doğrulandı"
+msgstr ""
+
+#: src/paron/ui/pairing_dialog.py:289
+msgid "IP ekleniyor..."
+msgstr ""
+
+#: src/paron/ui/pairing_dialog.py:290
+msgid "IP eklendi, cihaz aranıyor..."
+msgstr ""
+
+#: src/paron/ui/pairing_dialog.py:290
+msgid "Geçerli bir IP adresi veya sunucu adı girin."
+msgstr ""
+
+#: src/paron/ui/pairing_dialog.py:296
+msgid "Eşleştirme isteği gönderiliyor..."
+msgstr ""
+
+#: src/paron/ui/pairing_dialog.py:296
+msgid "Eşleştirme isteği onaylanıyor..."
+msgstr ""
+
+#: src/paron/ui/pairing_dialog.py:299
+msgid "Eşleştirme isteği gönderildi; telefonunuzdan onaylayın."
+msgstr ""
+
+#: src/paron/ui/pairing_dialog.py:299
+msgid "Gelen eşleştirme isteği onaylandı."
+msgstr ""
+
+#: src/paron/ui/pairing_dialog.py:315 src/paron/ui/tools_panel.py:257
+msgid "Kablosuz ADB eşleştiriliyor..."
+msgstr ""
+
+#: src/paron/ui/pairing_dialog.py:315
+msgid "Eşleme başarılı. Şimdi Satır B ile bağlanın."
+msgstr ""
+
+#: src/paron/ui/pairing_dialog.py:322 src/paron/ui/tools_panel.py:262
+msgid "Kablosuz ADB bağlanıyor..."
+msgstr ""
+
+#: src/paron/ui/pairing_guides.py:19
+msgid "Hazırlık"
+msgstr ""
+
+#: src/paron/ui/pairing_guides.py:19
+msgid "Cihaz Bul"
+msgstr ""
+
+#: src/paron/ui/pairing_guides.py:20
+msgid "Wi-Fi Köprü"
+msgstr ""
+
+#: src/paron/ui/pairing_guides.py:20
+msgid "ADB"
+msgstr ""
+
+#: src/paron/ui/pairing_guides.py:20
+msgid "Özet"
+msgstr ""
+
+#: src/paron/ui/pairing_guides.py:23
+msgid "Adım 1/5 — Hazırlık: Ne Yapacağız ve Neden?"
+msgstr ""
+
+#: src/paron/ui/pairing_guides.py:24
+msgid "Adım 2/5 — Cihazı Bul, Seç ve Adlandır"
+msgstr ""
+
+#: src/paron/ui/pairing_guides.py:25
+msgid "Adım 3/5 — Wi-Fi Köprüsü Eşleştirme & Doğrulama"
+msgstr ""
+
+#: src/paron/ui/pairing_guides.py:26
+msgid "Adım 4/5 — Ekran Yansıtma, Webcam & Hızlı Aktarım (ADB)"
+msgstr ""
+
+#: src/paron/ui/pairing_guides.py:27
+msgid "Adım 5/5 — Kurulum Özeti & Tamamla"
+msgstr ""
+
+#: src/paron/ui/pairing_guides.py:84
+msgid "USB"
+msgstr ""
+
+#: src/paron/ui/pairing_guides.py:86
+msgid "KDE Connect"
+msgstr ""
+
+#: src/paron/ui/pairing_guides.py:96
+msgid "Android Cihaz"
+msgstr ""
+
+#: src/paron/ui/pairing_guides.py:135
+msgid "Kablosuz Bağlantı (F-Droid KDE Connect)"
+msgstr ""
+
+#: src/paron/ui/pairing_guides.py:136
+msgid ""
+"<b>Neden gerekli?</b> Bildirimler, SMS, pano paylaşımı, kablosuz dosya "
+"gönderimi ve Wi-Fi yedekleme için."
+msgstr ""
+
+#: src/paron/ui/pairing_guides.py:137
+msgid ""
+"<b>Neden Google Play yerine F-Droid?</b> Google Play politikaları dosya "
+"sistemi (SFTP) ve SMS/rehber erişimini kısıtlar. Açık kaynaklı resmi F-Droid "
+"sürümünde bu kısıtlamalar yoktur."
+msgstr ""
+
+#: src/paron/ui/pairing_guides.py:138
+#, python-brace-format
+msgid ""
+"<b>Nasıl kurulur?</b>\n"
+"1. Telefonunuzda <a href=\"{home}\">f-droid.org</a> adresini açın.\n"
+"2. F-Droid uygulamasını indirip kurun.\n"
+"3. F-Droid içinden <a href=\"{app}\">KDE Connect</a> uygulamasını kurun.\n"
+"4. Bilgisayarla aynı Wi-Fi ağına bağlanıp <i>Dosya Sistemi Erişimi</i> ve "
+"<i>Bildirim</i> izinlerini açın."
+msgstr ""
+
+#: src/paron/ui/pairing_guides.py:140
+msgid "USB Kablo (İsteğe Bağlı / Hızlı Yol)"
+msgstr ""
+
+#: src/paron/ui/pairing_guides.py:141
+msgid ""
+"<b>Neden faydalı?</b> Büyük fotoğraf yedeklerinde en yüksek hız ve ekran "
+"yansıtma/webcam için en kararlı bağlantı."
+msgstr ""
+
+#: src/paron/ui/pairing_guides.py:142
+msgid ""
+"<b>Nasıl?</b> USB ile takıp telefon bildiriminden <i>\"Dosya Aktarımı\"</i> "
+"seçin."
+msgstr ""
+
+#: src/paron/ui/pairing_guides.py:144
+msgid "✓ Bir cihaz şimdiden algılandı, doğrudan devam edebilirsiniz."
+msgstr ""
+
+#: src/paron/ui/pairing_guides.py:147
+msgid "Hazırlığı tamamladım (F-Droid KDE Connect kurdum veya USB bağladım)"
+msgstr ""
+
+#: src/paron/ui/pairing_guides.py:155
+msgid "Wi-Fi Köprüsü Eşleştirme Rehberi"
+msgstr ""
+
+#: src/paron/ui/pairing_guides.py:156
+msgid ""
+"<b>Neden gerekli?</b> Şifreli karşılıklı onay; aynı ağdaki yabancı "
+"cihazların verilerinize erişmesini önler."
+msgstr ""
+
+#: src/paron/ui/pairing_guides.py:157
+msgid ""
+"<b>Nasıl?</b> Aşağıdan \"Eşleştirme İsteği Gönder\"e basın → telefonda "
+"\"Kabul Et\"e dokunun → Paron otomatik doğrular."
+msgstr ""
+
+#: src/paron/ui/pairing_guides.py:158
+#, python-brace-format
+msgid ""
+"İpucu: Dosya aktarımı için <a href=\"{url}\">F-Droid KDE Connect</a> içinde "
+"<i>Dosya sistemi erişimi</i> izninin açık olduğundan emin olun."
+msgstr ""
+
+#: src/paron/ui/pairing_guides.py:164
+msgid "ADB Neden Gerekli ve Nasıl Açılır?"
+msgstr ""
+
+#: src/paron/ui/pairing_guides.py:165
+msgid ""
+"<b>Neden gerekli? (İsteğe Bağlı)</b> Gömülü ekran yansıtma, sanal webcam, "
+"APK/SMS yedekleme ve en hızlı yedekleme için."
+msgstr ""
+
+#: src/paron/ui/pairing_guides.py:166
+msgid ""
+"<b>Geliştirici Seçenekleri Nasıl Açılır?</b>\n"
+"1. Telefonda <i>Ayarlar → Telefon Hakkında</i> menüsüne girin.\n"
+"2. <i>Derleme Numarası</i>'na 7 kez dokunun.\n"
+"3. <i>Geliştirici Seçenekleri</i>'ni açın.\n"
+"4. <i>USB Hata Ayıklama</i> veya <i>Kablosuz Hata Ayıklama</i>'yı "
+"etkinleştirin."
+msgstr ""
+
+#: src/paron/ui/pairing_guides.py:174
+msgid "Yeni Cihaz Algılanmadı"
+msgstr ""
+
+#: src/paron/ui/pairing_guides.py:175
+msgid ""
+"USB'de 'Dosya Aktarımı / USB Hata Ayıklama'yı veya Wi-Fi'de F-Droid KDE "
+"Connect'i açıp tarayın."
+msgstr ""
+
+#: src/paron/ui/pairing_guides.py:183
+msgid "Seçim ve Bağlantı Özeti"
+msgstr ""
+
+#: src/paron/ui/pairing_guides.py:184
+msgid "Tamamla'ya bastığınızda cihazınız sol listede açılır."
+msgstr ""
+
+#: src/paron/ui/pairing_guides.py:194
+msgid "Birleştirilecek Mevcut Cihaz"
+msgstr ""
+
+#: src/paron/ui/pairing_guides.py:194
+msgid "Yeni Cihaz Adı"
+msgstr ""
+
+#: src/paron/ui/pairing_guides.py:196
+msgid "✓ Doğrulandı"
+msgstr ""
+
+#: src/paron/ui/pairing_guides.py:197
+msgid "○ Sonra kurulacak"
+msgstr ""
+
+#: src/paron/ui/pairing_guides.py:198
+msgid "Wi-Fi Köprüsü"
+msgstr ""
+
+#: src/paron/ui/pairing_guides.py:199
+msgid "ADB Bağlantısı"
+msgstr ""
+
+#: src/paron/ui/preferences_dialog.py:25
+msgid "Türkçe"
+msgstr ""
+
+#: src/paron/ui/preferences_dialog.py:26
+msgid "English"
+msgstr ""
+
+#: src/paron/ui/preferences_dialog.py:58 src/paron/ui/preferences_dialog.py:67
+#: src/paron/ui/window.py:222
+msgid "Genel Tercihler"
+msgstr ""
+
+#: src/paron/ui/preferences_dialog.py:77
+msgid "Genel Uygulama"
+msgstr ""
+
+#: src/paron/ui/preferences_dialog.py:78
+msgid "Varsayılan Cihaz Şablonu"
+msgstr ""
+
+#: src/paron/ui/preferences_dialog.py:157
+msgid "Pencere ve Sistem Tepsisi"
+msgstr ""
+
+#: src/paron/ui/preferences_dialog.py:158
+msgid "Pencere kapatıldığında tepside çalışmaya devam et"
+msgstr ""
+
+#: src/paron/ui/preferences_dialog.py:159
+msgid ""
+"Kapat düğmesine basıldığında uygulama arka planda cihazları izlemeyi sürdürür"
+msgstr ""
+
+#: src/paron/ui/preferences_dialog.py:161
+msgid "Başlangıçta sistem tepsisinde küçültülmüş başlat"
+msgstr ""
+
+#: src/paron/ui/preferences_dialog.py:163
+msgid "Tanınan cihaz bağlandığında masaüstü bildirimi göster"
+msgstr ""
+
+#: src/paron/ui/preferences_dialog.py:166
+msgid "Dil ve Yerelleştirme"
+msgstr ""
+
+#: src/paron/ui/preferences_dialog.py:166
+msgid "Dil değişikliği yeni açılan pencerelerde tam olarak etkinleşir."
+msgstr ""
+
+#: src/paron/ui/preferences_dialog.py:172
+msgid "Arayüz Dili"
+msgstr ""
+
+#: src/paron/ui/preferences_dialog.py:174
+msgid "Dosya Yöneticisi Entegrasyonu"
+msgstr ""
+
+#: src/paron/ui/preferences_dialog.py:177
+msgid "Dosya Yöneticisi Sağ Tık Menüsü (Dolphin / Nautilus)"
+msgstr ""
+
+#: src/paron/ui/preferences_dialog.py:184
+msgid "Kurulu — Dolphin ve Nautilus sağ tık menüleri etkin."
+msgstr ""
+
+#: src/paron/ui/preferences_dialog.py:186
+#, python-brace-format
+msgid "Kısmen kurulu (Dolphin: {d}, Nautilus: {n})."
+msgstr ""
+
+#: src/paron/ui/preferences_dialog.py:187
+#: src/paron/ui/preferences_dialog.py:188
+msgid "Kurulu"
+msgstr ""
+
+#: src/paron/ui/preferences_dialog.py:187
+#: src/paron/ui/preferences_dialog.py:188
+msgid "Kurulu değil"
+msgstr ""
+
+#: src/paron/ui/preferences_dialog.py:191
+msgid ""
+"Kurulu değil — Dosyalara sağ tıklayıp doğrudan telefona göndermek için kurun."
+msgstr ""
+
+#: src/paron/ui/preferences_dialog.py:198
+msgid "Dosya yöneticisi sağ tık menüleri kaldırıldı."
+msgstr ""
+
+#: src/paron/ui/preferences_dialog.py:198
+msgid "Dolphin ve Nautilus sağ tık menüleri kuruldu."
+msgstr ""
+
+#: src/paron/ui/preferences_dialog.py:206 src/paron/ui/profile_editor.py:84
+msgid "Yedekleme ve Klasörler"
+msgstr ""
+
+#: src/paron/ui/preferences_dialog.py:207
+msgid "Özel ayar yapılmamış tüm tanınan cihazlar bu varsayılanları miras alır."
+msgstr ""
+
+#: src/paron/ui/preferences_dialog.py:209
+msgid "Varsayılan Yedekleme Kök Klasörü"
+msgstr ""
+
+#: src/paron/ui/preferences_dialog.py:210
+msgid "Varsayılan Klasör Şablonu"
+msgstr ""
+
+#: src/paron/ui/preferences_dialog.py:211 src/paron/ui/profile_editor.py:87
+msgid "Kaynak Klasörler (virgülle)"
+msgstr ""
+
+#: src/paron/ui/preferences_dialog.py:212 src/paron/ui/profile_editor.py:88
+msgid "Hariç Tutulan Klasörler"
+msgstr ""
+
+#: src/paron/ui/preferences_dialog.py:213
+msgid "Dahil Edilen Uzantılar"
+msgstr ""
+
+#: src/paron/ui/preferences_dialog.py:214 src/paron/ui/profile_editor.py:90
+msgid "Hariç Tutulan Uzantılar"
+msgstr ""
+
+#: src/paron/ui/preferences_dialog.py:216 src/paron/ui/profile_editor.py:92
+msgid "Tekilleştirme ve Güvenli Boşaltma"
+msgstr ""
+
+#: src/paron/ui/preferences_dialog.py:217 src/paron/ui/profile_editor.py:93
+msgid "Tekilleştirme Modu"
+msgstr ""
+
+#: src/paron/ui/preferences_dialog.py:218 src/paron/ui/profile_editor.py:94
+msgid "Görsel Benzerlik Kontrolü"
+msgstr ""
+
+#: src/paron/ui/preferences_dialog.py:220 src/paron/ui/profile_editor.py:95
+msgid "Doğrulamalı Güvenli Boşaltma"
+msgstr ""
+
+#: src/paron/ui/preferences_dialog.py:222 src/paron/ui/profile_editor.py:96
+msgid "Telefonda Tutulacak Son Gün"
+msgstr ""
+
+#: src/paron/ui/preferences_dialog.py:223 src/paron/ui/profile_editor.py:97
+msgid "Bağlanınca Otomatik Yedekle"
+msgstr ""
+
+#: src/paron/ui/preferences_dialog.py:226 src/paron/ui/profile_editor.py:99
+msgid "Bağlantı ve Ekran Yansıtma"
+msgstr ""
+
+#: src/paron/ui/preferences_dialog.py:227 src/paron/ui/profile_editor.py:100
+msgid "Tercih Edilen Bağlantı Kanalı"
+msgstr ""
+
+#: src/paron/ui/preferences_dialog.py:228 src/paron/ui/profile_editor.py:101
+msgid "Yansıtırken Telefon Ekranını Kapat"
+msgstr ""
+
+#: src/paron/ui/preferences_dialog.py:230 src/paron/ui/profile_editor.py:102
+msgid "Maksimum Çözünürlük (px)"
+msgstr ""
+
+#: src/paron/ui/preferences_dialog.py:231 src/paron/ui/profile_editor.py:103
+msgid "Ses Yönlendirmeyi Etkinleştir"
+msgstr ""
+
+#: src/paron/ui/preferences_dialog.py:233 src/paron/ui/profile_editor.py:104
+msgid "Çift Yönlü Pano Eşitleme"
+msgstr ""
+
+#: src/paron/ui/preferences_dialog.py:235 src/paron/ui/profile_editor.py:105
+msgid "Bildirim Eşitleme"
+msgstr ""
+
+#: src/paron/ui/preferences_dialog.py:280 src/paron/ui/profile_editor.py:159
+msgid "Klasör Seç"
+msgstr ""
+
+#: src/paron/ui/preferences_dialog.py:285 src/paron/ui/profile_editor.py:155
+msgid "Uygula"
+msgstr ""
+
+#: src/paron/ui/preferences_dialog.py:292
+msgid "Varsayılan Yedekleme Klasörü Seçin"
+msgstr ""
+
+#: src/paron/ui/preferences_dialog.py:326
+msgid "Dil tercihi kaydedildi."
+msgstr ""
+
+#: src/paron/ui/profile_editor.py:20
+msgid "Otomatik (En Uygun Kanal)"
+msgstr ""
+
+#: src/paron/ui/profile_editor.py:20
+msgid "ADB (USB Hata Ayıklama)"
+msgstr ""
+
+#: src/paron/ui/profile_editor.py:21
+msgid "MTP (Dosya Aktarımı)"
+msgstr ""
+
+#: src/paron/ui/profile_editor.py:21
+msgid "Wi-Fi (KDE Connect Köprüsü)"
+msgstr ""
+
+#: src/paron/ui/profile_editor.py:24
+msgid "Kesin Kopyaları Atla"
+msgstr ""
+
+#: src/paron/ui/profile_editor.py:24 src/paron/ui/welcome_scenes.py:41
+msgid "Hardlink ile Yer Kazan"
+msgstr ""
+
+#: src/paron/ui/profile_editor.py:24
+msgid "Tüm Dosyaları Koru"
+msgstr ""
+
+#: src/paron/ui/profile_editor.py:27
+msgid "Arka Kamera"
+msgstr ""
+
+#: src/paron/ui/profile_editor.py:27
+msgid "Ön Kamera"
+msgstr ""
+
+#: src/paron/ui/profile_editor.py:30
+msgid "640×480 (SD)"
+msgstr ""
+
+#: src/paron/ui/profile_editor.py:30
+msgid "1280×720 (HD)"
+msgstr ""
+
+#: src/paron/ui/profile_editor.py:30
+msgid "1920×1080 (Full HD)"
+msgstr ""
+
+#: src/paron/ui/profile_editor.py:71 src/paron/ui/profile_editor.py:228
+msgid "Tüm Ayarları Varsayılana Sıfırla"
+msgstr ""
+
+#: src/paron/ui/profile_editor.py:77
+msgid "Cihaz Profili Politikası"
+msgstr ""
+
+#: src/paron/ui/profile_editor.py:78
+msgid "Değiştirilmeyen ayarlar Genel Varsayılan şablonu otomatik miras alır."
+msgstr ""
+
+#: src/paron/ui/profile_editor.py:85
+msgid "Yedekleme Kök Klasörü"
+msgstr ""
+
+#: src/paron/ui/profile_editor.py:86
+msgid "Klasör Şablonu"
+msgstr ""
+
+#: src/paron/ui/profile_editor.py:89
+msgid "Dahil Edilen Uzantılar (boş = tümü)"
+msgstr ""
+
+#: src/paron/ui/profile_editor.py:95
+msgid ""
+"Yalnızca %100 hash doğrulaması sonrası eski dosyaları telefondan kaldırır"
+msgstr ""
+
+#: src/paron/ui/profile_editor.py:96
+msgid "Boşaltma sırasında son X günün dosyaları cihazda bırakılır"
+msgstr ""
+
+#: src/paron/ui/profile_editor.py:102
+msgid "0 değeri orijinal cihaz çözünürlüğünü korur"
+msgstr ""
+
+#: src/paron/ui/profile_editor.py:107
+msgid "Webcam (Sanal Kamera)"
+msgstr ""
+
+#: src/paron/ui/profile_editor.py:108
+msgid "Varsayılan Webcam Kamerası"
+msgstr ""
+
+#: src/paron/ui/profile_editor.py:109
+msgid "Webcam Çözünürlüğü"
+msgstr ""
+
+#: src/paron/ui/profile_editor.py:110
+msgid "Webcam Video Aygıtı"
+msgstr ""
+
+#: src/paron/ui/profile_editor.py:112
+msgid "Cihaz Yönetimi"
+msgstr ""
+
+#: src/paron/ui/profile_editor.py:113 src/paron/ui/profile_editor.py:286
+msgid "Cihazı Yeniden Adlandır"
+msgstr ""
+
+#: src/paron/ui/profile_editor.py:113
+msgid "Sol kenar çubuğu ve yedek klasörlerinde görünen adı değiştirir"
+msgstr ""
+
+#: src/paron/ui/profile_editor.py:113
+msgid "Yeniden Adlandır"
+msgstr ""
+
+#: src/paron/ui/profile_editor.py:114
+msgid "Cihazı Unut / Kaldır"
+msgstr ""
+
+#: src/paron/ui/profile_editor.py:114
+msgid "Cihaz tanınanlar listesinden silinir ve yeniden misafir statüsüne düşer"
+msgstr ""
+
+#: src/paron/ui/profile_editor.py:114
+msgid "Unut"
+msgstr ""
+
+#: src/paron/ui/profile_editor.py:142
+msgid "Özel"
+msgstr ""
+
+#: src/paron/ui/profile_editor.py:144
+msgid "Bu cihaza özel ayarlandı"
+msgstr ""
+
+#: src/paron/ui/profile_editor.py:146
+msgid "Genel varsayılana sıfırla"
+msgstr ""
+
+#: src/paron/ui/profile_editor.py:190
+msgid "Otomatik (İlk Uygun)"
+msgstr ""
+
+#: src/paron/ui/profile_editor.py:194
+msgid "Mevcut değil"
+msgstr ""
+
+#: src/paron/ui/profile_editor.py:226
+#, python-brace-format
+msgid "Varsayılana Sıfırla ({count})"
+msgstr ""
+
+#: src/paron/ui/profile_editor.py:252
+msgid "Yedekleme Klasörü Seçin"
+msgstr ""
+
+#: src/paron/ui/profile_editor.py:272
+msgid "Ayar genel varsayılana döndürüldü."
+msgstr ""
+
+#: src/paron/ui/profile_editor.py:278
+msgid "Tüm cihaz ayarları genel varsayılana sıfırlandı."
+msgstr ""
+
+#: src/paron/ui/profile_editor.py:290
+msgid "Cihaz için yeni bir görünen ad girin:"
+msgstr ""
+
+#: src/paron/ui/profile_editor.py:299
+msgid "Cihaz adı boş olamaz."
+msgstr ""
+
+#: src/paron/ui/profile_editor.py:304 src/paron/ui/profile_editor.py:306
+msgid "Cihazı Unut"
+msgstr ""
+
+#: src/paron/ui/profile_editor.py:305
+#, python-brace-format
+msgid ""
+"'{name}' cihazını tanınan cihazlar listesinden kaldırmak istiyor musunuz? Bu "
+"cihaza özel profil ayarları da silinecektir."
+msgstr ""
+
+#: src/paron/ui/profile_editor.py:306
+msgid "Vazgeç"
+msgstr ""
+
+#: src/paron/ui/sms_section.py:52
+msgid "Numara"
+msgstr ""
+
+#: src/paron/ui/sms_section.py:53
+msgid "KDE Connect ile hızlı SMS yazın..."
+msgstr ""
+
+#: src/paron/ui/sms_section.py:55
+msgid "SMS Uygulaması"
+msgstr ""
+
+#: src/paron/ui/sms_section.py:56
+msgid "KDE Connect SMS uygulamasını aç"
+msgstr ""
+
+#: src/paron/ui/sms_section.py:60
+msgid "SMS'leri Yenile"
+msgstr ""
+
+#: src/paron/ui/sms_section.py:80 src/paron/ui/sms_section.py:105
+msgid ""
+"SMS mesajlarını görmek için yetkili ADB bağlantısı, anlık SMS göndermek için "
+"KDE Connect gerekir."
+msgstr ""
+
+#: src/paron/ui/sms_section.py:105
+msgid ""
+"KDE Connect ile anlık SMS gönderebilir veya 'SMS Uygulaması' ile tüm "
+"konuşmaları açabilirsiniz."
+msgstr ""
+
+#: src/paron/ui/sms_section.py:117
+msgid "Lütfen telefon numarası ve mesaj metni girin."
+msgstr ""
+
+#: src/paron/ui/sms_section.py:118
+msgid "Bu köprü motoru doğrudan SMS göndermeyi desteklemiyor."
+msgstr ""
+
+#: src/paron/ui/sms_section.py:119
+msgid "SMS gönderiliyor..."
+msgstr ""
+
+#: src/paron/ui/sms_section.py:133
+msgid "SMS gönderildi."
+msgstr ""
+
+#: src/paron/ui/sms_section.py:133
+msgid "SMS gönderilemedi."
+msgstr ""
+
+#: src/paron/ui/sms_section.py:142
+msgid "SMS okuma özelliği bu motor sürümünde henüz etkin değil."
+msgstr ""
+
+#: src/paron/ui/sms_section.py:145
+msgid "Son SMS mesajları yükleniyor..."
+msgstr ""
+
+#: src/paron/ui/sms_section.py:157
+msgid "SMS okunamadı veya cihazda SMS okuma izni kısıtlı."
+msgstr ""
+
+#: src/paron/ui/sms_section.py:162
+msgid "Cihazda görüntülenecek SMS mesajı bulunamadı."
+msgstr ""
+
+#: src/paron/ui/sms_section.py:169
+#, python-brace-format
+msgid "{count} SMS mesajı yüklendi."
+msgstr ""
+
+#: src/paron/ui/sms_section.py:175
+msgid "Bilinmeyen"
+msgstr ""
+
+#: src/paron/ui/sms_section.py:194
+msgid "Sistemde 'kdeconnect-sms' uygulaması bulunamadı."
+msgstr ""
+
+#: src/paron/ui/sms_section.py:198
+#, python-brace-format
+msgid "SMS uygulaması başlatılamadı: {err}"
+msgstr ""
+
+#: src/paron/ui/tools_panel.py:36
+msgid ""
+"Cihaz çevrimdışı — Ekran yansıtma ve ADB araçları için cihazı USB veya Wi-Fi "
+"ADB ile bağlayın."
+msgstr ""
+
+#: src/paron/ui/tools_panel.py:39
+msgid ""
+"Yetkili ADB bağlantısı bulunamadı (USB hata ayıklama kapalı veya yalnızca "
+"MTP/Wi-Fi bağlı)."
+msgstr ""
+
+#: src/paron/ui/tools_panel.py:41
+msgid ""
+"ADB yetkilendirmesi bekleniyor — Telefon ekranındaki 'USB Hata Ayıklamaya "
+"İzin Ver' istemini onaylayın."
+msgstr ""
+
+#: src/paron/ui/tools_panel.py:73 src/paron/ui/tools_panel.py:242
+#: src/paron/ui/tools_panel.py:243
+msgid "Kablosuz ADB Bağla"
+msgstr ""
+
+#: src/paron/ui/tools_panel.py:75
+msgid "Portu Sabitle (5555)"
+msgstr ""
+
+#: src/paron/ui/tools_panel.py:97 src/paron/ui/tools_panel.py:178
+msgid "Ekran Videosu"
+msgstr ""
+
+#: src/paron/ui/tools_panel.py:98
+msgid "Arka"
+msgstr ""
+
+#: src/paron/ui/tools_panel.py:98
+msgid "Ön"
+msgstr ""
+
+#: src/paron/ui/tools_panel.py:99
+msgid "Webcam Kamerası"
+msgstr ""
+
+#: src/paron/ui/tools_panel.py:102
+msgid "Video aygıtlarını yenile"
+msgstr ""
+
+#: src/paron/ui/tools_panel.py:104 src/paron/ui/tools_panel.py:179
+msgid "Webcam"
+msgstr ""
+
+#: src/paron/ui/tools_panel.py:105
+msgid "Webcam Modu:"
+msgstr ""
+
+#: src/paron/ui/tools_panel.py:107
+msgid "Ekran & Kamera Aksiyonları"
+msgstr ""
+
+#: src/paron/ui/tools_panel.py:124
+msgid "Sistemde 'adb' komutu bulunamadı."
+msgstr ""
+
+#: src/paron/ui/tools_panel.py:126
+msgid "Sistemde 'scrcpy' komutu bulunamadı."
+msgstr ""
+
+#: src/paron/ui/tools_panel.py:143
+msgid "Sanal kamera çekirdek modülü yüklü değil."
+msgstr ""
+
+#: src/paron/ui/tools_panel.py:143
+msgid "Kullanılabilir /dev/video* sanal kamera aygıtı bulunamadı."
+msgstr ""
+
+#: src/paron/ui/tools_panel.py:143
+msgid "Webcam Başlat"
+msgstr ""
+
+#: src/paron/ui/tools_panel.py:178
+msgid "Kaydı Durdur"
+msgstr ""
+
+#: src/paron/ui/tools_panel.py:179
+msgid "Webcam Durdur"
+msgstr ""
+
+#: src/paron/ui/tools_panel.py:202
+msgid "Ekran Görüntüsünü Kaydet"
+msgstr ""
+
+#: src/paron/ui/tools_panel.py:202
+#, python-brace-format
+msgid "Ekran görüntüsü kaydedildi: {path}"
+msgstr ""
+
+#: src/paron/ui/tools_panel.py:205
+msgid "Ekran kaydı durduruldu."
+msgstr ""
+
+#: src/paron/ui/tools_panel.py:205
+msgid "Aktif kayıt bulunamadı."
+msgstr ""
+
+#: src/paron/ui/tools_panel.py:206
+msgid "Ekran Videosunu Kaydet"
+msgstr ""
+
+#: src/paron/ui/tools_panel.py:206
+#, python-brace-format
+msgid "Kayıt başlatıldı: {target}"
+msgstr ""
+
+#: src/paron/ui/tools_panel.py:209
+msgid "Webcam durduruldu."
+msgstr ""
+
+#: src/paron/ui/tools_panel.py:209
+msgid "Aktif webcam oturumu bulunamadı."
+msgstr ""
+
+#: src/paron/ui/tools_panel.py:215
+#, python-brace-format
+msgid "Webcam modu başlatıldı ({sink})."
+msgstr ""
+
+#: src/paron/ui/tools_panel.py:227
+msgid "Kablosuz ADB 5555 portuna sabitlendi"
+msgstr ""
+
+#: src/paron/ui/tools_panel.py:232
+msgid "Geçersiz kablosuz ADB adresi."
+msgstr ""
+
+#: src/paron/ui/tools_panel.py:245
+msgid ""
+"Geliştirici Seçenekleri → Kablosuz Hata Ayıklama'yı açın. Eşleme (kod) "
+"yalnızca ilk seferde gerekir; daha önce eşlediyseniz sadece güncel Bağlantı "
+"IP:Port'u yazıp Bağla'ya basın."
+msgstr ""
+
+#: src/paron/ui/tools_panel.py:246
+msgid "Eşleme IP:Port (192.168.1.35:37123)"
+msgstr ""
+
+#: src/paron/ui/tools_panel.py:247
+msgid "Bağlantı IP:Port (192.168.1.35:41235)"
+msgstr ""
+
+#: src/paron/ui/tools_panel.py:248
+msgid "Bağlanınca portu 5555'e sabitle (önerilen)"
+msgstr ""
+
+#: src/paron/ui/tools_panel.py:253
+msgid "Tek Seferlik Eşleme:"
+msgstr ""
+
+#: src/paron/ui/tools_panel.py:253
+msgid "Kablosuz Bağlantı:"
+msgstr ""
+
+#: src/paron/ui/tools_panel.py:259
+msgid "Eşleme başarılı. Şimdi alttan bağlanın."
+msgstr ""
+
+#: src/paron/ui/tools_panel.py:269
+msgid "Kablosuz ADB bağlandı ve 5555 portuna sabitlendi"
+msgstr ""
+
+#: src/paron/ui/tools_panel.py:269
+#, python-brace-format
+msgid "Kablosuz ADB bağlandı ({addr}), ancak 5555 portuna sabitlenemedi: {err}"
+msgstr ""
+
+#: src/paron/ui/tools_panel.py:270
+#, python-brace-format
+msgid "Kablosuz ADB bağlandı: {addr}. Kanal otomatik algılanacak."
+msgstr ""
+
+#: src/paron/ui/welcome_scenes.py:33
+msgid "Genel Bakış"
+msgstr ""
+
+#: src/paron/ui/welcome_scenes.py:33
+msgid "Paron — Telefonunuz ve Pardus, Tek Çatıda"
+msgstr ""
+
+#: src/paron/ui/welcome_scenes.py:34
+msgid ""
+"USB ve Wi-Fi üzerinden Android cihazlarınızı doğal Pardus deneyimiyle "
+"yönetin; yedekleme, ekran yansıtma ve canlı köprü tek yerde."
+msgstr ""
+
+#: src/paron/ui/welcome_scenes.py:35
+msgid "Pardus 25 Native GTK 3"
+msgstr ""
+
+#: src/paron/ui/welcome_scenes.py:35
+msgid "Çoklu Cihaz Profilleri"
+msgstr ""
+
+#: src/paron/ui/welcome_scenes.py:35
+msgid "Tek Seferlik Eşleştirme"
+msgstr ""
+
+#: src/paron/ui/welcome_scenes.py:36
+msgid "Akıllı Yedekleme"
+msgstr ""
+
+#: src/paron/ui/welcome_scenes.py:36
+msgid "Akıllı & Doğrulamalı Yedekleme"
+msgstr ""
+
+#: src/paron/ui/welcome_scenes.py:37
+msgid ""
+"Yeni çekilen fotoğraf ve dosyaları otomatik algılayıp düzenli klasörlere "
+"yedekler; SHA-256 doğrulaması olmadan telefonunuzdan tek dosya silmez."
+msgstr ""
+
+#: src/paron/ui/welcome_scenes.py:38
+msgid "Artımlı Akıllı Yedek"
+msgstr ""
+
+#: src/paron/ui/welcome_scenes.py:38
+msgid "%100 SHA-256 Güvenli Boşaltma"
+msgstr ""
+
+#: src/paron/ui/welcome_scenes.py:38
+msgid "Otomatik Bağlanınca Yedekle"
+msgstr ""
+
+#: src/paron/ui/welcome_scenes.py:39
+msgid "Tekilleştirme & Arşiv"
+msgstr ""
+
+#: src/paron/ui/welcome_scenes.py:39
+msgid "Tekilleştirme ve Çevrimdışı Arşiv"
+msgstr ""
+
+#: src/paron/ui/welcome_scenes.py:40
+msgid ""
+"Birebir kopyaları Hardlink ile diskte tek yer kaplayacak şekilde saklar; "
+"WhatsApp veya seri çekim benzerlerini dHash görsel benzerlik motoruyla "
+"yakalar."
+msgstr ""
+
+#: src/paron/ui/welcome_scenes.py:41
+msgid "dHash Görsel Benzerlik"
+msgstr ""
+
+#: src/paron/ui/welcome_scenes.py:41
+msgid "Çevrimdışı Arşiv Gezgini"
+msgstr ""
+
+#: src/paron/ui/welcome_scenes.py:42
+msgid "Canlı Wi-Fi Köprüsü"
+msgstr ""
+
+#: src/paron/ui/welcome_scenes.py:42
+msgid "Canlı Wi-Fi Köprüsü, SMS ve Pano"
+msgstr ""
+
+#: src/paron/ui/welcome_scenes.py:43
+msgid ""
+"Telefonunuzu elinize almadan bildirimleri görün, SMS yanıtlayın, dosya "
+"sürükleyip bırakın ve bilgisayar–telefon panosunu anında paylaşın."
+msgstr ""
+
+#: src/paron/ui/welcome_scenes.py:44
+msgid "KDE Connect Köprüsü"
+msgstr ""
+
+#: src/paron/ui/welcome_scenes.py:44
+msgid "Anlık Pano & Bildirim"
+msgstr ""
+
+#: src/paron/ui/welcome_scenes.py:44
+msgid "PC'den SMS & Dosya Paylaşımı"
+msgstr ""
+
+#: src/paron/ui/welcome_scenes.py:45
+msgid "Ekran & Sanal Kamera"
+msgstr ""
+
+#: src/paron/ui/welcome_scenes.py:45
+msgid "Gömülü Ekran Yansıtma ve Sanal Webcam"
+msgstr ""
+
+#: src/paron/ui/welcome_scenes.py:46
+msgid ""
+"Telefon ekranınızı Paron içinde canlı kontrol edin veya yüksek kaliteli arka/"
+"ön telefon kameranızı toplantılarda sanal webcam olarak kullanın."
+msgstr ""
+
+#: src/paron/ui/welcome_scenes.py:47
+msgid "Gömülü Canlı Ekran"
+msgstr ""
+
+#: src/paron/ui/welcome_scenes.py:47
+msgid "Fare & Klavye Kontrolü"
+msgstr ""
+
+#: src/paron/ui/welcome_scenes.py:47
+msgid "Sanal Webcam (v4l2)"
+msgstr ""
+
+#: src/paron/ui/welcome_scenes.py:48
+msgid "Hızlı Başlangıç"
+msgstr ""
+
+#: src/paron/ui/welcome_scenes.py:48
+msgid "3 Adımda Hemen Başlayın"
+msgstr ""
+
+#: src/paron/ui/welcome_scenes.py:49
+msgid ""
+"1) USB veya Wi-Fi ile bağlayıp tek seferde eşleştirin, 2) İsterseniz cihaza "
+"özel profil kuralları belirleyin, 3) Yedekleme ve canlı köprünün keyfini "
+"çıkarın."
+msgstr ""
+
+#: src/paron/ui/welcome_scenes.py:50
+msgid "1. Cihazı Eşleştir"
+msgstr ""
+
+#: src/paron/ui/welcome_scenes.py:50
+msgid "2. Profilini Özelleştir"
+msgstr ""
+
+#: src/paron/ui/welcome_scenes.py:50
+msgid "3. Tek Tıkla Yönet"
+msgstr ""
+
+#: src/paron/ui/welcome_scenes.py:387
+msgid "Pano"
+msgstr ""
+
+#: src/paron/ui/welcome_scenes.py:431 src/paron/ui/window.py:187
+msgid "Eşleştir"
+msgstr ""
+
+#: src/paron/ui/welcome_scenes.py:431
+msgid "Profil"
+msgstr ""
+
+#: src/paron/ui/welcome_scenes.py:431
+msgid "Yönet"
+msgstr ""
+
+#: src/paron/ui/welcome_tour.py:161
+msgid "Önceki slayt"
+msgstr ""
+
+#: src/paron/ui/welcome_tour.py:166 src/paron/ui/welcome_tour.py:207
+msgid "Otomatik oynatmayı duraklat"
+msgstr ""
+
+#: src/paron/ui/welcome_tour.py:167
+msgid "Sonraki slayt"
+msgstr ""
+
+#: src/paron/ui/welcome_tour.py:180 src/paron/ui/window.py:229
+msgid "Arşiv ve Tekilleştirme"
+msgstr ""
+
+#: src/paron/ui/welcome_tour.py:207
+msgid "Otomatik oynatmayı başlat"
+msgstr ""
+
+#: src/paron/ui/window.py:119 src/paron/ui/window.py:255
+#, python-brace-format
+msgid "{count} cihaz bağlı"
+msgstr ""
+
+#: src/paron/ui/window.py:200
+msgid "Yeni cihaz eklemek için '+' düğmesini kullanın."
+msgstr ""
+
+#: src/paron/ui/window.py:201
+msgid "Tanınan Cihaz Yok"
+msgstr ""
+
+#: src/paron/ui/window.py:215
+msgid "Karşılama Ekranına Dön"
+msgstr ""
+
+#: src/paron/ui/window.py:223
+msgid "Cihazları Yeniden Tara"
+msgstr ""
+
+#: src/paron/ui/window.py:224
+msgid "Yardım ve Kullanım Rehberi (F1)"
+msgstr ""
+
+#: src/paron/ui/window.py:226
+msgid "Tanınan Cihazlar"
+msgstr ""
+
+#: src/paron/ui/window.py:259
+#, python-brace-format
+msgid "{count} yeni cihaz algılandı"
+msgstr ""
+
+#: src/paron/ui/window.py:341
+#, python-brace-format
+msgid "Yeni kanal kimliği '{name}' cihazına bağlandı."
+msgstr ""
+
+#: src/paron/ui/window.py:377
+#, python-brace-format
+msgid "'{name}' tanınan cihazlara eklendi."
+msgstr ""
+
+#: src/paron/ui/window.py:380
+#, python-brace-format
+msgid "Cihaz adı '{name}' olarak güncellendi."
+msgstr ""
+
+#: src/paron/ui/window.py:386
+msgid "Cihaz tanınan cihazlardan kaldırıldı."
+msgstr ""
+
+#: src/paron/ui/window.py:420
+#, python-brace-format
+msgid "{name}: Otomatik yedekleme başladı ({transport})..."
+msgstr ""
+
+#: src/paron/ui/window.py:424
+#, python-brace-format
+msgid "{name}: Otomatik yedekleme başarısız oldu."
+msgstr ""
+
+#: src/paron/ui/window.py:426
+msgid "iptal edildi"
+msgstr ""
+
+#: src/paron/ui/window.py:426
+msgid "tamamlandı"
+msgstr ""
+
+#: src/paron/ui/window.py:427
+#, python-brace-format
+msgid ""
+"{name}: Otomatik yedekleme {state} ({copied} kopyalandı, {skipped} atlandı, "
+"{errors} hata)."
+msgstr ""

@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>org.paron.App</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-3.0-or-later</project_license>
+
+  <name>Paron</name>
+  <summary>Pardus ve Android için akıllı yedekleme, arşiv ve canlı telefon köprüsü</summary>
+  <summary xml:lang="en">Smart backup, archive manager and live phone bridge for Pardus and Android</summary>
+
+  <description>
+    <p>
+      Paron; Pardus 25+ ve Android cihazlar için native GTK 3.0 arayüzüyle
+      tasarlanmış bütünleşik bir telefon–bilgisayar köprüsü, akıllı yedekleme
+      motoru ve çoklu-cihaz arşiv yöneticisidir.
+    </p>
+    <p xml:lang="en">
+      Paron is an integrated phone-to-PC bridge, smart backup engine, and
+      multi-device archive manager built with a native GTK 3.0 interface for
+      Pardus 25+ and Android devices.
+    </p>
+    <ul>
+      <li>İki kademeli SHA-256 ve dHash tekilleştirme ile güvenli, doğrulamalı yedekleme ve boşaltma</li>
+      <li xml:lang="en">Verified backup and safe offload with two-stage SHA-256 and dHash deduplication</li>
+      <li>KDE Connect üzerinden canlı Wi-Fi bildirim, SMS, pano, dosya paylaşımı ve SFTP köprüsü</li>
+      <li xml:lang="en">Live Wi-Fi notifications, SMS, clipboard sync, file sharing and SFTP bridge via KDE Connect</li>
+      <li>Gömülü ekran yansıtma, sanal webcam (v4l2loopback) ve ADB/scrcpy cihaz yardımcıları</li>
+      <li xml:lang="en">Embedded screen mirroring, virtual webcam (v4l2loopback) and device tools via scrcpy and ADB</li>
+    </ul>
+  </description>
+
+  <url type="homepage">https://github.com/mfatihozer/paron</url>
+  <url type="bugtracker">https://github.com/mfatihozer/paron/issues</url>
+
+  <developer id="io.github.mfatihozer">
+    <name>Muammer Fatih Özer</name>
+  </developer>
+
+  <launchable type="desktop-id">org.paron.App.desktop</launchable>
+
+  <categories>
+    <category>Utility</category>
+    <category>System</category>
+    <category>FileTools</category>
+  </categories>
+
+  <keywords>
+    <keyword>android</keyword>
+    <keyword>telefon</keyword>
+    <keyword>yedekleme</keyword>
+    <keyword>pardus</keyword>
+    <keyword>scrcpy</keyword>
+    <keyword>kdeconnect</keyword>
+    <keyword xml:lang="en">backup</keyword>
+    <keyword xml:lang="en">phone</keyword>
+  </keywords>
+
+  <provides>
+    <binary>paron</binary>
+  </provides>
+
+  <content_rating type="oars-1.1" />
+
+  <releases>
+    <release version="0.1.0" date="2026-12-27">
+      <description>
+        <p>Pardus 25 / Debian 13 için ilk sürüm: çoklu cihaz tanıma, akıllı yedekleme, hash tekilleştirme, KDE Connect köprüsü, gömülü scrcpy ekran yansıtma ve sanal webcam desteği.</p>
+        <p xml:lang="en">Initial Pardus 25 / Debian 13 release: multi-device detection, smart backup, hash deduplication, KDE Connect bridge, embedded scrcpy mirroring and virtual webcam support.</p>
+      </description>
+    </release>
+  </releases>
+</component>
