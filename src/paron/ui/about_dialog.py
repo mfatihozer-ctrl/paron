@@ -14,6 +14,7 @@ from paron.i18n import _
 from paron.ui.theme import install_ui_polish, load_sharp_logo
 
 _GPL_URL = "https://www.gnu.org/licenses/gpl-3.0.html"
+_FORUM_URL = "https://forum.pardus.org.tr/t/paron-telefon-eslikcisi/"
 
 _CREDITS: tuple[tuple[str, str, str, tuple[tuple[str, str], ...]], ...] = (
     ("KDE Connect", "GPL-2.0+", _("Kablosuz bildirim, SMS, pano, dosya paylaşımı ve SFTP köprüsü"),
@@ -127,6 +128,7 @@ class AboutDialog(Gtk.Dialog):
         rows: tuple[tuple[str, str], ...] = (
             (_("Geliştirici"), f"<b>{_esc('Muammer Fatih Özer')}</b>"),
             (_("İletişim"), '<a href="mailto:mfatihozer@gmail.com">mfatihozer@gmail.com</a>'),
+            (_("Pardus Forum"), f'<a href="{_FORUM_URL}">forum.pardus.org.tr/t/paron-telefon-eslikcisi/</a>'),
             (_("Platform"), _esc(_("Pardus 25+ (Debian 13) • Python 3 • GTK 3.0 • SQLite (WAL)"))),
             (_("Lisans"), f'<a href="{_GPL_URL}">{_esc(_("GNU GPL v3.0 veya sonrası (GPL-3.0-or-later)"))}</a>'),
             (_("Bağlantılar"), f'<a href="{_GPL_URL}">{_esc(_("Lisans ve Kullanım Koşulları (GNU GPL v3.0)"))}</a>'),
@@ -141,6 +143,14 @@ class AboutDialog(Gtk.Dialog):
 
         card.pack_start(grid, False, False, 0)
         wrap.pack_start(frame, False, False, 0)
+
+        thanks_frame, thanks_card = _card_frame(spacing=6)
+        thanks_card.pack_start(_markup_label(f"<b>{_esc(_('Teşekkürler'))}</b>", selectable=False), False, False, 0)
+        thanks_card.pack_start(
+            _markup_label(_esc(_("Sayın Sadi Yumuşak ve Shampuan'a katkıları için teşekkür ederiz."))),
+            False, False, 0,
+        )
+        wrap.pack_start(thanks_frame, False, False, 0)
         return _page_scroll(wrap)
 
     def _build_credits_tab(self) -> Gtk.ScrolledWindow:

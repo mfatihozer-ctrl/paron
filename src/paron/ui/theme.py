@@ -187,6 +187,8 @@ def install_ui_polish() -> None:
 def make_icon_button(label: str, icon_name: str, on_clicked: Callable[..., Any]) -> Gtk.Button:
     """Sembolik ikonlu standart GTK 3 düğmesi oluşturur."""
     btn = Gtk.Button(label=label)
+    if (atk := btn.get_accessible()) is not None:
+        atk.set_name(label)
     btn.get_style_context().add_class("paron-icon-btn")
     btn.set_image(Gtk.Image.new_from_icon_name(icon_name, Gtk.IconSize.BUTTON))
     btn.set_always_show_image(True)

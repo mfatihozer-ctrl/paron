@@ -125,8 +125,8 @@ class DedupTab(Gtk.Box):
         try:
             self._scope_combo.remove_all(); self._scope_combo.append("__all__", _("Tüm Paron Arşivi"))
             if self._registry is not None:
-                for dev in self._registry.list_trusted_devices(): self._scope_combo.append(dev.id, f"Cihaz: {dev.display_name}")
-            self._scope_combo.append("__folder__", f"Klasör: {self._selected_folder.name}" if self._selected_folder else _("Özel Klasör Seç..."))
+                for dev in self._registry.list_trusted_devices(): self._scope_combo.append(dev.id, _("Cihaz: {name}").format(name=dev.display_name))
+            self._scope_combo.append("__folder__", _("Klasör: {name}").format(name=self._selected_folder.name) if self._selected_folder else _("Özel Klasör Seç..."))
             if self._selected_folder is not None: self._scope_combo.append("__pick_folder__", _("Başka Klasör Seç..."))
             if not self._scope_combo.set_active_id(desired): self._scope_combo.set_active_id("__all__")
             self._prev_scope_id = self._scope_combo.get_active_id() or "__all__"

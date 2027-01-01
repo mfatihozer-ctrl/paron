@@ -57,7 +57,15 @@ def _install_brand_btn_css() -> None:
 
 
 def _icon_btn(icon: str, tip: str, cb: object) -> Gtk.Button:
-    btn = Gtk.Button.new_from_icon_name(icon, Gtk.IconSize.BUTTON); btn.set_relief(Gtk.ReliefStyle.NONE); btn.set_valign(Gtk.Align.CENTER); btn.set_tooltip_text(tip); btn.get_style_context().add_class("paron-brand-btn"); btn.connect("clicked", cb); return btn
+    btn = Gtk.Button.new_from_icon_name(icon, Gtk.IconSize.BUTTON)
+    btn.set_relief(Gtk.ReliefStyle.NONE)
+    btn.set_valign(Gtk.Align.CENTER)
+    btn.set_tooltip_text(tip)
+    if (atk := btn.get_accessible()) is not None:
+        atk.set_name(tip)
+    btn.get_style_context().add_class("paron-brand-btn")
+    btn.connect("clicked", cb)
+    return btn
 def _apply_window_icon(win: Gtk.Window, logo_path: Path | None) -> None:
     try: win.set_icon_from_file(str(logo_path)) if logo_path else win.set_icon_name(APP_ID)
     except Exception: win.set_icon_name(APP_ID)
@@ -225,6 +233,8 @@ class ParonWindow(Gtk.ApplicationWindow):
         brand.pack_end(_icon_btn("help-browser-symbolic", _("Yardım ve Kullanım Rehberi (F1)"), lambda _b: self.open_help_dialog()), False, False, 0)
         brand.pack_end(_icon_btn("emblem-important-symbolic", _("Paron Hakkında"), lambda _b: self.open_about_dialog()), False, False, 0)
         title_lbl = _bold_label(_("Tanınan Cihazlar"), xalign=0.0); _pad(title_lbl, 9, 12)
+        if (atk := self._device_list.get_accessible()) is not None:
+            atk.set_name(_("Tanınan Cihazlar"))
         scrolled = Gtk.ScrolledWindow(hexpand=False); scrolled.set_policy(Gtk.PolicyType.NEVER, Gtk.PolicyType.AUTOMATIC); scrolled.add(self._device_list)
         footer = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=6); _pad(footer, 6, 8)
         for label, icon, cb in ((_("Arşiv ve Tekilleştirme"), "folder-saved-search-symbolic", lambda _b: self.open_archive_view()),
@@ -370,6 +380,12 @@ class ParonWindow(Gtk.ApplicationWindow):
     def _on_key_press(self, _widget: Gtk.Widget, event: Gdk.EventKey) -> bool:
         if event.keyval == Gdk.KEY_F1:
             self.open_help_dialog()
+            return True
+        if event.keyval == Gdk.KEY_F5:
+            self._on_rescan_clicked()
+            return True
+        if (event.state & Gdk.ModifierType.CONTROL_MASK) and event.keyval == Gdk.KEY_comma:
+            self.open_preferences_dialog()
             return True
         return False
 
