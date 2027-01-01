@@ -62,6 +62,12 @@
   <content_rating type="oars-1.1" />
 
   <releases>
+    <release version="0.1.1" date="2027-01-01">
+      <description>
+        <p>Yerleşik scrcpy-server yedek dosyası eklendi; temiz Pardus 25 kurulumlarında harici scrcpy olmadan gömülü ekran yansıtma kutudan çıktığı gibi çalışır.</p>
+        <p xml:lang="en">Bundled fallback scrcpy-server so embedded screen mirroring works out of the box on clean Pardus 25 installations without requiring an external scrcpy package.</p>
+      </description>
+    </release>
     <release version="0.1.0" date="2026-12-27">
       <description>
         <p>Pardus 25 / Debian 13 için ilk sürüm: çoklu cihaz tanıma, akıllı yedekleme, hash tekilleştirme, KDE Connect köprüsü, gömülü scrcpy ekran yansıtma ve sanal webcam desteği.</p>

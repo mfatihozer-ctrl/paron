@@ -14,10 +14,14 @@ from gi.repository import Gtk
 from paron import APP_ID
 from paron.core.models import DetectedDevice, DeviceRecord
 from paron.core.profiles import ProfileService
+from paron.core.system_health import check_component
+from paron.engines.embedded_scrcpy import resolve_scrcpy_server_path
 from paron.i18n import _
+from paron.ui.dependency_dialog import show_missing_dependency_dialog
 from paron.ui.mirror_pane import MirrorPane
 
 _TIP_NEED_ADB = _("Ekran yansıtma için yetkili ADB bağlantısı gerekli")
+_TIP_CONNECT_ADB = _("Ekran yansıtma için yetkili ADB bağlantısı gerekir — Kablosuz ADB bağlamak için tıklayın")
 _TIP_SHOW = _("Telefon Ekranını Göster ve Yansıtmayı Başlat")
 _TIP_HIDE = _("Telefon Ekranını Gizle ve Yansıtmayı Durdur")
 
@@ -44,11 +48,13 @@ class MirrorDockManager:
         get_current_device_id: Callable[[], str | None], on_toast: Callable[[str], None] | None = None,
         logo_path: Path | None = None, pane_factory: Callable[..., MirrorPane] | None = None,
         top_bar_group: Gtk.SizeGroup | None = None,
+        on_connect_wireless_adb: Callable[[], None] | None = None,
     ) -> None:
         self._profiles, self._toggle_btn = profile_service, toggle_btn
         self._get_current_device_id, self._on_toast = get_current_device_id, on_toast
         self._logo_path, self._pane_factory = logo_path, (pane_factory or MirrorPane)
         self._top_bar_group = top_bar_group
+        self._on_connect_wireless_adb = on_connect_wireless_adb
         self.stack = Gtk.Stack(transition_type=Gtk.StackTransitionType.NONE, hhomogeneous=False, vhomogeneous=False, no_show_all=True)
         self.separator = Gtk.Separator(orientation=Gtk.Orientation.VERTICAL, no_show_all=True)
         self.stack.hide(); self.separator.hide()
@@ -167,7 +173,12 @@ class MirrorDockManager:
             self.separator.show(); self.stack.show()
             self._sync_toggle(sensitive=True, active=True, tooltip=_TIP_HIDE); return
         self.separator.hide(); self.stack.hide()
-        self._sync_toggle(sensitive=has_adb, active=False, tooltip=_TIP_SHOW if has_adb else _TIP_NEED_ADB)
+        if has_adb:
+            self._sync_toggle(sensitive=True, active=False, tooltip=_TIP_SHOW)
+        elif self._on_connect_wireless_adb is not None:
+            self._sync_toggle(sensitive=True, active=False, tooltip=_TIP_CONNECT_ADB)
+        else:
+            self._sync_toggle(sensitive=False, active=False, tooltip=_TIP_NEED_ADB)
 
     def sync_for_device(self, _device_id: str | None) -> None:
         """Geriye dönük uyumluluk için seçili cihaz senkronizasyonunu çalıştırır."""
@@ -190,10 +201,26 @@ class MirrorDockManager:
             self.sync_for_selected(); return
         self._user_hidden.discard(device.id); self._suppressed_auto.discard(device.id)
         if adb_serial := _resolve_adb_serial(detected):
+            missing_key: str | None = None
+            if not resolve_scrcpy_server_path().is_file():
+                missing_key = "scrcpy"
+            elif not check_component("gstreamer").available:
+                missing_key = "gstreamer"
+            if missing_key is not None:
+                self.sync_for_selected()
+                top = self._toggle_btn.get_toplevel()
+                show_missing_dependency_dialog(
+                    top if isinstance(top, Gtk.Window) else None,
+                    missing_key,
+                    on_toast=self._on_toast,
+                )
+                return
             self.open_mirror(device, adb_serial); return
-        if self._on_toast is not None:
-            self._on_toast(_TIP_NEED_ADB)
         self.sync_for_selected()
+        if self._on_connect_wireless_adb is not None:
+            self._on_connect_wireless_adb()
+        elif self._on_toast is not None:
+            self._on_toast(_TIP_NEED_ADB)
 
     def detach(self, device_id: str) -> None:
         """Belirtilen cihazın yansıtma panelini akışı kesmeden bağımsız pencereye ayırır."""

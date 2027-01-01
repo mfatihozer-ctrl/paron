@@ -166,6 +166,45 @@ def _make_fake_gst(widget: object) -> tuple[MagicMock, MagicMock]:
 
 
 class EmbeddedScrcpyClientTests(unittest.TestCase):
+    def test_resolve_scrcpy_server_path_fallback_order(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            custom = root / "custom-server"
+            sys_jar = root / "usr_share_scrcpy"
+            paron_jar = root / "usr_share_paron"
+            repo_jar = root / "repo_data"
+
+            # 1. custom_path verilmisse var olmasa bile dogrudan doner
+            self.assertEqual(emb.resolve_scrcpy_server_path(custom), custom)
+
+            with (
+                patch.object(emb, "_SYSTEM_SERVER_JAR", sys_jar),
+                patch.object(emb, "_PARON_SERVER_JAR", paron_jar),
+                patch.object(emb, "_REPO_SERVER_JAR", repo_jar),
+            ):
+                # 5. Hicbiri yoksa varsayilan sistem yolunu dondurur
+                self.assertEqual(emb.resolve_scrcpy_server_path(), sys_jar)
+
+                # 4. Yalnizca repo ici data/scrcpy-server varsa onu dondurur
+                repo_jar.touch()
+                self.assertEqual(emb.resolve_scrcpy_server_path(), repo_jar)
+
+                # 3. Paron paketi yedeği (/usr/share/paron/scrcpy-server) repo yolundan onceliklidir
+                paron_jar.touch()
+                self.assertEqual(emb.resolve_scrcpy_server_path(), paron_jar)
+
+                # 2. Sistemdeki /usr/share/scrcpy/scrcpy-server en yuksek oncelige sahiptir
+                sys_jar.touch()
+                self.assertEqual(emb.resolve_scrcpy_server_path(), sys_jar)
+
+                # EmbeddedScrcpyClient varsayilan baslatmada resolve_scrcpy_server_path kullanir
+                client_default = emb.EmbeddedScrcpyClient()
+                self.assertEqual(client_default._server_jar, sys_jar)
+
+                # server_path veya server_jar ile ozel yol gecilebilir
+                self.assertEqual(emb.EmbeddedScrcpyClient(server_path=custom)._server_jar, custom)
+                self.assertEqual(emb.EmbeddedScrcpyClient(server_jar=custom)._server_jar, custom)
+
     def test_is_supported_checks(self):
         with tempfile.TemporaryDirectory() as tmp:
             jar = Path(tmp) / "scrcpy-server"

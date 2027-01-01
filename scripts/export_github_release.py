@@ -13,6 +13,7 @@ import argparse
 import shutil
 import subprocess
 import sys
+import tomllib
 from pathlib import Path
 
 ALLOWLIST_DIRS: tuple[str, ...] = (
@@ -90,10 +91,20 @@ def copy_allowlisted_tree(
     target_dir: Path,
     *,
     include_readme: bool,
+    preserve_git: bool = True,
 ) -> tuple[list[str], list[str]]:
     """Sıkı beyaz listedeki dosya ve dizinleri hedef konuma kopyalar."""
     if target_dir.exists():
-        shutil.rmtree(target_dir)
+        if preserve_git:
+            for child in target_dir.iterdir():
+                if child.name == ".git":
+                    continue
+                if child.is_symlink() or not child.is_dir():
+                    child.unlink()
+                else:
+                    shutil.rmtree(child)
+        else:
+            shutil.rmtree(target_dir)
     target_dir.mkdir(parents=True, exist_ok=True)
 
     copied: list[str] = []
@@ -158,12 +169,21 @@ def run_leak_audit(target_dir: Path, *, include_readme: bool) -> None:
         )
 
 
+def _read_project_version(target_dir: Path) -> str:
+    pyproject_path = target_dir / "pyproject.toml"
+    if not pyproject_path.is_file():
+        return "0.1.1"
+    data = tomllib.loads(pyproject_path.read_text(encoding="utf-8"))
+    return str(data.get("project", {}).get("version", "0.1.1"))
+
+
 def init_clean_git_repo(target_dir: Path) -> None:
     """Hedef dizinde geçmişten tamamen bağımsız tek-commit'li Git deposu başlatır."""
+    version = _read_project_version(target_dir)
     commands = (
         ["git", "init", "-b", "main"],
         ["git", "add", "."],
-        ["git", "commit", "-m", "Initial public release of Paron v0.1.0"],
+        ["git", "commit", "-m", f"Initial public release of Paron v{version}"],
     )
     for cmd in commands:
         subprocess.run(cmd, cwd=target_dir, check=True)
@@ -181,6 +201,7 @@ def main(argv: list[str] | None = None) -> int:
         repo_root,
         target_dir,
         include_readme=include_readme,
+        preserve_git=not args.init_git,
     )
     run_leak_audit(target_dir, include_readme=include_readme)
 

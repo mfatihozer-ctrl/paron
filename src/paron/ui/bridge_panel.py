@@ -118,7 +118,7 @@ class BridgePanel(Gtk.Box):
             btn_row.pack_start(btn, False, False, 0); self._action_widgets.append(btn)
         box.pack_start(btn_row, False, False, 0)
         box.pack_start(_dim(_("İpucu: Dosyaları bu panelin üzerine sürükleyip bırakarak da gönderebilirsiniz."), xalign=0.0, wrap=True), False, False, 0)
-        self._add_section(_("Hızlı Köprü Aksiyonları")).add(box)
+        self._add_section(_("Hızlı Köprü İşlemleri")).add(box)
 
     def _build_share_row(self) -> None:
         box = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=8)

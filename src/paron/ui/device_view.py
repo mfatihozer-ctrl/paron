@@ -48,6 +48,7 @@ class DeviceView(Gtk.Box):
         self._adb_tools = adb_tools if adb_tools is not None else AdbDeviceTools()
         self._record: DeviceRecord | None = None
         self._connected: ConnectedDevice | None = None
+        self._on_backup_completed = on_backup_completed
 
         self._stack = Gtk.Stack(transition_type=Gtk.StackTransitionType.CROSSFADE)
         switcher_box = Gtk.Box(
@@ -88,11 +89,13 @@ class DeviceView(Gtk.Box):
             on_open_embedded_mirror=on_open_embedded_mirror,
         )
         self._home_panel = HomePanel(
-            self._bridge, self._adb_tools, registry, on_toast=on_toast, tools_panel=self._tools_panel
+            self._bridge, self._adb_tools, registry, on_toast=on_toast,
+            tools_panel=self._tools_panel, ledger=ledger,
         )
         self._backup_panel = BackupPanel(
             profiles, ledger, backup_service, on_toast=on_toast, bridge=self._bridge,
-            adb_tools=self._adb_tools, on_backup_completed=on_backup_completed,
+            adb_tools=self._adb_tools, on_backup_completed=self._on_backup_finished,
+            on_connect_wireless_adb=self.open_wireless_adb_dialog,
         )
         self._profile_editor = ProfileEditor(
             profiles=profiles,
@@ -136,6 +139,10 @@ class DeviceView(Gtk.Box):
         if btn.get_active():
             self._stack.set_visible_child_name(name)
 
+    def open_wireless_adb_dialog(self) -> None:
+        """Kablosuz ADB bağlantı diyaloğunu açar."""
+        self._home_panel.open_wireless_adb_dialog()
+
     def show_device(self, record: DeviceRecord, connected: ConnectedDevice | None) -> None:
         """Seçili cihazın verilerini ve çözümlenmiş profilini arayüze yükler."""
         self._record, self._connected = record, connected
@@ -148,6 +155,12 @@ class DeviceView(Gtk.Box):
     def refresh_backup_history(self) -> None:
         """Yedekleme panelindeki geçmiş listesini ve özeti yeniler."""
         self._backup_panel.refresh_history()
+        self._home_panel.refresh_last_backup()
+
+    def _on_backup_finished(self) -> None:
+        self._home_panel.refresh_last_backup()
+        if self._on_backup_completed is not None:
+            self._on_backup_completed()
 
     def is_backup_busy(self, device_id: str) -> bool:
         """Verilen cihaz için yedekleme panelinin meşgul olup olmadığını döner."""

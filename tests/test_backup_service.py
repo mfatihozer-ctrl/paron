@@ -60,6 +60,27 @@ class BackupServiceTests(unittest.TestCase):
         )
         return db, profiles, BackupLedger(db), BackupService(db, profiles, BackupLedger(db)), DeviceRecord(id="d", display_name="Phone")
 
+    def test_extensionless_remote_file_gets_magic_extension_and_stays_incremental(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            db, _profiles, ledger, svc, dev = self.setup_service(tmp, near_duplicate_check=True)
+            image = Path(tmp) / "input.png"
+            Image.new("RGB", (12, 8), color="green").save(image)
+            remote_path = "DCIM/Camera/IMG_NOEXT"
+            eng = FakeTransferEngine({remote_path: (image.read_bytes(), 1740000000)})
+
+            first = svc.run_backup(dev, eng)
+            entry = ledger.find_by_remote("d", remote_path)
+            self.assertEqual(first.copied_count, 1)
+            self.assertTrue(entry.local_path.endswith(".png"))
+            self.assertTrue(Path(entry.local_path).is_file())
+            self.assertEqual(entry.remote_path, remote_path)
+            self.assertRegex(entry.phash or "", r"^[0-9a-fA-F]{16}$")
+
+            second = svc.run_backup(dev, eng)
+            self.assertEqual(second.copied_count, 0)
+            self.assertEqual(second.skipped_count, 1)
+            db.close()
+
     def test_near_duplicate_check_enabled_records_phash_for_images_only(self):
         with tempfile.TemporaryDirectory() as tmp:
             db, _profiles, ledger, svc, dev = self.setup_service(tmp, near_duplicate_check=True)

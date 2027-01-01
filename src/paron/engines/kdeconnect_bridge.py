@@ -267,6 +267,16 @@ class KdeConnectBridge:
         res = self._call_kde(path, iface, method, params)
         return False if res is _SENTINEL else (res if isinstance(res, bool) else True)
 
+    def has_incoming_pair_request(self, kde_id: str) -> bool:
+        """Hedef cihazdan gelen bekleyen KDE Connect eşleştirme isteği olup olmadığını döner."""
+        if (dev_path := self._device_path(kde_id)) is None:
+            return False
+        for member in ("isPairRequestedByPeer", "hasPairingRequests"):
+            val = self._read_member(dev_path, _DEVICE_IFACE, member)
+            if val is not _SENTINEL and val is not None:
+                return bool(val)
+        return False
+
     def request_pairing(self, kde_id: str) -> bool:
         """Hedef cihaza KDE Connect eşleştirme isteği gönderir."""
         return self._call_device_bool(kde_id, "", _DEVICE_IFACE, "requestPairing")

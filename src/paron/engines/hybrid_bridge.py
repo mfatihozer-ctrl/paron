@@ -187,6 +187,9 @@ class HybridKdeConnectBridge:
     def add_custom_device_ip(self, ip_address: str) -> bool:
         return bool(self._delegate("add_custom_device_ip", False, ip_address))
 
+    def has_incoming_pair_request(self, kde_id: str) -> bool:
+        return bool(self._delegate("has_incoming_pair_request", False, kde_id))
+
     def request_pairing(self, kde_id: str) -> bool:
         return bool(self._delegate("request_pairing", False, kde_id))
 

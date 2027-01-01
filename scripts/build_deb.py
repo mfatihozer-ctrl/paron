@@ -120,6 +120,10 @@ def _populate_stage(repo_root: Path, stage: Path, pkg_name: str, version: str) -
             stage / "usr" / "share" / "metainfo" / "org.paron.App.metainfo.xml",
         ),
         (
+            repo_root / "data" / "scrcpy-server",
+            stage / "usr" / "share" / "paron" / "scrcpy-server",
+        ),
+        (
             repo_root / "data" / "locale" / "en" / "LC_MESSAGES" / "paron.mo",
             stage / "usr" / "share" / "locale" / "en" / "LC_MESSAGES" / "paron.mo",
         ),

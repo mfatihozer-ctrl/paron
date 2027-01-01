@@ -29,6 +29,80 @@ WEBCAM_FACING_OPTIONS: tuple[tuple[str, str], ...] = (
 WEBCAM_RESOLUTION_OPTIONS: tuple[tuple[str, str], ...] = (
     ("640x480", _("640×480 (SD)")), ("1280x720", _("1280×720 (HD)")), ("1920x1080", _("1920×1080 (Full HD)")),
 )
+FOLDER_TEMPLATE_PRESETS: tuple[tuple[str, str], ...] = (
+    ("{device}/{year}/{month}", _("Kronolojik ({device}/{year}/{month})")),
+    ("{device}/{source_dir}", _("Telefon Düzeni — Orijinal Klasörler ({device}/{source_dir})")),
+    ("{device}/{category}/{year}-{month}", _("Kategori + Tarih ({device}/{category}/{year}-{month})")),
+    ("__custom__", _("Özel Şablon")),
+)
+
+
+def create_folder_template_control(
+    on_commit: Callable[[str], None],
+    is_updating: Callable[[], bool],
+    presets: tuple[tuple[str, str], ...] = FOLDER_TEMPLATE_PRESETS,
+) -> tuple[Gtk.Box, Callable[[str], None]]:
+    """Önayar seçici ve serbest giriş alanını senkronize eden klasör şablonu kontrolü."""
+    preset_ids = frozenset(code for code, _ in presets if code != "__custom__")
+    container = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=6)
+    combo = Gtk.ComboBoxText()
+    for code, label in presets:
+        combo.append(code, label)
+
+    entry_row = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=6)
+    entry = Gtk.Entry(width_chars=24)
+    apply_btn = Gtk.Button.new_from_icon_name("object-select-symbolic", Gtk.IconSize.BUTTON)
+    apply_btn.set_tooltip_text(_("Uygula"))
+    entry_row.pack_start(entry, True, True, 0)
+    entry_row.pack_start(apply_btn, False, False, 0)
+    container.pack_start(combo, False, False, 0)
+    container.pack_start(entry_row, False, False, 0)
+
+    syncing = False
+
+    def set_value(value: str) -> None:
+        nonlocal syncing
+        text = str(value)
+        syncing = True
+        try:
+            entry.set_text(text)
+            stripped = text.strip()
+            combo.set_active_id(stripped if stripped in preset_ids else "__custom__")
+        finally:
+            syncing = False
+
+    def on_combo_changed(_c: Gtk.ComboBoxText) -> None:
+        nonlocal syncing
+        if syncing or is_updating():
+            return
+        active_id = combo.get_active_id()
+        if not active_id or active_id == "__custom__":
+            return
+        syncing = True
+        try:
+            entry.set_text(active_id)
+        finally:
+            syncing = False
+        on_commit(active_id)
+
+    def on_entry_changed(_e: Gtk.Entry) -> None:
+        nonlocal syncing
+        if syncing or is_updating():
+            return
+        current = entry.get_text().strip()
+        target = current if current in preset_ids else "__custom__"
+        if combo.get_active_id() != target:
+            syncing = True
+            try:
+                combo.set_active_id(target)
+            finally:
+                syncing = False
+
+    combo.connect("changed", on_combo_changed)
+    entry.connect("changed", on_entry_changed)
+    entry.connect("activate", lambda _e: on_commit(entry.get_text().strip()))
+    apply_btn.connect("clicked", lambda _b: on_commit(entry.get_text().strip()))
+    return container, set_value
 
 
 @dataclass(slots=True)
@@ -83,7 +157,7 @@ class ProfileEditor(Gtk.Box):
 
         backup = self._create_group(_("Yedekleme ve Klasörler"))
         self._add_entry_row(backup, "backup_root", _("Yedekleme Kök Klasörü"), is_folder=True)
-        self._add_entry_row(backup, "folder_template", _("Klasör Şablonu"))
+        self._add_folder_template_row(backup, "folder_template", _("Klasör Şablonu"))
         self._add_entry_row(backup, "source_folders", _("Kaynak Klasörler (virgülle)"), is_list=True)
         self._add_entry_row(backup, "excluded_folders", _("Hariç Tutulan Klasörler"), is_list=True)
         self._add_entry_row(backup, "include_extensions", _("Dahil Edilen Uzantılar (boş = tümü)"), is_list=True)
@@ -160,6 +234,15 @@ class ProfileEditor(Gtk.Box):
             pick_btn.connect("clicked", lambda _b, e=entry, k=key: self._pick_folder(e, k)); ctrl_box.pack_start(pick_btn, False, False, 0)
         ctrl_box.pack_start(apply_btn, False, False, 0)
         self._bindings[key] = _FieldBinding(key=key, row=row, badge=badge, reset_btn=reset_btn, apply_value=lambda val, e=entry, lst=is_list: e.set_text(", ".join(val) if lst else str(val)))
+
+    def _add_folder_template_row(self, listbox: Gtk.ListBox, key: str, title: str) -> None:
+        row, ctrl_box, badge, reset_btn = self._make_row(listbox, key, title)
+        control, set_value = create_folder_template_control(
+            lambda val, k=key: self._save_override(k, val),
+            lambda: self._updating,
+        )
+        ctrl_box.pack_start(control, False, False, 0)
+        self._bindings[key] = _FieldBinding(key=key, row=row, badge=badge, reset_btn=reset_btn, apply_value=lambda val: set_value(str(val)))
 
     def _add_switch_row(self, listbox: Gtk.ListBox, key: str, title: str, subtitle: str = "") -> None:
         row, ctrl_box, badge, reset_btn = self._make_row(listbox, key, title, subtitle)

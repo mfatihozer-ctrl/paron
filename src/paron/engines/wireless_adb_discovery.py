@@ -88,7 +88,7 @@ def _close_sock(sel: selectors.BaseSelector, sock: socket.socket, inflight: dict
 def scan_open_tcp_ports(
     ip: str, start_port: int = 30000, end_port: int = 49999,
     *, max_inflight: int = 256, per_port_timeout: float = 0.25, max_total_seconds: float = 6.0,
-    max_open_ports: int = 8,
+    max_open_ports: int = 8, deadline: float | None = None,
 ) -> list[int]:
     """Non-blocking `selectors` penceresiyle hedef IPv4 üzerindeki açık TCP portlarını tarar."""
     try:
@@ -100,8 +100,14 @@ def scan_open_tcp_ports(
     if addr.version != 4 or start > end or open_limit == 0:
         return []
 
+    now = time.monotonic()
+    if deadline is not None and (deadline - now) <= 0.1:
+        return []
+
     window, port_timeout = max(1, int(max_inflight)), max(0.01, float(per_port_timeout))
-    overall_deadline = time.monotonic() + max(0.05, float(max_total_seconds))
+    overall_deadline = now + max(0.05, float(max_total_seconds))
+    if deadline is not None:
+        overall_deadline = min(overall_deadline, deadline)
     target_ip = str(addr)
     sel = selectors.DefaultSelector()
     inflight: dict[socket.socket, float] = {}
@@ -109,13 +115,21 @@ def scan_open_tcp_ports(
     next_port = start
 
     try:
-        while (next_port <= end or inflight) and len(open_ports) < open_limit and time.monotonic() < overall_deadline:
-            while (
-                next_port <= end
-                and len(inflight) < window
-                and len(open_ports) < open_limit
-                and time.monotonic() < overall_deadline
-            ):
+        while (next_port <= end or inflight) and len(open_ports) < open_limit:
+            now = time.monotonic()
+            if now >= overall_deadline or (deadline is not None and (deadline - now) <= 0.1):
+                break
+            while next_port <= end and len(inflight) < window and len(open_ports) < open_limit:
+                now = time.monotonic()
+                if now >= overall_deadline:
+                    break
+                if deadline is not None:
+                    remaining = deadline - now
+                    if remaining <= 0.1:
+                        break
+                    effective_timeout = min(port_timeout, max(0.05, remaining))
+                else:
+                    effective_timeout = port_timeout
                 port = next_port
                 try:
                     sock = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
@@ -134,7 +148,7 @@ def scan_open_tcp_ports(
                             break
                     elif err in (errno.EINPROGRESS, errno.EWOULDBLOCK, errno.EAGAIN):
                         sel.register(sock, selectors.EVENT_WRITE, port)
-                        inflight[sock] = time.monotonic() + port_timeout
+                        inflight[sock] = now + effective_timeout
                     else:
                         sock.close()
                 except OSError:
@@ -144,7 +158,12 @@ def scan_open_tcp_ports(
             if len(open_ports) >= open_limit or not inflight:
                 continue
 
-            wait_s = max(0.0, min(min(inflight.values()), overall_deadline) - time.monotonic())
+            now = time.monotonic()
+            if now >= overall_deadline or (deadline is not None and (deadline - now) <= 0.1):
+                break
+            wait_s = max(0.0, min(min(inflight.values()), overall_deadline) - now)
+            if deadline is not None:
+                wait_s = min(wait_s, max(0.0, deadline - now - 0.1))
             for key, _mask in sel.select(timeout=wait_s):
                 sock, port = key.fileobj, key.data
                 try:
@@ -170,6 +189,7 @@ def scan_open_tcp_ports(
 
 def discover_dynamic_adb_endpoints(
     target_ips: list[str], *, max_ips: int = 4, start_port: int = 30000, end_port: int = 49999,
+    deadline: float | None = None,
 ) -> list[str]:
     """Hedef LAN IPv4 listesinde açık dinamik kablosuz ADB uç noktalarını (`IP:PORT`) bulur."""
     limit = max(0, int(max_ips))
@@ -184,7 +204,13 @@ def discover_dynamic_adb_endpoints(
             unique_ips.append(ip)
             if len(unique_ips) >= limit:
                 break
-    return [f"{ip}:{port}" for ip in unique_ips for port in scan_open_tcp_ports(ip, start_port, end_port)]
+    endpoints: list[str] = []
+    for ip in unique_ips:
+        if deadline is not None and (deadline - time.monotonic()) <= 0.1:
+            break
+        for port in scan_open_tcp_ports(ip, start_port, end_port, deadline=deadline):
+            endpoints.append(f"{ip}:{port}")
+    return endpoints
 
 
 __all__ = ["discover_dynamic_adb_endpoints", "discover_kdeconnect_peer_ips", "scan_open_tcp_ports"]

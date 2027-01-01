@@ -148,6 +148,7 @@ class ParonWindow(Gtk.ApplicationWindow):
         self._mirror_dock = MirrorDockManager(
             self._app.profiles, self._device_view.mirror_toggle_btn, lambda: self._selected_device_id,
             on_toast=self.show_toast, logo_path=self._logo_path, top_bar_group=self._top_bar_group,
+            on_connect_wireless_adb=self._device_view.open_wireless_adb_dialog,
         )
 
         right_area = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=0, hexpand=True)

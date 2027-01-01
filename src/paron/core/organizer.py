@@ -311,7 +311,63 @@ def resolve_destination_path(
         counter += 1
 
 
+_FTYP_BRAND_EXTENSIONS: dict[bytes, str] = {
+    b"heic": ".heic",
+    b"heix": ".heic",
+    b"mif1": ".heic",
+    b"msf1": ".heic",
+    b"avif": ".avif",
+    b"avis": ".avif",
+    b"qt  ": ".mov",
+    b"M4A ": ".m4a",
+    b"isom": ".mp4",
+    b"iso2": ".mp4",
+    b"mp41": ".mp4",
+    b"mp42": ".mp4",
+    b"avc1": ".mp4",
+    b"M4V ": ".mp4",
+    b"mp71": ".mp4",
+}
+
+
+def detect_extension_from_magic(file_path: Path | str) -> str:
+    """Dosyanın ilk 16 baytındaki magic byte imzasına göre uzantı (ör. '.jpg') döner."""
+    try:
+        with Path(file_path).open("rb") as fh:
+            head = fh.read(16)
+    except OSError:
+        return ""
+
+    if head.startswith(b"\xff\xd8\xff"):
+        return ".jpg"
+    if head.startswith(b"\x89PNG\r\n\x1a\n"):
+        return ".png"
+    if head.startswith((b"GIF87a", b"GIF89a")):
+        return ".gif"
+    if head[:4] == b"RIFF" and head[8:12] == b"WEBP":
+        return ".webp"
+    if head[:2] == b"BM":
+        return ".bmp"
+    if head[:5] == b"%PDF-":
+        return ".pdf"
+    if len(head) >= 12 and head[4:8] == b"ftyp":
+        brand = head[8:12]
+        if brand in _FTYP_BRAND_EXTENSIONS:
+            return _FTYP_BRAND_EXTENSIONS[brand]
+        if brand.startswith((b"3gp", b"3g2")):
+            return ".3gp"
+        return ""
+    if head[:4] == b"OggS":
+        return ".ogg"
+    if head[:3] == b"ID3" or (len(head) >= 2 and head[0] == 0xFF and (head[1] & 0xE0) == 0xE0):
+        return ".mp3"
+    if head[:4] == b"PK\x03\x04":
+        return ".zip"
+    return ""
+
+
 __all__ = [
+    "detect_extension_from_magic",
     "extract_capture_datetime",
     "infer_category",
     "matches_profile_filters",

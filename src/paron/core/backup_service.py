@@ -8,7 +8,7 @@ import uuid
 from collections.abc import Callable
 from dataclasses import dataclass
 from datetime import datetime, timezone
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 from typing import Literal
 
 from paron.core.db import Database
@@ -16,6 +16,7 @@ from paron.core.dedup import compute_dhash
 from paron.core.ledger import BackupLedger, LedgerEntry, compute_file_sha256
 from paron.core.models import DeviceRecord, ProfileSettings
 from paron.core.organizer import (
+    detect_extension_from_magic,
     extract_capture_datetime,
     infer_category,
     matches_profile_filters,
@@ -295,10 +296,16 @@ class BackupService:
             if cancel_event is not None and cancel_event.is_set():
                 return (0, 0, 0, 0, True)
 
+            dest_rpath = rpath
+            if not PurePosixPath(rpath.replace("\\", "/")).suffix:
+                inferred_ext = detect_extension_from_magic(tmp_path)
+                if inferred_ext:
+                    dest_rpath = f"{rpath}{inferred_ext}"
+
             digest = compute_file_sha256(tmp_path)
             actual_size = tmp_path.stat().st_size
             captured_at = extract_capture_datetime(tmp_path, rpath, item.mtime)
-            category = infer_category(rpath)
+            category = infer_category(dest_rpath)
 
             if profile.dedup_mode == "skip_exact":
                 dup = self._ledger.find_by_hash(digest)
@@ -308,7 +315,7 @@ class BackupService:
                     off = 0 if is_repair else int(self._try_verified_offload(engine, saved, captured_at, profile, reference_now))
                     return (0, 1, off, 0, False)
 
-            dest_path = resolve_destination_path(profile, device.display_name, rpath, captured_at)
+            dest_path = resolve_destination_path(profile, device.display_name, dest_rpath, captured_at)
             dest_path.parent.mkdir(parents=True, exist_ok=True)
 
             linked = False

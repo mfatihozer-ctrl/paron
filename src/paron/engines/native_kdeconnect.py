@@ -274,6 +274,14 @@ class NativeKdeConnectEngine:
         if cleaned not in (current := self._cert_store.load_custom_ips()): self._cert_store.save_custom_ips([*current, cleaned])
         self.force_refresh(); return True
 
+    def has_incoming_pair_request(self, kde_id: str) -> bool:
+        """Hedef eş cihazdan gelen bekleyen eşleştirme isteği olup olmadığını döner."""
+        if not (clean_id := kde_id.strip()):
+            return False
+        with self._lock:
+            peer = self._peers.get(clean_id)
+            return bool(peer is not None and peer.is_reachable and getattr(peer, "pair_requested_by_peer", False))
+
     def request_pairing(self, kde_id: str) -> bool:
         clean_id = kde_id.strip()
         with self._lock:

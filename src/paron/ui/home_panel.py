@@ -5,11 +5,13 @@ from __future__ import annotations
 import math, threading, time
 from collections.abc import Callable
 from dataclasses import replace
+from datetime import datetime
 from typing import Any
 
 import gi; gi.require_version("Gtk", "3.0"); gi.require_version("Gdk", "3.0")
 from gi.repository import Gdk, GLib, Gtk, Pango
 
+from paron.core.ledger import BackupLedger
 from paron.core.models import DetectedDevice, DeviceRecord
 from paron.core.registry import DeviceRegistry
 from paron.engines.adb_telemetry import DeviceTelemetry, fetch_adb_telemetry
@@ -60,9 +62,11 @@ class HomePanel(Gtk.Box):
 
     def __init__(self, bridge: KdeConnectBridge | HybridKdeConnectBridge, adb_tools: AdbDeviceTools,
                  registry: DeviceRegistry | None = None, on_toast: Callable[[str], None] | None = None,
-                 tools_panel: Gtk.Widget | None = None) -> None:
+                 tools_panel: Gtk.Widget | None = None, ledger: BackupLedger | None = None) -> None:
         super().__init__(orientation=Gtk.Orientation.VERTICAL, spacing=0)
         self._bridge, self._adb_tools, self._registry, self._on_toast = bridge, adb_tools, registry, on_toast
+        self._tools_panel = tools_panel
+        self._ledger = ledger
         self._device: DeviceRecord | None = None; self._detected: DetectedDevice | None = None
         self._kde_id = ""; self._adb_serial = ""; self._is_online = False; self._wifi_ready = False
         self._pair_timer = 0; self._poll_timer = 0; self._bridge_gen = 0; self._destroyed = False
@@ -76,7 +80,7 @@ class HomePanel(Gtk.Box):
         self._build_status_card()
         if tools_panel is not None: self._content.pack_start(tools_panel, False, False, 0)
         for build in (self._build_pair_box, self._build_actions_card): build()
-        sms_sec = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=6); sms_sec.pack_start(_bold(_("SMS Aksiyonları"), xalign=0.0), False, False, 0)
+        sms_sec = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=6); sms_sec.pack_start(_bold(_("SMS İşlemleri"), xalign=0.0), False, False, 0)
         self._sms_section = SmsSection(self._adb_tools, on_toast=self._toast, bridge=self._bridge)
         sms_sec.pack_start(self._sms_section, False, False, 0); self._content.pack_start(sms_sec, False, False, 0)
         self._bind_drop_target(self); self.connect("destroy", self._on_destroy)
@@ -109,8 +113,11 @@ class HomePanel(Gtk.Box):
         for w in (self._led, self._title_lbl, self._hw_lbl): top.pack_start(w, False, False, 0)
         top.pack_start(self._chan_lbl, True, True, 0); top.pack_end(right, False, False, 0)
         self._storage_bar = Gtk.ProgressBar(show_text=False); self._storage_bar.get_style_context().add_class("paron-storage")
-        self._health_lbl = _dim(_("Depolama ve pil sağlığı için Wi-Fi veya ADB bağlantısı bekleniyor."), xalign=0.0, ellipsize=Pango.EllipsizeMode.END)
-        health = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=4); health.pack_start(self._storage_bar, False, False, 0); health.pack_start(self._health_lbl, False, False, 0)
+        self._health_lbl = _dim(_("Depolama ve pil sağlığı için Wi-Fi veya ADB bağlantısı bekleniyor."), hexpand=True, xalign=0.0, ellipsize=Pango.EllipsizeMode.END)
+        self._last_backup_lbl = _dim("", xalign=1.0, ellipsize=Pango.EllipsizeMode.END)
+        health_row = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=12)
+        health_row.pack_start(self._health_lbl, True, True, 0); health_row.pack_end(self._last_backup_lbl, False, False, 0)
+        health = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=4); health.pack_start(self._storage_bar, False, False, 0); health.pack_start(health_row, False, False, 0)
         self._notif_section = NotificationsSection(self._bridge, on_toast=self._toast)
         for w in (top, Gtk.Separator(orientation=Gtk.Orientation.HORIZONTAL), health, Gtk.Separator(orientation=Gtk.Orientation.HORIZONTAL), self._notif_section):
             card.pack_start(w, False, False, 0)
@@ -136,12 +143,17 @@ class HomePanel(Gtk.Box):
         drop_lbl = _dim(_("Dosyaları telefona göndermek için buraya sürükleyip bırakın"), halign=Gtk.Align.CENTER, justify=Gtk.Justification.CENTER, wrap=True)
         drop_box.pack_start(drop_icon, False, False, 0); drop_box.pack_start(drop_lbl, False, False, 0)
         for w in (row, share_row, drop_box): box.pack_start(w, False, False, 0)
-        frame = self._add_section(_("Köprü Aksiyonları")); frame.add(box)
+        frame = self._add_section(_("Köprü İşlemleri")); frame.add(box)
         self._bind_drop_target(frame); self._bind_drop_target(drop_box)
     def _on_draw_led(self, widget: Gtk.DrawingArea, cr: Any) -> bool:
         alloc = widget.get_allocation(); r = min(alloc.width, alloc.height) / 2.0 - 1.0
         if r <= 0: return False
         cr.arc(alloc.width / 2.0, alloc.height / 2.0, r, 0.0, 2.0 * math.pi); cr.set_source_rgb(*(0x2E / 255.0, 0xC2 / 255.0, 0x7E / 255.0) if self._is_online else (0x68 / 255.0, 0x68 / 255.0, 0x6C / 255.0)); cr.fill(); return False
+
+    def open_wireless_adb_dialog(self) -> None:
+        """Bağlı araç paneli üzerinden Kablosuz ADB bağlantı diyaloğunu açar."""
+        if self._tools_panel is not None and callable(fn := getattr(self._tools_panel, "open_wireless_adb_dialog", None)):
+            fn()
 
     def set_device(self, device: DeviceRecord, detected: DetectedDevice | None) -> None:
         """Seçili cihazı yükler; köprü durumunu, telemetriyi ve SMS görünümünü günceller."""
@@ -149,12 +161,29 @@ class HomePanel(Gtk.Box):
         self._device, self._detected = device, detected
         self._kde_id = _find_id("kdeconnect_id", device, detected)
         new_adb = _find_id("adb_serial", device, detected) if (detected and detected.adb_authorized) else ""
-        self._adb_serial = new_adb; self._refresh_bridge_state(); self._apply_health()
+        self._adb_serial = new_adb; self._refresh_bridge_state(); self._apply_health(); self.refresh_last_backup()
         if self._adb_serial or self._wifi_ready:
             if prev_adb != new_adb or prev_dev_id != device.id or (self._wifi_ready and not prev_wifi): self._last_health_ts.pop(device.id, None); self._refresh_health(silent=True)
             elif device.id not in self._inflight and (time.monotonic() - self._last_health_ts.get(device.id, 0.0)) >= 20.0: self._refresh_health(silent=True)
             if not self._poll_timer: self._poll_timer = GLib.timeout_add_seconds(30, self._on_poll_timeout)
         elif self._poll_timer: GLib.source_remove(self._poll_timer); self._poll_timer = 0
+
+    def refresh_last_backup(self) -> None:
+        """Seçili cihazın son başarılı yedekleme bilgisini durum kartında günceller."""
+        if self._device is None or self._ledger is None:
+            self._last_backup_lbl.set_text(""); self._last_backup_lbl.set_tooltip_text(None); return
+        runs = self._ledger.list_runs(self._device.id, limit=30)
+        run = next((r for r in runs if not r.dry_run and r.status == "completed"), None)
+        if run is None:
+            self._last_backup_lbl.set_text(_("Son yedek: Henüz yapılmadı")); self._last_backup_lbl.set_tooltip_text(None); return
+        raw_ts = run.finished_at or run.started_at
+        ts = _("Bilinmiyor")
+        if raw_ts:
+            try: ts = datetime.fromisoformat(raw_ts).astimezone().strftime("%d.%m.%Y %H:%M")
+            except (ValueError, TypeError): ts = str(raw_ts)
+        mode = _("Otomatik") if bool(getattr(run, "is_auto", False)) else _("Elle")
+        self._last_backup_lbl.set_text(_("Son yedek: {ts} ({mode})").format(ts=ts, mode=mode))
+        self._last_backup_lbl.set_tooltip_text(_("{copied} dosya kopyalandı • {size} • {transport}").format(copied=run.copied_count, size=_fmt_bytes(run.bytes_copied), transport=(run.transport or "").upper()))
     def _refresh_bridge_state(self) -> None:
         self._bridge_gen += 1; gen, kid = self._bridge_gen, self._kde_id
         cached_fn = getattr(self._bridge, "get_cached_device_state", None)

@@ -7,10 +7,46 @@ from pathlib import Path
 from paron.core.db import Database
 from paron.core.ledger import BackupLedger, compute_file_sha256
 from paron.core.models import ProfileSettings
-from paron.core.organizer import extract_capture_datetime, infer_category, matches_profile_filters, resolve_destination_path
+from paron.core.organizer import detect_extension_from_magic, extract_capture_datetime, infer_category, matches_profile_filters, resolve_destination_path
 
 
 class LedgerOrganizerTests(unittest.TestCase):
+    def test_detect_extension_from_magic_ftyp_brands(self):
+        brands = {
+            b"avif": ".avif", b"avis": ".avif", b"qt  ": ".mov",
+            b"3gp4": ".3gp", b"3g2a": ".3gp", b"M4A ": ".m4a",
+            b"isom": ".mp4", b"mp42": ".mp4", b"avc1": ".mp4",
+            b"heic": ".heic", b"xxxx": "",
+        }
+        with tempfile.TemporaryDirectory() as tmp:
+            for brand, expected in brands.items():
+                path = Path(tmp) / brand.decode("ascii").replace(" ", "_")
+                path.write_bytes(b"\x00\x00\x00\x18ftyp" + brand)
+                with self.subTest(brand=brand):
+                    self.assertEqual(detect_extension_from_magic(path), expected)
+            short = Path(tmp) / "short-ftyp"
+            short.write_bytes(b"\x00\x00\x00\x18ftyp")
+            self.assertEqual(detect_extension_from_magic(short), "")
+
+    def test_detect_extension_from_magic_signatures(self):
+        signatures = {
+            "jpeg": (b"\xff\xd8\xff\xe0...", ".jpg"),
+            "png": (b"\x89PNG\r\n\x1a\n...", ".png"),
+            "gif": (b"GIF89a...", ".gif"),
+            "webp": (b"RIFF\x00\x00\x00\x00WEBP...", ".webp"),
+            "pdf": (b"%PDF-1.7...", ".pdf"),
+            "mp4": (b"\x00\x00\x00\x18ftypisom...", ".mp4"),
+            "heic": (b"\x00\x00\x00\x18ftypheic...", ".heic"),
+            "unknown": (b"unknown bytes", ""),
+        }
+        with tempfile.TemporaryDirectory() as tmp:
+            for name, (content, expected) in signatures.items():
+                path = Path(tmp) / name
+                path.write_bytes(content)
+                with self.subTest(name=name):
+                    self.assertEqual(detect_extension_from_magic(path), expected)
+            self.assertEqual(detect_extension_from_magic(Path(tmp) / "missing"), "")
+
     def test_hash_streaming_and_ledger_lifecycle(self):
         with tempfile.TemporaryDirectory() as tmp:
             f = Path(tmp) / "blob"; f.write_bytes(b"abcdef" * 100)

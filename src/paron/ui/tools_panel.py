@@ -18,6 +18,7 @@ from paron.engines.adb_tools import AdbDeviceTools
 from paron.engines.scrcpy_engine import ScrcpyOptions, ScrcpySessionManager, detect_v4l2_devices, is_v4l2loopback_loaded
 from paron.engines.wireless_adb import adb_connect_wireless, adb_enable_tcpip, adb_pair_wireless
 from paron.i18n import _
+from paron.ui.dependency_dialog import show_missing_dependency_dialog
 from paron.ui.theme import make_icon_button
 
 _T = TypeVar("_T")
@@ -70,11 +71,14 @@ class ToolsPanel(Gtk.Box):
 
         self._status_row = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=8, no_show_all=True)
         self._status_lbl = _dim("", xalign=0.0, wrap=True, no_show_all=True)
+        self._guide_btn = Gtk.Button(label=_("Nasıl Kurulur?"), no_show_all=True, valign=Gtk.Align.CENTER)
+        self._guide_btn.connect("clicked", self._on_guide_clicked)
         self._wireless_btn = Gtk.Button(label=_("Kablosuz ADB Bağla"), no_show_all=True, valign=Gtk.Align.CENTER)
         self._wireless_btn.connect("clicked", self._on_wireless_adb_clicked)
         self._pin_port_btn = Gtk.Button(label=_("Portu Sabitle (5555)"), no_show_all=True, valign=Gtk.Align.CENTER)
         self._pin_port_btn.connect("clicked", self._on_pin_port_clicked)
         self._status_row.pack_start(self._status_lbl, True, True, 0)
+        self._status_row.pack_end(self._guide_btn, False, False, 0)
         self._status_row.pack_end(self._wireless_btn, False, False, 0); self._status_row.pack_end(self._pin_port_btn, False, False, 0)
         self._content.pack_start(self._status_row, False, False, 0)
 
@@ -104,7 +108,7 @@ class ToolsPanel(Gtk.Box):
         self._webcam_btn = make_icon_button(_("Webcam"), "camera-web-symbolic", self._on_webcam_clicked)
         for w in (self._screenshot_btn, self._record_btn, Gtk.Separator(orientation=Gtk.Orientation.VERTICAL), _dim(_("Webcam Modu:"), valign=Gtk.Align.CENTER), self._camera_combo, self._video_box, self._webcam_btn):
             row.pack_start(w, False, False, 0)
-        self._add_section(_("Ekran & Kamera Aksiyonları")).add(row)
+        self._add_section(_("Ekran & Kamera İşlemleri")).add(row)
 
     def set_device(self, device: DeviceRecord, detected: DetectedDevice | None) -> None:
         """Seçili cihaz ve canlı algılama bilgisine göre Ekran & Araçlar panelini günceller."""
@@ -116,22 +120,43 @@ class ToolsPanel(Gtk.Box):
 
     def _update_controls(self, prefer_profile_video: bool = False) -> None:
         _unused, adb_msg = _resolve_adb_serial(self._detected)
-        adb_ok = bool(self._adb_serial) and self._adb_tools.is_available()
-        scrcpy_ok = bool(self._adb_serial) and self._scrcpy.is_available()
+        adb_avail = self._adb_tools.is_available()
+        scrcpy_avail = self._scrcpy.is_available()
+        has_serial = bool(self._adb_serial)
+        adb_ok = has_serial and adb_avail
+        scrcpy_ok = has_serial and scrcpy_avail
         for w in self._adb_btns: w.set_sensitive(adb_ok)
-        for w in self._scrcpy_btns: w.set_sensitive(scrcpy_ok)
+        self._record_btn.set_sensitive(has_serial)
+        self._record_btn.set_tooltip_text(
+            _("scrcpy kurulu değil — kurulum adımları için tıklayın") if (has_serial and not scrcpy_avail) else None
+        )
         self._sync_session_buttons()
-        warns = [adb_msg] if adb_msg else ([] if self._adb_tools.is_available() else [_("Sistemde 'adb' komutu bulunamadı.")])
-        if self._adb_serial and not self._scrcpy.is_available():
+        warns = [adb_msg] if adb_msg else ([] if adb_avail else [_("Sistemde 'adb' komutu bulunamadı.")])
+        if has_serial and not scrcpy_avail:
             warns.append(_("Sistemde 'scrcpy' komutu bulunamadı."))
-        pin_ok = bool(self._adb_serial) and ":" in self._adb_serial and not self._adb_serial.endswith(":5555")
+        missing_dep = (not adb_avail) or (not scrcpy_avail)
+        pin_ok = has_serial and ":" in self._adb_serial and not self._adb_serial.endswith(":5555")
         self._status_lbl.set_text(" ".join(warns)); self._status_lbl.set_visible(bool(warns))
         self._wireless_btn.set_visible(not self._adb_serial); self._pin_port_btn.set_visible(pin_ok)
-        self._status_row.set_visible(bool(warns) or not self._adb_serial or pin_ok)
+        self._guide_btn.set_visible(missing_dep)
+        self._status_row.set_visible(bool(warns) or not self._adb_serial or pin_ok or missing_dep)
         self._refresh_video_devices(scrcpy_ok, prefer_profile=prefer_profile_video)
 
+    def _open_dep_guide(self, key: str) -> None:
+        top = self.get_toplevel()
+        show_missing_dependency_dialog(
+            top if isinstance(top, Gtk.Window) else None,
+            key,
+            on_recheck=self._update_controls,
+            on_toast=self._toast,
+        )
+
+    def _on_guide_clicked(self, _btn: Gtk.Button) -> None:
+        self._open_dep_guide("adb" if not self._adb_tools.is_available() else "scrcpy")
+
     def _refresh_video_devices(self, scrcpy_ok: bool | None = None, prefer_profile: bool = False) -> None:
-        if scrcpy_ok is None: scrcpy_ok = bool(self._adb_serial) and self._scrcpy.is_available()
+        scrcpy_avail = self._scrcpy.is_available() if scrcpy_ok is None else (bool(scrcpy_ok) or self._scrcpy.is_available())
+        has_serial = bool(self._adb_serial)
         loaded, devs, prev = is_v4l2loopback_loaded(), detect_v4l2_devices(), self._video_combo.get_active_id()
         pref_dev = self._profile.webcam_video_device if self._profile else ""
         self._video_combo.remove_all()
@@ -140,9 +165,14 @@ class ToolsPanel(Gtk.Box):
         if not target: target = pref_dev if pref_dev and pref_dev in devs else (devs[0] if devs else "")
         if target: self._video_combo.set_active_id(target)
         (self._video_box.foreach(lambda w: w.show_all()), self._video_box.show()) if len(devs) > 1 else self._video_box.hide()
-        tip = _("Sanal kamera çekirdek modülü yüklü değil.") if not loaded else (_("Kullanılabilir /dev/video* sanal kamera aygıtı bulunamadı.") if not devs else _("Webcam Başlat"))
+        if not scrcpy_avail:
+            tip = _("scrcpy kurulu değil — kurulum adımları için tıklayın")
+        elif not loaded or not devs:
+            tip = _("Sanal kamera kurulumu gerekiyor — kurulum adımları için tıklayın")
+        else:
+            tip = _("Webcam Başlat")
         cam_active = bool(self._webcam_serial and self._adb_serial == self._webcam_serial)
-        self._webcam_btn.set_tooltip_text(tip or None); self._webcam_btn.set_sensitive(cam_active or (scrcpy_ok and loaded and bool(devs)))
+        self._webcam_btn.set_tooltip_text(tip); self._webcam_btn.set_sensitive(cam_active or has_serial)
 
     def _toast(self, msg: str) -> None:
         if self._on_toast is not None and not self._destroyed: self._on_toast(msg)
@@ -203,12 +233,22 @@ class ToolsPanel(Gtk.Box):
 
     def _on_record_clicked(self, _btn: Gtk.Button) -> None:
         if not (serial := self._adb_serial) or self._stop_active(serial, "_recording_serial", _("Ekran kaydı durduruldu."), _("Aktif kayıt bulunamadı.")): return
+        if not self._scrcpy.is_available():
+            self._open_dep_guide("scrcpy")
+            return
         self._choose_run(_("Ekran Videosunu Kaydet"), Gtk.FileChooserAction.SAVE, _("Kaydet"), lambda p: self._scrcpy.start_session(self._build_scrcpy_opts(record_path=p)), default_name=f"paron-kayit-{datetime.now():%Y%m%d-%H%M%S}.mp4", pattern="*.mp4", ok_fmt=_("Kayıt başlatıldı: {target}"), on_done=lambda r: self._activate_session(serial, "_recording_serial") if r[0] else None)
 
     def _on_webcam_clicked(self, _btn: Gtk.Button) -> None:
         if not (serial := self._adb_serial) or self._stop_active(serial, "_webcam_serial", _("Webcam durduruldu."), _("Aktif webcam oturumu bulunamadı.")): return
+        if not self._scrcpy.is_available():
+            self._open_dep_guide("scrcpy")
+            return
+        devs = detect_v4l2_devices()
+        if not is_v4l2loopback_loaded() or not devs:
+            self._open_dep_guide("v4l2loopback")
+            return
         settings = self._profiles.get_effective_profile(self._device.id).settings if self._device else (self._profile or ProfileSettings())
-        self._profile = settings; devs = detect_v4l2_devices(); combo_dev = self._video_combo.get_active_id() or ""
+        self._profile = settings; combo_dev = self._video_combo.get_active_id() or ""
         sink = combo_dev if (combo_dev and combo_dev in devs) else (settings.webcam_video_device if settings.webcam_video_device in devs else (devs[0] if devs else ""))
         facing = self._camera_combo.get_active_id() or settings.webcam_camera_facing or "back"
         opts = self._build_scrcpy_opts(camera_mode=True, camera_facing=facing, v4l2_sink=sink, camera_size=settings.webcam_resolution)
@@ -237,6 +277,10 @@ class ToolsPanel(Gtk.Box):
         return ok2, msg2
 
     def _on_wireless_adb_clicked(self, _btn: Gtk.Button) -> None:
+        self.open_wireless_adb_dialog()
+
+    def open_wireless_adb_dialog(self) -> None:
+        """Kablosuz ADB eşleştirme ve bağlantı diyaloğunu açar veya öne getirir."""
         if self._wireless_dlg is not None: self._wireless_dlg.present(); return
         top = self.get_toplevel()
         dlg = Gtk.Dialog(title=_("Kablosuz ADB Bağla"), transient_for=top if isinstance(top, Gtk.Window) else None, modal=True)

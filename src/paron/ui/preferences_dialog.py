@@ -19,7 +19,13 @@ from paron.engines.desktop_integration import (
     uninstall_file_manager_menus,
 )
 from paron.i18n import _, setup_i18n
-from paron.ui.profile_editor import DEDUP_OPTIONS, TRANSPORT_OPTIONS
+from paron.ui.dependency_dialog import SystemHealthView
+from paron.ui.profile_editor import (
+    DEDUP_OPTIONS,
+    FOLDER_TEMPLATE_PRESETS,
+    TRANSPORT_OPTIONS,
+    create_folder_template_control,
+)
 
 _LANGUAGE_OPTIONS: tuple[tuple[str, str], ...] = (
     ("tr", _("Türkçe")),
@@ -76,6 +82,8 @@ class PreferencesDialog(Gtk.Dialog):
         notebook = Gtk.Notebook()
         notebook.append_page(self._build_general_page(), Gtk.Label(label=_("Genel Uygulama")))
         notebook.append_page(self._build_template_page(), Gtk.Label(label=_("Varsayılan Cihaz Şablonu")))
+        self._health_view = SystemHealthView(on_toast=self._show_notice)
+        notebook.append_page(self._wrap_page(self._health_view), Gtk.Label(label=_("Sistem Bileşenleri")))
 
         area = self.get_content_area()
         area.set_border_width(0)
@@ -207,7 +215,7 @@ class PreferencesDialog(Gtk.Dialog):
             _("Özel ayar yapılmamış tüm tanınan cihazlar bu varsayılanları miras alır."),
         )
         self._add_entry(folders, "backup_root", _("Varsayılan Yedekleme Kök Klasörü"), d.backup_root, is_folder=True)
-        self._add_entry(folders, "folder_template", _("Varsayılan Klasör Şablonu"), d.folder_template)
+        self._add_folder_template(folders, _("Varsayılan Klasör Şablonu"), d.folder_template)
         self._add_entry(folders, "source_folders", _("Kaynak Klasörler (virgülle)"), ", ".join(d.source_folders), is_list=True)
         self._add_entry(folders, "excluded_folders", _("Hariç Tutulan Klasörler"), ", ".join(d.excluded_folders), is_list=True)
         self._add_entry(folders, "include_extensions", _("Dahil Edilen Uzantılar"), ", ".join(d.include_extensions), is_list=True)
@@ -286,6 +294,15 @@ class PreferencesDialog(Gtk.Dialog):
         apply_btn.connect("clicked", lambda _b: _commit())
         box.pack_start(apply_btn, False, False, 0)
         self._add_row(listbox, title, "", box)
+
+    def _add_folder_template(self, listbox: Gtk.ListBox, title: str, initial: str) -> None:
+        control, set_value = create_folder_template_control(
+            lambda val: self._update_default("folder_template", val),
+            lambda: self._updating,
+            presets=FOLDER_TEMPLATE_PRESETS,
+        )
+        set_value(initial)
+        self._add_row(listbox, title, "", control)
 
     def _pick_backup_root(self, entry: Gtk.Entry) -> None:
         chooser = Gtk.FileChooserNative.new(

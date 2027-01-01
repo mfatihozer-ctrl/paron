@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "paron"
-version = "0.1.0"
+version = "0.1.1"
 description = "Pardus Linux ve Android için bütünleşik Telefon–Bilgisayar Köprüsü, Akıllı Yedekleme ve Çoklu-Cihaz Arşiv Yöneticisi"
 requires-python = ">=3.11"
 license = "GPL-3.0-or-later"

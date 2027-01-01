@@ -1,3 +1,10 @@
+paron (0.1.1-1) unstable; urgency=medium
+
+  * Yerleşik scrcpy-server yedek dosyası (/usr/share/paron/scrcpy-server) eklendi; temiz Pardus 25 kurulumlarında harici scrcpy paketi olmadan gömülü ekran yansıtma doğrudan çalışır.
+  * Sistem sağlığı açıklamaları ve eksik bağımlılık denetimi güncellendi.
+
+ -- Muammer Fatih Özer <mfatihozer@gmail.com>  Fri, 01 Jan 2027 18:50:00 +0300
+
 paron (0.1.0-1) unstable; urgency=medium
 
   * İlk Pardus 25 / Debian 13 sürümü.

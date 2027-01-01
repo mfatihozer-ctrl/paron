@@ -12,8 +12,21 @@ from paron.engines import scrcpy_protocol as proto
 from paron.i18n import _
 
 logger = logging.getLogger(__name__)
-_DEFAULT_SERVER_JAR = Path("/usr/share/scrcpy/scrcpy-server")
+_SYSTEM_SERVER_JAR = Path("/usr/share/scrcpy/scrcpy-server")
+_PARON_SERVER_JAR = Path("/usr/share/paron/scrcpy-server")
+_REPO_SERVER_JAR = Path(__file__).resolve().parents[3] / "data" / "scrcpy-server"
+_DEFAULT_SERVER_JAR = _SYSTEM_SERVER_JAR
 _REMOTE_SERVER_PATH = "/data/local/tmp/scrcpy-server.jar"
+
+
+def resolve_scrcpy_server_path(custom_path: Path | None = None) -> Path:
+    """Gömülü ekran yansıtma için `scrcpy-server` dosya yolunu öncelik sırasıyla çözer."""
+    if custom_path is not None:
+        return Path(custom_path)
+    for candidate in (_SYSTEM_SERVER_JAR, _PARON_SERVER_JAR, _REPO_SERVER_JAR):
+        if candidate.is_file():
+            return candidate
+    return _SYSTEM_SERVER_JAR
 _CONNECT_TIMEOUT_SEC = 4.0
 _MAX_PACKET_SIZE = 32 * 1024 * 1024
 _REQUIRED_GST = ("appsrc", "h264parse", "videoconvert", "gtksink")
@@ -77,8 +90,17 @@ def _terminate_process(proc: subprocess.Popen[Any] | None) -> None:
 class EmbeddedScrcpyClient:
     """GTK 3 içine doğrudan gömülebilen canlı `scrcpy 2.6.1` video ve kontrol istemcisi."""
 
-    def __init__(self, server_jar: Path = _DEFAULT_SERVER_JAR, server_version: str = "2.6.1", adb_binary: str = "adb") -> None:
-        self._server_jar, self._server_version, self._adb_binary = Path(server_jar), server_version, adb_binary
+    def __init__(
+        self,
+        server_path: Path | None = None,
+        server_version: str = "2.6.1",
+        adb_binary: str = "adb",
+        *,
+        server_jar: Path | None = None,
+    ) -> None:
+        chosen = server_path if server_path is not None else server_jar
+        self._server_jar = resolve_scrcpy_server_path(chosen)
+        self._server_version, self._adb_binary = server_version, adb_binary
         self._state_lock, self._ctrl_lock = threading.Lock(), threading.Lock()
         self._stop_event = threading.Event(); self._stop_event.set()
         self._session: _Session | None = None
@@ -344,4 +366,4 @@ class EmbeddedScrcpyClient:
         self._stop_internal(notify=self._session is not None)
 
 
-__all__ = ["EmbeddedScrcpyClient"]
+__all__ = ["EmbeddedScrcpyClient", "resolve_scrcpy_server_path"]

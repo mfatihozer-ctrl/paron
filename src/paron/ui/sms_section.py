@@ -12,6 +12,7 @@ from gi.repository import GLib, Gtk
 
 from paron.engines.adb_tools import AdbDeviceTools
 from paron.i18n import _
+from paron.ui.dependency_dialog import show_missing_dependency_dialog
 
 _DIR_LABELS = {"1": "Gelen", "inbox": "Gelen", "incoming": "Gelen", "gelen": "Gelen", "2": "Giden", "sent": "Giden", "outgoing": "Giden", "giden": "Giden"}
 
@@ -191,7 +192,12 @@ class SmsSection(Gtk.Frame):
 
     def _on_open_kde_sms(self, _btn: Gtk.Button) -> None:
         if not (exe := shutil.which("kdeconnect-sms")):
-            if self._on_toast: self._on_toast(_("Sistemde 'kdeconnect-sms' uygulaması bulunamadı."))
+            top = self.get_toplevel()
+            show_missing_dependency_dialog(
+                top if isinstance(top, Gtk.Window) else None,
+                "kdeconnect",
+                on_toast=self._on_toast,
+            )
             return
         try: subprocess.Popen([exe, "--device", self._kde_id] if self._kde_id else [exe], start_new_session=True)
         except OSError as exc:

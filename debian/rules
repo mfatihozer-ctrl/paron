@@ -10,6 +10,7 @@ override_dh_auto_install:
 	install -D -m 0644 assets/paron-logo.svg debian/paron/usr/share/paron/assets/paron-logo.svg
 	install -D -m 0644 assets/paron-tray.svg debian/paron/usr/share/paron/assets/paron-tray.svg
 	install -D -m 0644 data/icons/hicolor/scalable/apps/org.paron.App.svg debian/paron/usr/share/icons/hicolor/scalable/apps/org.paron.App.svg
+	install -D -m 0644 data/scrcpy-server debian/paron/usr/share/paron/scrcpy-server
 	install -D -m 0644 data/org.paron.App.desktop debian/paron/usr/share/applications/org.paron.App.desktop
 	install -D -m 0644 data/org.paron.App.metainfo.xml debian/paron/usr/share/metainfo/org.paron.App.metainfo.xml
 	install -D -m 0644 data/locale/en/LC_MESSAGES/paron.mo debian/paron/usr/share/locale/en/LC_MESSAGES/paron.mo

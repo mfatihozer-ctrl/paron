@@ -5,12 +5,15 @@ from __future__ import annotations
 import ipaddress
 import socket
 import subprocess
+import time
+from collections.abc import Sequence
 from concurrent.futures import ThreadPoolExecutor
 
 from paron.engines.wireless_adb_discovery import (
     discover_dynamic_adb_endpoints,
     discover_kdeconnect_peer_ips,
 )
+from paron.i18n import _
 
 _ADB_UNAVAILABLE_MSG = "adb komutu sistemde bulunamadı. Lütfen android-tools/adb paketini kurun."
 
@@ -130,8 +133,7 @@ def adb_disconnect_wireless(host_port: str, timeout: float = 10.0) -> tuple[bool
     return False, output or f"{validated} bağlantısı kesilemedi."
 
 
-def parse_mdns_services(stdout: str) -> list[str]:
-    """`adb mdns services` çıktısındaki `_adb-tls-connect._tcp` uç noktalarını çıkarır."""
+def _parse_mdns_service_type(stdout: str, service_type: str) -> list[str]:
     if not isinstance(stdout, str) or not stdout.strip():
         return []
     endpoints: list[str] = []
@@ -141,7 +143,7 @@ def parse_mdns_services(stdout: str) -> list[str]:
         if not line or line.lower().startswith("list of discovered"):
             continue
         parts = line.split()
-        if not any(part.rstrip(".") == "_adb-tls-connect._tcp" for part in parts):
+        if not any(part.rstrip(".") == service_type for part in parts):
             continue
         for token in reversed(parts):
             try:
@@ -155,6 +157,16 @@ def parse_mdns_services(stdout: str) -> list[str]:
     return endpoints
 
 
+def parse_mdns_services(stdout: str) -> list[str]:
+    """`adb mdns services` çıktısındaki `_adb-tls-connect._tcp` uç noktalarını çıkarır."""
+    return _parse_mdns_service_type(stdout, "_adb-tls-connect._tcp")
+
+
+def parse_mdns_pairing_services(stdout: str) -> list[str]:
+    """`adb mdns services` çıktısındaki `_adb-tls-pairing._tcp` uç noktalarını çıkarır."""
+    return _parse_mdns_service_type(stdout, "_adb-tls-pairing._tcp")
+
+
 def discover_mdns_adb_endpoints(timeout: float = 3.0) -> list[str]:
     """`adb mdns services` çıktısından kablosuz ADB uç noktalarını keşfeder."""
     try:
@@ -164,6 +176,17 @@ def discover_mdns_adb_endpoints(timeout: float = 3.0) -> list[str]:
     if not executed or rc != 0:
         return []
     return parse_mdns_services(output)
+
+
+def discover_mdns_pairing_endpoints(timeout: float = 3.0) -> list[str]:
+    """`adb mdns services` çıktısından kablosuz ADB eşleme (`_adb-tls-pairing._tcp`) uç noktalarını keşfeder."""
+    try:
+        executed, rc, output = _run_adb_command(["mdns", "services"], timeout=timeout)
+    except Exception:
+        return []
+    if not executed or rc != 0:
+        return []
+    return parse_mdns_pairing_services(output)
 
 
 def get_adb_hardware_serial(serial: str, timeout: float = 3.0) -> str | None:
@@ -327,17 +350,130 @@ def auto_reconnect_wireless(known_endpoints: list[str], timeout: float = 2.0) ->
         return []
 
 
+def _extract_endpoint_host(endpoint: str) -> str:
+    """`host:port`, `[IPv6]:port` veya hostname biçimindeki uç noktadan host bilgisini ayıklar."""
+    text = endpoint.strip() if isinstance(endpoint, str) else ""
+    if not text:
+        return ""
+    if text.startswith("["):
+        end_bracket = text.find("]")
+        candidate = text[1:end_bracket].strip() if end_bracket != -1 else text
+    else:
+        host, sep, _port = text.rpartition(":")
+        candidate = host if (sep and ":" not in host) else text
+    try:
+        addr = ipaddress.ip_address(candidate)
+        if addr.version == 6 and addr.ipv4_mapped is not None:
+            addr = addr.ipv4_mapped
+        return str(addr)
+    except ValueError:
+        return candidate.lower() if candidate else ""
+
+
+def adb_pair_and_connect(
+    pair_host_port: str,
+    pairing_code: str,
+    *,
+    fallback_ips: Sequence[str] = (),
+    timeout: float = 15.0,
+    total_timeout: float = 12.0,
+) -> tuple[bool, str, str]:
+    """Kablosuz ADB eşlemesini yapıp mDNS veya hedef/KDE Connect IP dinamik port keşfiyle otomatik bağlanır."""
+    deadline = time.monotonic() + max(1.0, float(total_timeout))
+    remaining = deadline - time.monotonic()
+    ok, msg = adb_pair_wireless(
+        pair_host_port,
+        pairing_code,
+        timeout=min(float(timeout), max(0.5, remaining)),
+    )
+    if not ok:
+        return False, "", msg
+
+    clean_pair = pair_host_port.strip()
+    target_host = _extract_endpoint_host(clean_pair)
+    extracted = _extract_ipv4_hosts([clean_pair])
+    target_ip = extracted[0] if extracted else ""
+    connect_timeout = min(max(float(timeout), 2.0), 8.0)
+    mdns_timeout = min(max(float(timeout), 1.0), 3.0)
+    not_found_msg = _("Eşleme başarılı. Bağlantı portu otomatik bulunamadıysa aşağıdan elle bağlanabilirsiniz.")
+    timeout_msg = _("Eşleme başarılı. Otomatik bağlantı zaman aşımına uğradı; aşağıdan elle bağlanabilirsiniz.")
+
+    try:
+        remaining = deadline - time.monotonic()
+        if remaining <= 0.2:
+            return True, "", timeout_msg
+
+        seen: set[str] = set()
+        mdns_endpoints: list[str] = []
+        for raw in discover_mdns_adb_endpoints(timeout=min(mdns_timeout, remaining)):
+            ep = raw.strip() if isinstance(raw, str) else ""
+            if not ep or ep in seen:
+                continue
+            if target_host and _extract_endpoint_host(ep) != target_host:
+                continue
+            seen.add(ep)
+            mdns_endpoints.append(ep)
+        mdns_endpoints = mdns_endpoints[:8]
+
+        for ep in mdns_endpoints:
+            remaining = deadline - time.monotonic()
+            if remaining <= 0.2:
+                return True, "", timeout_msg
+            conn_ok, _conn_msg = adb_connect_wireless(ep, timeout=min(connect_timeout, remaining))
+            if conn_ok:
+                return True, ep, _("Kablosuz ADB eşlendi ve otomatik bağlandı: {ep}").format(ep=ep)
+
+        remaining = deadline - time.monotonic()
+        if remaining <= 0.2:
+            return True, "", timeout_msg
+
+        if target_ip:
+            peer_ips = [target_ip]
+        elif target_host:
+            peer_ips = []
+        else:
+            peer_ips = []
+            for ip in (
+                *_extract_ipv4_hosts(list(fallback_ips)),
+                *discover_kdeconnect_peer_ips(),
+            ):
+                if ip not in peer_ips:
+                    peer_ips.append(ip)
+
+        dynamic_candidates = discover_dynamic_adb_endpoints(peer_ips, deadline=deadline) if peer_ips else []
+        dynamic_endpoints = [
+            ep for ep in dynamic_candidates
+            if ep and ep not in seen and ep != clean_pair
+            and (not target_host or _extract_endpoint_host(ep) == target_host)
+        ][:8]
+        for ep in dynamic_endpoints:
+            remaining = deadline - time.monotonic()
+            if remaining <= 0.2:
+                return True, "", timeout_msg
+            seen.add(ep)
+            conn_ok, _conn_msg = adb_connect_wireless(ep, timeout=min(connect_timeout, remaining))
+            if conn_ok:
+                return True, ep, _("Kablosuz ADB eşlendi ve otomatik bağlandı: {ep}").format(ep=ep)
+    except Exception:
+        return True, "", not_found_msg
+
+    return True, "", not_found_msg
+
+
 __all__ = [
     "adb_connect_wireless",
     "adb_disconnect_wireless",
     "adb_enable_tcpip",
+    "adb_pair_and_connect",
     "adb_pair_wireless",
     "auto_reconnect_wireless",
     "discover_dynamic_adb_endpoints",
     "discover_kdeconnect_peer_ips",
     "discover_lan_adb_5555_endpoints",
     "discover_mdns_adb_endpoints",
+    "discover_mdns_pairing_endpoints",
     "get_adb_hardware_serial",
+    "parse_mdns_pairing_services",
     "parse_mdns_services",
     "validate_host_port",
 ]

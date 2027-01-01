@@ -41,6 +41,14 @@ class HybridBridgeTests(unittest.TestCase):
         native.start_monitoring.assert_not_called()
         native.stop_monitoring.assert_called()
 
+    def test_has_incoming_pair_request_delegates(self):
+        for dbus_available, backend_name in ((True, "dbus"), (False, "native")):
+            bridge, dbus, native = self._make_bridge(dbus_available=dbus_available)
+            backend = dbus if backend_name == "dbus" else native
+            backend.has_incoming_pair_request.return_value = True
+            self.assertTrue(bridge.has_incoming_pair_request("kde-id"))
+            backend.has_incoming_pair_request.assert_called_once_with("kde-id")
+
     def test_native_fallback_delegates_all_calls(self):
         bridge, dbus, native = self._make_bridge(dbus_available=False)
         cb = lambda: None

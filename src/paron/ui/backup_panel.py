@@ -53,7 +53,11 @@ def _explain_unavailable(detected: DetectedDevice | None, profile: ProfileSettin
         return _("ADB yetkilendirmesi bekleniyor — Telefon ekranındaki USB hata ayıklama onayını verin.")
     if pref == "adb": return _("Profil yalnızca ADB kanalını istiyor, ancak yetkili ADB bağlantısı bulunamadı.")
     if pref == "mtp": return _("Profil yalnızca MTP kanalını istiyor, ancak cihazda MTP depolama erişimi bulunamadı.")
-    if pref == "wifi": return _("Profil yalnızca Wi-Fi kanalını istiyor, ancak KDE Connect SFTP erişimi bulunamadı.")
+    if pref == "wifi":
+        return _(
+            "Profil yalnızca Wi-Fi kanalını istiyor, ancak KDE Connect SFTP erişimi bulunamadı. "
+            "Telefonda F-Droid KDE Connect → Dosya Sistemi Erişimi iznini açın."
+        )
     return _("Seçili taşıma tercihi ({transport}) için kullanılabilir bir aktarım kanalı yok.").format(transport=_TRANSPORT_LABELS.get(pref, profile.preferred_transport))
 
 class BackupPanel(Gtk.Box):
@@ -64,11 +68,13 @@ class BackupPanel(Gtk.Box):
         on_toast: Callable[[str], None] | None = None, bridge: KdeConnectBridge | None = None,
         adb_tools: AdbDeviceTools | None = None,
         on_backup_completed: Callable[[], None] | None = None,
+        on_connect_wireless_adb: Callable[[], None] | None = None,
     ) -> None:
         super().__init__(orientation=Gtk.Orientation.VERTICAL, spacing=0)
         self._profiles, self._ledger, self._backup_service, self._on_toast = profile_service, ledger, backup_service, on_toast
         self._bridge, self._adb_tools = bridge, adb_tools if adb_tools is not None else AdbDeviceTools()
         self._on_backup_completed = on_backup_completed
+        self._on_connect_wireless_adb = on_connect_wireless_adb
         self._device: DeviceRecord | None = None; self._detected: DetectedDevice | None = None
         self._profile: ProfileSettings | None = None; self._adb_serial = ""; self._kde_id = ""
         self._running, self._cancel_event, self._pulse_timer, self._destroyed = False, None, 0, False
@@ -117,7 +123,13 @@ class BackupPanel(Gtk.Box):
         self._channel_lbl = Gtk.Label(label=_("Cihaz seçilmedi"), xalign=0.0)
         self._channel_badge.pack_start(self._channel_icon, False, False, 0)
         self._channel_badge.pack_start(self._channel_lbl, False, False, 0)
-        top.pack_start(target_row, True, True, 0); top.pack_end(self._channel_badge, False, False, 0)
+        self._wireless_adb_btn = Gtk.Button(label=_("ADB Bağla"), no_show_all=True, valign=Gtk.Align.CENTER)
+        self._wireless_adb_btn.set_tooltip_text(_("Kablosuz ADB bağlantısı kur"))
+        self._wireless_adb_btn.connect("clicked", lambda _b: self._on_connect_wireless_adb() if self._on_connect_wireless_adb is not None else None)
+        self._wireless_adb_btn.hide()
+        top.pack_start(target_row, True, True, 0)
+        top.pack_end(self._channel_badge, False, False, 0)
+        top.pack_end(self._wireless_adb_btn, False, False, 0)
         policy_row, self._summary_values["policy"] = _item("emblem-synchronizing-symbolic", _("Politika:"), Pango.EllipsizeMode.END, True)
         offload_row, self._summary_values["offload"] = _item("security-high-symbolic", _("Boşaltma:"), Pango.EllipsizeMode.END, False)
         bottom.pack_start(policy_row, True, True, 0); bottom.pack_start(offload_row, False, False, 0); box.pack_start(top, False, False, 0); box.pack_start(bottom, False, False, 0)
@@ -227,6 +239,9 @@ class BackupPanel(Gtk.Box):
             can_contacts = adb_ok or kde_ok
             self._contacts_btn.set_sensitive(can_contacts)
             self._contacts_btn.set_tooltip_text(self._contacts_tip if can_contacts else _("KDE Connect veya yetkili ADB bağlantısı gerekir."))
+        self._wireless_adb_btn.set_visible(
+            self._device is not None and not self._adb_serial and self._on_connect_wireless_adb is not None
+        )
     def refresh_history(self) -> None:
         """Yedekleme geçmişi ve özet istatistiklerini yeniler."""
         self._refresh_summary_card(); self._refresh_history()

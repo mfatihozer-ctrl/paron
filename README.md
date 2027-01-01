@@ -24,7 +24,7 @@
 Hazır `.deb` paketini yerel bağımlılıklarıyla birlikte `apt` üzerinden kurabilirsiniz:
 
 ```bash
-sudo apt install ./paron_0.1.0-1_all.deb
+sudo apt install ./paron_0.1.1-1_all.deb
 ```
 
 ### 2. Kaynak Koddan Çalıştırma
